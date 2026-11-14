@@ -1,1 +1,1 @@
-"""Futuro entorno Gymnasium; observaciones y acciones aun no definidas."""
+"""Entornos Gymnasium para experimentos con grafos."""

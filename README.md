@@ -2,7 +2,7 @@
 
 Proyecto de entrenamiento local para explorar aprendizaje por refuerzo sobre
 datos de secuenciacion. El entrenamiento a gran escala se ejecutara en un
-cluster. Esta estructura es un punto de partida: el entorno, el DQN y el
+cluster. Por ahora hay un entorno Gymnasium didactico; el DQN y el
 procesamiento de secuencias todavia no estan implementados.
 
 ## Organizacion
@@ -13,7 +13,7 @@ data/                     Ubicaciones opcionales para datos locales
 native/                   Procesamiento en C: k-mers y grafo de De Bruijn
 src/genrl/
   data/                   Acceso a los resultados del procesamiento en C
-  envs/                   Futuro entorno Gymnasium
+  envs/                   Entorno Gymnasium sintetico
   agents/                 Futuro agente DQN
   training/               Entrenamiento y checkpoints
   evaluation/             Evaluacion de experimentos
@@ -23,8 +23,63 @@ tests/                    Pruebas Python y datos sinteticos
 outputs/                  Resultados locales; no se versionan
 ```
 
-Los archivos Python actuales son marcadores, no componentes funcionales. No
-hay todavia dependencias fijadas ni comandos de entrenamiento.
+Salvo el entorno sintetico, los componentes Python son marcadores. No hay
+todavia comandos de entrenamiento.
+
+## Primer entorno: grafo sintetico
+
+`GraphEnv` es un ejercicio para aprender a tomar decisiones en bifurcaciones,
+no un ensamblador ni un grafo de De Bruijn real:
+
+```text
+       0
+     /   \
+    1     2
+   / \    |
+  3   4 <-+
+  |
+  5
+```
+
+El episodio empieza en 0. La observacion es el numero del nodo actual y la
+accion 0 o 1 selecciona una arista saliente por su orden: desde 0, por ejemplo,
+0 lleva a 1 y 1 lleva a 2. La meta conocida es 5; el nodo 4 es un callejon sin
+salida. Las acciones no modifican el grafo ni descartan caminos permanentemente.
+
+Las recompensas son deliberadamente sencillas: +1 al llegar a la meta, -1 al
+llegar al callejon, -0.01 por un avance intermedio y -0.2 por intentar una
+arista inexistente. En este ultimo caso el agente permanece en el nodo y el
+paso cuenta para el limite. El episodio termina al llegar a 4 o 5, o se trunca
+despues de `max_steps` pasos (10 por defecto). Estos valores son supuestos
+didacticos, no una medida de calidad biologica.
+
+Para instalar y probar el entorno en un entorno virtual:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+python -m unittest discover -s tests
+```
+
+Ejemplo de uso:
+
+```python
+from genrl.envs.graph_env import GraphEnv
+
+env = GraphEnv()
+observacion, info = env.reset(seed=42)
+for accion in (0, 0, 0):
+    observacion, recompensa, terminado, truncado, info = env.step(accion)
+    print(observacion, recompensa, terminado, truncado, info)
+    if terminado or truncado:
+        break
+env.close()
+```
+
+El DQN aun no esta conectado. Un grafo real requerira definir observaciones
+generalizables, como reconocer buenos caminos y como acceder a los datos en C;
+el identificador de nodo usado aqui solo sirve para este ejemplo fijo.
 
 ## Flujo previsto
 
@@ -71,7 +126,7 @@ codificarlas en los modulos.
 
 - Definir el objetivo biologico y la unidad de entrenamiento y evaluacion.
 - Definir observaciones, acciones, recompensas, terminacion y truncamiento
-  del entorno Gymnasium, y como se relacionan con el grafo.
+  para el entorno biologico y su relacion con el grafo real.
 - Definir el papel de cada tecnologia de secuenciacion y la informacion Hi-C.
 - Acordar la interfaz C/Python, el formato del grafo y su acceso eficiente.
 - Elegir la implementacion DQN, sus dependencias y las versiones compatibles.
