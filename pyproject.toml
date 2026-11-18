@@ -7,7 +7,7 @@ name = "genrl"
 version = "0.1.0"
 description = "Prototipo de aprendizaje por refuerzo sobre grafos"
 requires-python = ">=3.9"
-dependencies = ["gymnasium>=1.0,<2"]
+dependencies = ["gymnasium>=1.0,<2", "stable-baselines3>=2.3,<3"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

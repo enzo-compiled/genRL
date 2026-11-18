@@ -77,7 +77,42 @@ for accion in (0, 0, 0):
 env.close()
 ```
 
-El DQN aun no esta conectado. Un grafo real requerira definir observaciones
+## Entrenar y evaluar un DQN (grafo sintetico)
+
+Usa DQN de Stable-Baselines3 sobre `GraphEnv`. El modelo se guarda en disco
+y se puede cargar despues; el replay buffer no se guarda.
+
+```bash
+python -m genrl.training.train --output outputs/dqn_graph --timesteps 5000
+python -m genrl.evaluation.evaluate outputs/dqn_graph.zip
+```
+
+La evaluacion compara el agente con acciones al azar. Como el grafo es fijo,
+resolverlo comprueba el ciclo entrenar-guardar-evaluar, no que generalice.
+
+## Entorno con grafos variables (`BranchEnv`)
+
+Cada episodio usa un grafo sintetico distinto: una cadena de bifurcaciones con
+una rama correcta y ramas falsas que terminan el episodio. En cada bifurcacion
+el agente observa, por rama, `[existe, soporte]`, con `soporte` en 0..1. El
+soporte de la rama correcta es en promedio mayor pero ruidoso, asi que algunos
+casos son ambiguos. El orden de las ramas es aleatorio y la verdad solo se usa
+para la recompensa. Es una hipotesis didactica sobre que podria ver el agente,
+no una medida biologica.
+
+Los grafos se generan desde semillas separadas en `SPLITS` (`train`, `val`,
+`test`), sin solapamiento.
+
+```bash
+python -m genrl.training.train --env branch --timesteps 30000 --output outputs/dqn_branch
+python -m genrl.evaluation.evaluate outputs/dqn_branch.zip --env branch --split test --episodes 500
+```
+
+La evaluacion compara el DQN con acciones al azar y con un oraculo que elige
+la rama de mayor soporte. El oraculo es una referencia heuristica, no un
+limite teorico.
+
+El DQN todavia no se usa con datos reales. Un grafo real requerira definir observaciones
 generalizables, como reconocer buenos caminos y como acceder a los datos en C;
 el identificador de nodo usado aqui solo sirve para este ejemplo fijo.
 
