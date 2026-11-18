@@ -2,8 +2,8 @@
 
 Proyecto de entrenamiento local para explorar aprendizaje por refuerzo sobre
 datos de secuenciacion. El entrenamiento a gran escala se ejecutara en un
-cluster. Por ahora hay un entorno Gymnasium didactico; el DQN y el
-procesamiento de secuencias todavia no estan implementados.
+cluster. Hay entornos Gymnasium didacticos y entrenamiento DQN local; el
+procesamiento de secuencias en C y el uso de datos reales aun no estan implementados.
 
 ## Organizacion
 
@@ -23,8 +23,7 @@ tests/                    Pruebas Python y datos sinteticos
 outputs/                  Resultados locales; no se versionan
 ```
 
-Salvo el entorno sintetico, los componentes Python son marcadores. No hay
-todavia comandos de entrenamiento.
+Los entornos y el entrenamiento son experimentos sinteticos, no un ensamblador.
 
 ## Primer entorno: grafo sintetico
 
@@ -112,6 +111,22 @@ La evaluacion compara el DQN con acciones al azar y con un oraculo que elige
 la rama de mayor soporte. El oraculo es una referencia heuristica, no un
 limite teorico.
 
+## Priorizacion con evidencia Hi-C simulada
+
+`HiCBranchEnv` representa una unica decision sintetica: explorar primero
+una rama o abstenerse, sin eliminar las demas. Combina una senal sintetica de
+grafo con una de Hi-C que puede estar ausente o ser contradictoria. Se compara
+el DQN con reglas sencillas en casos separados de los usados para entrenar.
+
+```bash
+python -m genrl.training.train --env hic --timesteps 20000 --output outputs/dqn_hic
+python -m genrl.evaluation.evaluate outputs/dqn_hic.zip --env hic --split test
+```
+
+La evaluacion recorre cada caso del conjunto una vez; no utiliza `--episodes`.
+Los detalles, supuestos y limites estan en
+[Priorizar bifurcaciones con Hi-C simulado](docs/priorizacion-hic.md).
+
 El DQN todavia no se usa con datos reales. Un grafo real requerira definir observaciones
 generalizables, como reconocer buenos caminos y como acceder a los datos en C;
 el identificador de nodo usado aqui solo sirve para este ejemplo fijo.
@@ -168,4 +183,4 @@ codificarlas en los modulos.
 - Definir particiones que eviten fugas entre entrenamiento y evaluacion.
 - Conocer el gestor de trabajos, almacenamiento y recursos del cluster.
 
-No ejecutar un entrenamiento hasta implementar y validar estos componentes.
+No interpretar el entrenamiento sintetico como validacion del ensamblaje real.

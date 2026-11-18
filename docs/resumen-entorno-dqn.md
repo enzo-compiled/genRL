@@ -1,5 +1,9 @@
 # Entorno Gymnasium y DQN para explorar grafos de ensamblaje
 
+> Nota: este documento describe las primeras etapas y parte de su estado es
+> histórico. Para el experimento posterior con Hi-C simulado, consultar
+> [Priorización de bifurcaciones](priorizacion-hic.md).
+
 ## Contexto y objetivo
 
 El proyecto busca explorar el uso de aprendizaje por refuerzo para ayudar a

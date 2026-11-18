@@ -7,6 +7,7 @@ from stable_baselines3 import DQN
 
 from genrl.envs.branch_env import SPLITS, BranchEnv
 from genrl.envs.graph_env import GraphEnv
+from genrl.evaluation.hic import evaluate_hic
 
 
 def run_episodes(env, policy, episodes, seed):
@@ -78,14 +79,18 @@ def evaluate(model_path, episodes=100, seed=1000):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model_path")
-    parser.add_argument("--episodes", type=int, default=100)
-    parser.add_argument("--env", choices=("graph", "branch"), default="graph")
+    parser.add_argument("--episodes", type=int, default=None, help="Numero de episodios para graph o branch")
+    parser.add_argument("--env", choices=("graph", "branch", "hic"), default="graph")
     parser.add_argument("--split", choices=tuple(SPLITS), default="test")
     args = parser.parse_args()
-    if args.env == "branch":
-        results = evaluate_branch(args.model_path, args.split, args.episodes)
+    if args.env == "hic":
+        if args.episodes is not None:
+            parser.error("--episodes no se usa con hic; se evalua cada caso del conjunto una vez")
+        results = evaluate_hic(args.model_path, args.split)
+    elif args.env == "branch":
+        results = evaluate_branch(args.model_path, args.split, args.episodes if args.episodes is not None else 100)
     else:
-        results = evaluate(args.model_path, args.episodes)
+        results = evaluate(args.model_path, args.episodes if args.episodes is not None else 100)
     for name, result in results.items():
         print(name, result)
 
