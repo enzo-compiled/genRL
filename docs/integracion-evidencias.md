@@ -7,6 +7,98 @@ extrae zonas automáticamente ni implementa un ensamblador. Los escenarios
 
 ## Entradas explícitas
 
+### CLI: configuración JSON
+
+Para entrenar o evaluar desde los scripts, crear un archivo JSON como el
+siguiente. Las rutas de `gfa`, `gaf`, `reference` y `hic.path` son relativas
+al directorio del JSON o absolutas; las coordenadas son 0-based y semiabiertas.
+Estos valores son solo un ejemplo, no parámetros recomendados para datos reales.
+
+```json
+{
+  "gfa": "subgraph.gfa",
+  "gaf": "reads.gaf",
+  "reference": "reference.fa",
+  "coverage": {"repeat": 10.0},
+  "unique_coverage": 10.0,
+  "ont_n50": 1000,
+  "max_gap": 0,
+  "max_overlap": 0,
+  "zones": [
+    {
+      "id": "z1",
+      "repeat_segment": "repeat",
+      "candidates": [
+        {"left": {"segment": "left", "orientation": "+"},
+         "right": {"segment": "right1", "orientation": "+"}},
+        {"left": {"segment": "left", "orientation": "+"},
+         "right": {"segment": "right2", "orientation": "+"}}
+      ]
+    }
+  ],
+  "placements": {
+    "left": [{"reference": "chr1", "start": 0, "end": 100, "orientation": "+"}]
+  },
+  "hic": {"path": "hic.tsv", "scale": 100.0}
+}
+```
+
+`hic` es opcional; si se incluye necesita ambos campos. `placements` puede
+tener listas vacías o no contener un segmento sin mapeo: las uniones sin
+ubicaciones suficientes serán indeterminadas. Se rechazan campos desconocidos
+o duplicados y tipos JSON incorrectos; los archivos y enlaces deben satisfacer
+las restricciones de los lectores. El JSON y sus datos pueden ser
+confidenciales: guárdalos fuera del repositorio o en directorios ignorados.
+
+### Guardado, evaluación y continuación
+
+```bash
+python scripts/train.py --scenario evidence --case-config /ruta/case.json \
+  --timesteps 5000 --device cpu --output checkpoints/local.zip
+python scripts/evaluate.py checkpoints/local.zip --scenario evidence \
+  --case-config /ruta/case.json --device cpu
+python scripts/train.py --scenario evidence --case-config /ruta/case_cluster.json \
+  --pretrained checkpoints/local.zip --timesteps 5000 --device cpu \
+  --output checkpoints/continuado.zip
+```
+
+La evaluación recorre el caso una sola vez, no 100 veces: imprime un objeto
+JSON con las cantidades `compatible`, `incompatible` e `indeterminada` y,
+para cada transición, N50 anterior y posterior, estado, motivo, longitudes de
+caminos y delta normalizado. Una unión incompatible es un resultado geométrico
+condicionado a la referencia, no una prueba independiente de misassembly.
+Los valores `null` indican que no se pudo calcular la métrica.
+
+El checkpoint guarda el modelo, las redes, el estado del optimizador y los
+parámetros de SB3; no guarda los archivos de entrada. El CLI rechaza un
+checkpoint de salida que sobrescriba el JSON, los archivos de evidencias o
+el checkpoint de entrada, incluso mediante enlaces. Usa otro nombre para el
+resultado. Se pueden usar rutas y datos distintos en el clúster sin cambiar
+el modelo, siempre que se cumpla lo siguiente:
+
+- Tener el mismo código de `genrl` y versiones compatibles de Python,
+  Gymnasium, PyTorch y Stable-Baselines3. Probar carga en el destino antes
+  de un trabajo largo; `--device cuda` requiere CUDA disponible.
+- Mantener la misma observación `(8, 8)`, el orden y significado de sus
+  columnas, las fórmulas de normalización y la regla de máscara. La cobertura,
+  N50 y escala Hi-C pueden depender del conjunto, pero deben obtenerse con
+  criterios equivalentes. SB3 comprueba espacios, **no** esta compatibilidad
+  semántica; el CLI tampoco la verifica automáticamente.
+- Conservar configuración, parámetros, versiones y procedencia por separado
+  y respetar la separación entre entrenamiento y evaluación. Este CLI utiliza
+  **un único caso fijo** por ejecución y no genera una evaluación independiente.
+
+El replay buffer **no se guarda ni carga con estos comandos**: al reanudar se
+empieza con un búfer nuevo. SB3 dispone de `save_replay_buffer` y
+`load_replay_buffer` para un flujo propio vía API; si no se guardó aparte no
+se puede recuperar de ese checkpoint. El estado aleatorio, estado del entorno
+y episodio tampoco se restauran mediante este CLI. Por tanto, aun con el
+búfer guardado y cargado, la continuación no será necesariamente idéntica a
+una ejecución ininterrumpida. `--seed` se aplica al crear un modelo nuevo;
+al usar `--pretrained` no reconfigura la semilla del modelo cargado.
+
+### API Python
+
 ```python
 from genrl.graph.evidence_case import Candidate, ZoneSpec, load_evidence_case
 from genrl.reference.verifier import OrientedSegment, Placement

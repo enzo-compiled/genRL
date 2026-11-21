@@ -1,99 +1,112 @@
 # genRL: priorización de zonas repetitivas
 
-Proyecto de investigación local para explorar DQN sobre zonas repetitivas
-de grafos de ensamblaje. La primera implementación funciona únicamente con
-casos sintéticos: **no es un ensamblador ni procesa datos reales**.
+Proyecto de investigación para explorar aprendizaje por refuerzo profundo
+aplicado a grafos de ensamblaje genómico. Un agente DQN prioriza zonas
+repetitivas; una heurística escoge un enlace candidato usando evidencia de
+lecturas y, cuando existe, Hi-C. El proyecto trabaja localmente y contempla
+una futura ejecución en clúster.
 
-## Estructura
+**Estado:** prototipo experimental, no un ensamblador ni una evaluación
+biológica validada. Los cambios de cada episodio se registran en memoria:
+no se podan ramas ni se modifican los archivos de entrada.
 
-```text
-configs/                  Plantillas local y clúster (aún no conectadas)
-data/synthetic/           Espacio reservado para casos sintéticos
-data/subgraphs/           Espacio reservado para subgrafos reales
-native/                   Procesamiento en C, pendiente de integración
-src/genrl/graph/          Generador sintético y características Top-K
-src/genrl/env/            Entorno Gymnasium y recompensa
-src/genrl/agent/          Red compartida y DQN con máscaras
-src/genrl/prototypes/     Prototipos previos, conservados aparte
-scripts/train.py          Entrenamiento local sintético
-scripts/evaluate.py       Evaluación sobre casos sintéticos reservados
-checkpoints/              Modelos locales ignorados por Git
-tests/                    Pruebas de ambas generaciones de experimentos
-```
+## Instalación y pruebas
 
-Los detalles de los prototipos anteriores están en
-[su documentación](src/genrl/prototypes/README.md).
-
-## Uso local
+Desde la raíz del proyecto:
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
 python -m unittest discover -s tests
-python scripts/train.py --timesteps 5000 --output checkpoints/dqn_base_local.zip
-python scripts/evaluate.py checkpoints/dqn_base_local.zip
 ```
 
-Para continuar un modelo guardado se puede pasar `--pretrained ruta.zip` a
-`scripts/train.py`. Se cargan pesos y optimizador, pero no se conserva el
-replay buffer ni el estado de los generadores; no es una continuación exacta.
-Los modelos anteriores tienen espacios incompatibles.
+Los comandos siguientes se ejecutan desde la raíz con el entorno virtual
+activado. Los checkpoints y datos locales están excluidos de Git.
 
-## Qué hace la implementación
+## Escenarios y uso
 
-El entorno genera zonas ficticias con siete características numéricas y una
-etiqueta de corrección sintética. Ordena un máximo de ocho zonas por
-ambigüedad, rellena con ceros y entrega una matriz `(8, 8)`. El agente elige
-una zona válida, registra una transición en memoria y la marca como procesada;
-no elimina ramas ni modifica archivos. `reset()` reconstruye el caso.
+El entorno entrega hasta ocho zonas como una matriz `(8, 8)`, con la primera
+columna indicando acciones válidas. El DQN utiliza esa máscara al explorar,
+predecir y calcular objetivos de entrenamiento. El agente elige una zona,
+no directamente un camino; no hay acción STOP.
 
-La corrección y la ganancia de continuidad son datos artificiales, no se
-calculan desde una referencia. Por defecto las zonas son independientes.
-El escenario opcional `coupled` contiene dos zonas conectadas: resolver A
-primero aporta evidencia sintética a B y cambia su decisión posterior. El
-caso base es inmutable; solo cambia el estado en memoria del episodio.
-No se eliminan alternativas.
+### Sintéticos
+
+`independent` genera zonas independientes; `coupled` es un caso fijo donde
+el orden de dos decisiones cambia la evidencia. Ambos sirven para probar el
+entorno, no para demostrar generalización biológica.
 
 ```bash
-python scripts/train.py --scenario coupled --timesteps 5000 --output checkpoints/dqn_coupled.zip
-python scripts/evaluate.py checkpoints/dqn_coupled.zip --scenario coupled
+python scripts/train.py --scenario independent --timesteps 5000 --output checkpoints/independent.zip
+python scripts/evaluate.py checkpoints/independent.zip --scenario independent
+
+python scripts/train.py --scenario coupled --timesteps 5000 --output checkpoints/coupled.zip
+python scripts/evaluate.py checkpoints/coupled.zip --scenario coupled
 ```
 
-El caso acoplado es fijo para todas las semillas y sirve para verificar la
-dependencia, no la generalización. El DQN no elige directamente un camino:
-selecciona la zona y una regla determinista elige el camino de mayor soporte.
-El modelo anterior puede cargar por su forma, pero no se ha validado su
-compatibilidad semántica con el nuevo escenario; se recomienda reentrenar.
+Los detalles del caso acoplado y las columnas están en
+[escenario acoplado](docs/escenario-acoplado.md).
 
-El DQN aplica la máscara en exploración, predicción y objetivos Bellman. No
-hay acción STOP. Se usan semillas 0–399 para entrenar y 500–599 para
-evaluar, todos procedentes del mismo generador.
+### Evidencias GFA/GAF/Hi-C
 
-El [diseño del escenario acoplado](docs/escenario-acoplado.md) precisa las
-columnas, la interacción y la regla propuesta para N50 sin doble conteo.
+`evidence` recibe un **caso explícito**, sus zonas y candidatos, cobertura,
+ubicaciones de referencia y parámetros de normalización mediante un JSON.
+El formato completo y los subconjuntos de GFA/GAF admitidos están en
+[integración de evidencias](docs/integracion-evidencias.md).
 
-También existe un escenario `evidence` mediante la API Python para integrar
-subgrafos y zonas explícitas; sus contratos y limitaciones están en
-[integración de evidencias](docs/integracion-evidencias.md). No se ha
-validado para ensamblajes reales ni agregado al CLI.
+```bash
+python scripts/train.py --scenario evidence --case-config /ruta/case.json \
+  --timesteps 5000 --device cpu --output checkpoints/evidence.zip
+python scripts/evaluate.py checkpoints/evidence.zip --scenario evidence \
+  --case-config /ruta/case.json --device cpu
+python scripts/train.py --scenario evidence --case-config /ruta/case_cluster.json \
+  --pretrained checkpoints/evidence.zip --timesteps 5000 --device cpu \
+  --output checkpoints/evidence_continuado.zip
+```
 
-## Pendiente antes de usar datos reales o el clúster
+El último comando muestra cómo continuar con un caso diferente; úsalo en el
+destino con rutas y recursos disponibles allí. Para GPU, `--device cuda`
+requiere una instalación y dispositivo compatibles. La evaluación `evidence`
+procesa el caso una vez y reporta `join_status` y continuidad en JSON.
+Las comparaciones de uniones son geométricas y dependen de la referencia y
+mapeos proporcionados: no prueban por sí solas un *misassembly* biológico.
 
-- Los lectores GFA/GAF, Hi-C, FASTA y el verificador se conectan al entorno
-  solo mediante zonas explícitas y las restricciones documentadas. La
-  integración con el procesamiento en C sigue pendiente.
-- Validar las ubicaciones de referencia y criterios de uniones con datos
-  reales; la comprobación geométrica aislada no establece por sí sola
-  misassemblies biológicos.
-- Simplificación y extracción de subgrafos, con criterios seguros acordados;
-  ninguna operación destructiva está habilitada.
-- Características derivadas de evidencias reales, transiciones topológicas,
-  N50 real y métricas biológicas.
-- Configuración YAML ejecutable, TensorBoard, checkpoints periódicos y
-  persistencia opcional del replay buffer; paralelismo y ejecución en clúster.
+El checkpoint puede cargarse en otro entorno si coinciden el código,
+dependencias compatibles y la **semántica y normalización** de las columnas,
+además de la forma `(8, 8)` y la máscara. El CLI no guarda ni carga el replay
+buffer o el estado aleatorio; la continuación no es idéntica a una ejecución
+ininterrumpida. Consulta las condiciones y limitaciones en
+[guardado y continuación](docs/integracion-evidencias.md#guardado-evaluación-y-continuación).
 
-Las señales Hi-C son relaciones de proximidad, no pruebas directas de
-adyacencia. Los datos reales permanecen fuera del repositorio. La
-configuración de clúster y los valores del plan son objetivos pendientes, no
-capacidades ya verificadas.
+## Organización
+
+```text
+configs/              Plantillas para local y clúster, no conectadas al CLI
+data/synthetic/       Espacio para datos sintéticos locales
+data/subgraphs/       Espacio para subgrafos; no se versionan
+native/               Procesamiento en C, pendiente de integración
+src/genrl/graph/      Lectores, evidencias y características
+src/genrl/reference/  Referencia y verificación de uniones y continuidad
+src/genrl/env/        Entorno Gymnasium y recompensa
+src/genrl/agent/      Red y DQN con máscaras
+src/genrl/prototypes/ Prototipos anteriores
+scripts/              Entrenamiento y evaluación
+checkpoints/          Modelos locales, ignorados por Git
+tests/                Pruebas sintéticas y de integración
+docs/                 Diseño y límites de las interfaces
+```
+
+Los experimentos previos se describen en
+[prototipos](src/genrl/prototypes/README.md).
+
+## Limitaciones y trabajo pendiente
+
+- Los lectores soportan subconjuntos restringidos; no extraen automáticamente
+  zonas, no alinean lecturas ni comprueban la calidad biológica del mapeo.
+- Hi-C mide proximidad y no implica adyacencia directa; la normalización es
+  experimental y no corrige sesgos.
+- Faltan integración con C, validación con datos reales, métricas biológicas,
+  checkpoints periódicos y configuración de ejecución en clúster.
+- Entrenar repetidamente sobre un solo caso fijo no evalúa generalización.
+  Los casos de evaluación deben separarse de los de entrenamiento.
