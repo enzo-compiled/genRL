@@ -47,7 +47,8 @@ leen ni escriben grafos en disco.
 
 ## Regla propuesta para N50 sin doble conteo
 
-**No está implementada en esta etapa.** Para la futura métrica se propone
+Implementada de forma aislada en la etapa 2; ver
+[interfaces de datos](interfaces-datos.md). Para la métrica se propone
 calcular N50 sobre un conjunto explícito de caminos seleccionados que formen
 una **partición sin solapamiento de las ocurrencias de segmentos**:
 

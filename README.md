@@ -75,9 +75,12 @@ columnas, la interacción y la regla propuesta para N50 sin doble conteo.
 
 ## Pendiente antes de usar datos reales o el clúster
 
-- Lectura GFA/GAF, contactos Hi-C y adaptador con el procesamiento en C.
-- Referencia FASTA y coordenadas o alineamientos para verificar uniones:
-  no se ha implementado la evaluación de misassemblies con verdad terreno.
+- Los lectores GFA/GAF y Hi-C, FASTA y verificador de coordenadas existen
+  como [interfaces aisladas y limitadas](docs/interfaces-datos.md), pero
+  todavía no están conectados al entorno ni al procesamiento en C.
+- Validar las ubicaciones de referencia y criterios de uniones con datos
+  reales; la comprobación geométrica aislada no establece por sí sola
+  misassemblies biológicos.
 - Simplificación y extracción de subgrafos, con criterios seguros acordados;
   ninguna operación destructiva está habilitada.
 - Características derivadas de evidencias reales, transiciones topológicas,
