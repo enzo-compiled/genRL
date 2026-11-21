@@ -1,7 +1,9 @@
 # Interfaces aisladas de datos: etapa 2
 
-Estos módulos funcionan independientemente de `RepeatResolutionEnv`; todavía
-no se usan en entrenamiento ni modifican archivos. Son lectores deliberadamente
+Estos módulos funcionan independientemente de `RepeatResolutionEnv` y también
+se utilizan en el adaptador experimental de
+[integración de evidencias](integracion-evidencias.md). No modifican archivos.
+Son lectores deliberadamente
 restringidos para pruebas pequeñas, no implementaciones completas de GFA/GAF
 ni una validación de ensamblaje real.
 

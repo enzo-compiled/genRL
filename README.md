@@ -73,11 +73,16 @@ evaluar, todos procedentes del mismo generador.
 El [diseño del escenario acoplado](docs/escenario-acoplado.md) precisa las
 columnas, la interacción y la regla propuesta para N50 sin doble conteo.
 
+También existe un escenario `evidence` mediante la API Python para integrar
+subgrafos y zonas explícitas; sus contratos y limitaciones están en
+[integración de evidencias](docs/integracion-evidencias.md). No se ha
+validado para ensamblajes reales ni agregado al CLI.
+
 ## Pendiente antes de usar datos reales o el clúster
 
-- Los lectores GFA/GAF y Hi-C, FASTA y verificador de coordenadas existen
-  como [interfaces aisladas y limitadas](docs/interfaces-datos.md), pero
-  todavía no están conectados al entorno ni al procesamiento en C.
+- Los lectores GFA/GAF, Hi-C, FASTA y el verificador se conectan al entorno
+  solo mediante zonas explícitas y las restricciones documentadas. La
+  integración con el procesamiento en C sigue pendiente.
 - Validar las ubicaciones de referencia y criterios de uniones con datos
   reales; la comprobación geométrica aislada no establece por sí sola
   misassemblies biológicos.
