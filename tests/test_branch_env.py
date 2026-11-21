@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 from gymnasium.utils.env_checker import check_env
 
-from genrl.envs.branch_env import SPLITS, BranchEnv
+from genrl.prototypes.envs.branch_env import SPLITS, BranchEnv
 
 
 def true_action(env):

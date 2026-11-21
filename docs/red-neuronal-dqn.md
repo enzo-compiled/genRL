@@ -25,7 +25,7 @@ Datos de entrada → capas de la red → valores de salida
 
 ## 2. ¿Qué recibe nuestra red?
 
-El entorno [`HiCBranchEnv`](../src/genrl/envs/hic_env.py) presenta una
+El entorno [`HiCBranchEnv`](../src/genrl/prototypes/envs/hic_env.py) presenta una
 bifurcación sintética con hasta tres ramas. Cada rama se describe con:
 
 1. Si existe.
@@ -78,7 +78,7 @@ de activación que devuelve cero para valores negativos y conserva los
 positivos: `ReLU(z) = max(0, z)`. Añade no linealidad y permite aprender
 relaciones que no se reducen a una sola combinación lineal.
 
-El código de [`train.py`](../src/genrl/training/train.py) solicita una
+El código de [`train.py`](../src/genrl/prototypes/training/train.py) solicita una
 `MlpPolicy`; Stable-Baselines3 crea la red. Estas dimensiones corresponden
 al modelo del entorno Hi-C inspeccionado: pueden cambiar si se modifican la
 configuración, los espacios del entorno o la versión de la biblioteca.

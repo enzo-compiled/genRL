@@ -1,186 +1,91 @@
-# genRL: estructura inicial
+# genRL: priorización de zonas repetitivas
 
-Proyecto de entrenamiento local para explorar aprendizaje por refuerzo sobre
-datos de secuenciacion. El entrenamiento a gran escala se ejecutara en un
-cluster. Hay entornos Gymnasium didacticos y entrenamiento DQN local; el
-procesamiento de secuencias en C y el uso de datos reales aun no estan implementados.
+Proyecto de investigación local para explorar DQN sobre zonas repetitivas
+de grafos de ensamblaje. La primera implementación funciona únicamente con
+casos sintéticos: **no es un ensamblador ni procesa datos reales**.
 
-## Organizacion
-
-```text
-configs/                  Configuraciones propuestas para local y cluster
-data/                     Ubicaciones opcionales para datos locales
-native/                   Procesamiento en C: k-mers y grafo de De Bruijn
-src/genrl/
-  data/                   Acceso a los resultados del procesamiento en C
-  envs/                   Entorno Gymnasium sintetico
-  agents/                 Futuro agente DQN
-  training/               Entrenamiento y checkpoints
-  evaluation/             Evaluacion de experimentos
-scripts/local/            Lanzamiento local
-scripts/cluster/          Lanzamiento en el gestor del cluster
-tests/                    Pruebas Python y datos sinteticos
-outputs/                  Resultados locales; no se versionan
-```
-
-Los entornos y el entrenamiento son experimentos sinteticos, no un ensamblador.
-
-## Primer entorno: grafo sintetico
-
-`GraphEnv` es un ejercicio para aprender a tomar decisiones en bifurcaciones,
-no un ensamblador ni un grafo de De Bruijn real:
+## Estructura
 
 ```text
-       0
-     /   \
-    1     2
-   / \    |
-  3   4 <-+
-  |
-  5
+configs/                  Plantillas local y clúster (aún no conectadas)
+data/synthetic/           Espacio reservado para casos sintéticos
+data/subgraphs/           Espacio reservado para subgrafos reales
+native/                   Procesamiento en C, pendiente de integración
+src/genrl/graph/          Generador sintético y características Top-K
+src/genrl/env/            Entorno Gymnasium y recompensa
+src/genrl/agent/          Red compartida y DQN con máscaras
+src/genrl/prototypes/     Prototipos previos, conservados aparte
+scripts/train.py          Entrenamiento local sintético
+scripts/evaluate.py       Evaluación sobre casos sintéticos reservados
+checkpoints/              Modelos locales ignorados por Git
+tests/                    Pruebas de ambas generaciones de experimentos
 ```
 
-El episodio empieza en 0. La observacion es el numero del nodo actual y la
-accion 0 o 1 selecciona una arista saliente por su orden: desde 0, por ejemplo,
-0 lleva a 1 y 1 lleva a 2. La meta conocida es 5; el nodo 4 es un callejon sin
-salida. Las acciones no modifican el grafo ni descartan caminos permanentemente.
+Los detalles de los prototipos anteriores están en
+[su documentación](src/genrl/prototypes/README.md).
 
-Las recompensas son deliberadamente sencillas: +1 al llegar a la meta, -1 al
-llegar al callejon, -0.01 por un avance intermedio y -0.2 por intentar una
-arista inexistente. En este ultimo caso el agente permanece en el nodo y el
-paso cuenta para el limite. El episodio termina al llegar a 4 o 5, o se trunca
-despues de `max_steps` pasos (10 por defecto). Estos valores son supuestos
-didacticos, no una medida de calidad biologica.
-
-Para instalar y probar el entorno en un entorno virtual:
+## Uso local
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
 python -m unittest discover -s tests
+python scripts/train.py --timesteps 5000 --output checkpoints/dqn_base_local.zip
+python scripts/evaluate.py checkpoints/dqn_base_local.zip
 ```
 
-Ejemplo de uso:
+Para continuar un modelo guardado se puede pasar `--pretrained ruta.zip` a
+`scripts/train.py`. Se cargan pesos y optimizador, pero no se conserva el
+replay buffer ni el estado de los generadores; no es una continuación exacta.
+Los modelos anteriores tienen espacios incompatibles.
 
-```python
-from genrl.envs.graph_env import GraphEnv
+## Qué hace la implementación
 
-env = GraphEnv()
-observacion, info = env.reset(seed=42)
-for accion in (0, 0, 0):
-    observacion, recompensa, terminado, truncado, info = env.step(accion)
-    print(observacion, recompensa, terminado, truncado, info)
-    if terminado or truncado:
-        break
-env.close()
-```
+El entorno genera zonas ficticias con siete características numéricas y una
+etiqueta de corrección sintética. Ordena un máximo de ocho zonas por
+ambigüedad, rellena con ceros y entrega una matriz `(8, 8)`. El agente elige
+una zona válida, registra una transición en memoria y la marca como procesada;
+no elimina ramas ni modifica archivos. `reset()` reconstruye el caso.
 
-## Entrenar y evaluar un DQN (grafo sintetico)
-
-Usa DQN de Stable-Baselines3 sobre `GraphEnv`. El modelo se guarda en disco
-y se puede cargar despues; el replay buffer no se guarda.
+La corrección y la ganancia de continuidad son datos artificiales, no se
+calculan desde una referencia. Por defecto las zonas son independientes.
+El escenario opcional `coupled` contiene dos zonas conectadas: resolver A
+primero aporta evidencia sintética a B y cambia su decisión posterior. El
+caso base es inmutable; solo cambia el estado en memoria del episodio.
+No se eliminan alternativas.
 
 ```bash
-python -m genrl.training.train --output outputs/dqn_graph --timesteps 5000
-python -m genrl.evaluation.evaluate outputs/dqn_graph.zip
+python scripts/train.py --scenario coupled --timesteps 5000 --output checkpoints/dqn_coupled.zip
+python scripts/evaluate.py checkpoints/dqn_coupled.zip --scenario coupled
 ```
 
-La evaluacion compara el agente con acciones al azar. Como el grafo es fijo,
-resolverlo comprueba el ciclo entrenar-guardar-evaluar, no que generalice.
+El caso acoplado es fijo para todas las semillas y sirve para verificar la
+dependencia, no la generalización. El DQN no elige directamente un camino:
+selecciona la zona y una regla determinista elige el camino de mayor soporte.
+El modelo anterior puede cargar por su forma, pero no se ha validado su
+compatibilidad semántica con el nuevo escenario; se recomienda reentrenar.
 
-## Entorno con grafos variables (`BranchEnv`)
+El DQN aplica la máscara en exploración, predicción y objetivos Bellman. No
+hay acción STOP. Se usan semillas 0–399 para entrenar y 500–599 para
+evaluar, todos procedentes del mismo generador.
 
-Cada episodio usa un grafo sintetico distinto: una cadena de bifurcaciones con
-una rama correcta y ramas falsas que terminan el episodio. En cada bifurcacion
-el agente observa, por rama, `[existe, soporte]`, con `soporte` en 0..1. El
-soporte de la rama correcta es en promedio mayor pero ruidoso, asi que algunos
-casos son ambiguos. El orden de las ramas es aleatorio y la verdad solo se usa
-para la recompensa. Es una hipotesis didactica sobre que podria ver el agente,
-no una medida biologica.
+El [diseño del escenario acoplado](docs/escenario-acoplado.md) precisa las
+columnas, la interacción y la regla propuesta para N50 sin doble conteo.
 
-Los grafos se generan desde semillas separadas en `SPLITS` (`train`, `val`,
-`test`), sin solapamiento.
+## Pendiente antes de usar datos reales o el clúster
 
-```bash
-python -m genrl.training.train --env branch --timesteps 30000 --output outputs/dqn_branch
-python -m genrl.evaluation.evaluate outputs/dqn_branch.zip --env branch --split test --episodes 500
-```
+- Lectura GFA/GAF, contactos Hi-C y adaptador con el procesamiento en C.
+- Referencia FASTA y coordenadas o alineamientos para verificar uniones:
+  no se ha implementado la evaluación de misassemblies con verdad terreno.
+- Simplificación y extracción de subgrafos, con criterios seguros acordados;
+  ninguna operación destructiva está habilitada.
+- Características derivadas de evidencias reales, transiciones topológicas,
+  N50 real y métricas biológicas.
+- Configuración YAML ejecutable, TensorBoard, checkpoints periódicos y
+  persistencia opcional del replay buffer; paralelismo y ejecución en clúster.
 
-La evaluacion compara el DQN con acciones al azar y con un oraculo que elige
-la rama de mayor soporte. El oraculo es una referencia heuristica, no un
-limite teorico.
-
-## Priorizacion con evidencia Hi-C simulada
-
-`HiCBranchEnv` representa una unica decision sintetica: explorar primero
-una rama o abstenerse, sin eliminar las demas. Combina una senal sintetica de
-grafo con una de Hi-C que puede estar ausente o ser contradictoria. Se compara
-el DQN con reglas sencillas en casos separados de los usados para entrenar.
-
-```bash
-python -m genrl.training.train --env hic --timesteps 20000 --output outputs/dqn_hic
-python -m genrl.evaluation.evaluate outputs/dqn_hic.zip --env hic --split test
-```
-
-La evaluacion recorre cada caso del conjunto una vez; no utiliza `--episodes`.
-Los detalles, supuestos y limites estan en
-[Priorizar bifurcaciones con Hi-C simulado](docs/priorizacion-hic.md).
-
-El DQN todavia no se usa con datos reales. Un grafo real requerira definir observaciones
-generalizables, como reconocer buenos caminos y como acceder a los datos en C;
-el identificador de nodo usado aqui solo sirve para este ejemplo fijo.
-
-## Flujo previsto
-
-```text
-FASTA + metadatos de biblioteca
-             |
-             v
-       native/ (C)
-  k-mers y grafo de De Bruijn
-             |
-             v
-  frontera C/Python por definir
-             |
-             v
- src/genrl/data/ -> entorno Gymnasium -> agente DQN
-                                           |
-                                           v
-                           entrenamiento y evaluacion
-```
-
-La frontera podria ser un formato de archivo, un ejecutable o una biblioteca
-nativa; no se ha elegido ninguna opcion. El formato y la propiedad de los datos
-deben acordarse antes de implementarla. No se presupone que todo el grafo
-quepa en memoria ni que Python deba copiarlo entero.
-
-El mismo codigo de entrenamiento deberia servir para las pruebas locales y
-el cluster; cambian la configuracion, las rutas y los recursos. Los archivos
-en `configs/` son esquemas comentados, no configuraciones ejecutables.
-
-## Datos
-
-Se esperan datos Illumina, Oxford Nanopore y Hi-C de una misma especie en
-FASTA. Mantener el origen, la muestra, la biblioteca y cualquier informacion
-de emparejamiento disponible en metadatos; un FASTA no garantiza por si solo
-que se conserve toda la informacion necesaria para relacionar lecturas Hi-C.
-Las asociaciones y su formato deben verificarse con los datos originales.
-
-Usar secuencias sinteticas pequenas para pruebas y un subconjunto autorizado
-para pruebas locales. Los datos reales, grafos procesados y resultados no se
-versionan. En el cluster, configurar rutas al almacenamiento apropiado sin
-codificarlas en los modulos.
-
-## Decisiones pendientes
-
-- Definir el objetivo biologico y la unidad de entrenamiento y evaluacion.
-- Definir observaciones, acciones, recompensas, terminacion y truncamiento
-  para el entorno biologico y su relacion con el grafo real.
-- Definir el papel de cada tecnologia de secuenciacion y la informacion Hi-C.
-- Acordar la interfaz C/Python, el formato del grafo y su acceso eficiente.
-- Elegir la implementacion DQN, sus dependencias y las versiones compatibles.
-- Definir particiones que eviten fugas entre entrenamiento y evaluacion.
-- Conocer el gestor de trabajos, almacenamiento y recursos del cluster.
-
-No interpretar el entrenamiento sintetico como validacion del ensamblaje real.
+Las señales Hi-C son relaciones de proximidad, no pruebas directas de
+adyacencia. Los datos reales permanecen fuera del repositorio. La
+configuración de clúster y los valores del plan son objetivos pendientes, no
+capacidades ya verificadas.

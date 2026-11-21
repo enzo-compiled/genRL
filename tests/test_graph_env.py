@@ -1,6 +1,6 @@
 import unittest
 from gymnasium.utils.env_checker import check_env
-from genrl.envs.graph_env import GraphEnv
+from genrl.prototypes.envs.graph_env import GraphEnv
 
 
 class GraphEnvTest(unittest.TestCase):

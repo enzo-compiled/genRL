@@ -11,6 +11,12 @@ dist/
 !/data/raw/.gitkeep
 /data/processed/*
 !/data/processed/.gitkeep
+/data/synthetic/*
+!/data/synthetic/.gitkeep
+/data/subgraphs/*
+!/data/subgraphs/.gitkeep
+/checkpoints/*
+!/checkpoints/.gitkeep
 /outputs/*
 !/outputs/.gitkeep
 

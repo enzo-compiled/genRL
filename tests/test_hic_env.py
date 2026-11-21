@@ -5,9 +5,9 @@ from pathlib import Path
 import numpy as np
 from gymnasium.utils.env_checker import check_env
 
-from genrl.envs.hic_env import SPLITS, HiCBranchEnv
-from genrl.evaluation.hic import evaluate_hic, evidence_policy
-from genrl.training.train import train
+from genrl.prototypes.envs.hic_env import SPLITS, HiCBranchEnv
+from genrl.prototypes.evaluation.hic import evaluate_hic, evidence_policy
+from genrl.prototypes.training.train import train
 
 
 class HiCEnvTest(unittest.TestCase):

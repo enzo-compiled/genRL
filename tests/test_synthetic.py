@@ -2,8 +2,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from genrl.synthetic.genome import random_genome
-from genrl.synthetic.reads import reverse_complement, simulate_reads, write_fasta, write_truth
+from genrl.prototypes.synthetic.genome import random_genome
+from genrl.prototypes.synthetic.reads import reverse_complement, simulate_reads, write_fasta, write_truth
 
 
 class SyntheticTest(unittest.TestCase):

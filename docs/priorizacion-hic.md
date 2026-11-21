@@ -7,7 +7,7 @@ primero, o conviene abstenerse?** Elegir una rama no modifica ni elimina las
 otras. El experimento no genera una lista ordenada completa y no implementa
 retroceso, poda ni ensamblaje.
 
-El entorno [`HiCBranchEnv`](../src/genrl/envs/hic_env.py) es un ejemplo
+El entorno [`HiCBranchEnv`](../src/genrl/prototypes/envs/hic_env.py) es un ejemplo
 didáctico para Gymnasium y DQN. No lee datos Hi-C, no simula contactos físicos,
 no construye grafos de De Bruijn y no evalúa calidad biológica. Sus señales
 numéricas son inventadas y sus resultados no se pueden trasladar directamente
@@ -71,9 +71,9 @@ biológica.
 Tras instalar el proyecto según el [README](../README.md):
 
 ```bash
-python -m genrl.training.train --env hic --timesteps 20000 --seed 0 --output outputs/dqn_hic
-python -m genrl.evaluation.evaluate outputs/dqn_hic.zip --env hic --split val
-python -m genrl.evaluation.evaluate outputs/dqn_hic.zip --env hic --split test
+python -m genrl.prototypes.training.train --env hic --timesteps 20000 --seed 0 --output outputs/dqn_hic
+python -m genrl.prototypes.evaluation.evaluate outputs/dqn_hic.zip --env hic --split val
+python -m genrl.prototypes.evaluation.evaluate outputs/dqn_hic.zip --env hic --split test
 ```
 
 Usar validación para elegir diseño e hiperparámetros; reservar prueba para la

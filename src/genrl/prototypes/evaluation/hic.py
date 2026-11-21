@@ -3,7 +3,7 @@
 import numpy as np
 from stable_baselines3 import DQN
 
-from genrl.envs.hic_env import FEATURES_PER_BRANCH, SPLITS, HiCBranchEnv
+from genrl.prototypes.envs.hic_env import FEATURES_PER_BRANCH, SPLITS, HiCBranchEnv
 
 
 def random_policy(obs, rng):

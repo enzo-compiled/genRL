@@ -23,7 +23,7 @@ a gran escala está previsto para un clúster.
 ## Estado actual
 
 Existe un entorno didáctico en
-[`graph_env.py`](../src/genrl/envs/graph_env.py). Funciona con un grafo
+[`graph_env.py`](../src/genrl/prototypes/envs/graph_env.py). Funciona con un grafo
 sintético fijo y permite practicar el ciclo de un entorno Gymnasium. **Todavía
 no hay un agente DQN conectado, entrenamiento, guardado de modelos ni
 integración con el código en C.**

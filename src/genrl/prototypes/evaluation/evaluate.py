@@ -5,9 +5,9 @@ import argparse
 import numpy as np
 from stable_baselines3 import DQN
 
-from genrl.envs.branch_env import SPLITS, BranchEnv
-from genrl.envs.graph_env import GraphEnv
-from genrl.evaluation.hic import evaluate_hic
+from genrl.prototypes.envs.branch_env import SPLITS, BranchEnv
+from genrl.prototypes.envs.graph_env import GraphEnv
+from genrl.prototypes.evaluation.hic import evaluate_hic
 
 
 def run_episodes(env, policy, episodes, seed):

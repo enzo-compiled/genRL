@@ -5,9 +5,9 @@ from pathlib import Path
 
 from stable_baselines3 import DQN
 
-from genrl.envs.branch_env import SPLITS, BranchEnv
-from genrl.envs.graph_env import GraphEnv
-from genrl.envs.hic_env import HiCBranchEnv
+from genrl.prototypes.envs.branch_env import SPLITS, BranchEnv
+from genrl.prototypes.envs.graph_env import GraphEnv
+from genrl.prototypes.envs.hic_env import HiCBranchEnv
 
 
 def make_env(name):

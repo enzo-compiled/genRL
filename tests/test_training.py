@@ -2,8 +2,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from genrl.evaluation.evaluate import evaluate, evaluate_branch
-from genrl.training.train import train
+from genrl.prototypes.evaluation.evaluate import evaluate, evaluate_branch
+from genrl.prototypes.training.train import train
 
 
 class TrainingSmokeTest(unittest.TestCase):
