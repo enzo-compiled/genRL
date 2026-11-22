@@ -49,6 +49,50 @@ ubicaciones suficientes serán indeterminadas. Se rechazan campos desconocidos
 o duplicados y tipos JSON incorrectos; los archivos y enlaces deben satisfacer
 las restricciones de los lectores. El JSON y sus datos pueden ser
 confidenciales: guárdalos fuera del repositorio o en directorios ignorados.
+`support_mode` es opcional: `complete` por defecto conserva la regla anterior;
+`partial` activa el conteo restringido de lecturas parciales descrito abajo.
+`join_overlap_mode` también es opcional: `tolerant` conserva el verificador
+anterior; `exact` exige que la distancia entre ubicaciones corresponda
+exactamente al solapamiento `nM` del enlace candidato.
+
+### Adaptador sintético local
+
+`scripts/adaptar_evidencia_sintetica.py` recibe un directorio generado por
+`preparar_grafos_sinteticos.py`, un directorio nuevo de salida y una
+`--cobertura-unica` explícita. Los comandos se muestran en el
+[README](../README.md#preparar-conjuntos-sintéticos-locales). Genera un GAF y
+un JSON compatibles con `evidence`, y enlaza el GFA y FASTA originales mediante
+rutas relativas. No sobrescribe ni modifica los archivos de entrada.
+
+- Las zonas son bifurcaciones **salientes topológicas**, no una identificación
+  validada de repeticiones. Solo se admiten enlaces `+/+` con un mismo
+  solapamiento `nM` positivo, coherente con las secuencias y con bases a ambos
+  lados. No se admiten grafos sin bifurcaciones.
+- El soporte se basa en coincidencias exactas de la lectura **completa** dentro
+  de la secuencia de un enlace de dos segmentos, cruzando el solapamiento con
+  al menos una base a cada lado. Se descartan coincidencias múltiples entre
+  estos recorridos y coincidencias en segmentos individuales o en orientación
+  inversa. No se exploran recorridos de más de dos segmentos ni alineamientos
+  con errores, por lo que la unicidad no está garantizada para todo el grafo.
+  La calidad GAF `1` es un marcador para el filtro existente, **no** una
+  calidad de mapeo calibrada. Los ceros significan que el filtro no encontró
+  soporte, no que la unión sea falsa; el adaptador avisa si una zona queda sin
+  soporte, porque el entorno desempata por orden de entrada.
+- La cobertura de cada zona es la mediana de conteos de sus k-mers en las
+  lecturas; no es una cobertura por base. La cobertura única la proporciona
+  el usuario. El N50 se calcula con las longitudes de las lecturas disponibles,
+  que son sintéticas y no necesariamente ONT; la escala es experimental.
+- Se buscan todas las coincidencias exactas de cada segmento en ambas
+  orientaciones de la referencia. Múltiples ubicaciones o ninguna implican
+  unión indeterminada. El modo `exact` exige que el solapamiento geométrico
+  coincida con el `nM` del enlace. No se detectan coincidencias aproximadas: ni una
+  ubicación exacta única ni la evaluación geométrica demuestran unicidad o
+  validez biológica.
+- La referencia y sus coordenadas solo alimentan el verificador; la selección
+  de candidatos y las características se calculan a partir del grafo y las
+  lecturas. El adaptador no usa `verdad_lecturas.tsv` ni `repeticiones.tsv`.
+  No crea Hi-C. No genera dependencias entre zonas ni múltiples casos por
+  ejecución; un entrenamiento con un caso fijo solo es una prueba técnica.
 
 ### Guardado, evaluación y continuación
 
@@ -145,9 +189,14 @@ La matriz sigue teniendo forma `(8, 8)` y las columnas de
    de un par ausente.
 
 Se cuenta cada lectura como máximo una vez: se excluyen nombres con más de
-una fila GAF, calidades 0 o 255 y alineamientos que no cubren el recorrido
-entero. Un recorrido solo apoya una alternativa si contiene el enlace orientado
-exacto de ese candidato y no contiene otra alternativa de la zona. Se comprueba
+una fila GAF y calidades 0 o 255. En el modo predeterminado `complete`, se
+requiere cubrir el recorrido entero. En el modo optativo `partial`, se aceptan
+intervalos que cubren al menos una base a cada lado del solapamiento del
+enlace, siempre que los campos de coincidencias, bloque y longitudes de consulta
+y recorrido alineados sean iguales. Sin CIGAR no se comprueba la alineación
+base por base: el llamador debe suministrar alineamientos fiables. Un recorrido
+solo apoya una alternativa si cubre el enlace orientado exacto de ese candidato
+y no cubre otra alternativa de la zona. Se comprueba
 que los enlaces existan y la longitud GAF coincida con el recorrido para
 solapamientos `nM`; otros solapamientos en recorridos GAF se rechazan.
 **Estas reglas conservadoras no verifican que el alineamiento sea correcto,
@@ -188,3 +237,8 @@ esa continuidad **simulada**. No escriben archivos, no podan el grafo y
 `reset()` descarta las decisiones. Para entradas reales hacen falta criterios
 de mapeo, ocurrencias, evidencia parcial, ciclos y validación biológica
 adicionales; no usar esta métrica como evaluación completa de ensamblaje.
+
+El modo `partial` modifica la semántica de soporte ONT frente al modo original,
+aunque la forma siga siendo `(8, 8)`. No mezclar modos al entrenar, continuar o
+evaluar un checkpoint sin estudiar y validar ese cambio.
+Cambiar `join_overlap_mode` también cambia la evaluación y la recompensa.

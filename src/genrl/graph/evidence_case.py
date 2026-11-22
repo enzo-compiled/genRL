@@ -34,6 +34,7 @@ class EvidenceCase:
     placements: Mapping[str, Tuple[Placement, ...]]
     max_gap: int
     max_overlap: int
+    join_overlap_mode: str = "tolerant"
 
 
 def _reverse(segment):
@@ -55,8 +56,8 @@ def _link_for(graph, candidate):
     return matches[0]
 
 
-def _counts(alignments, candidates):
-    """Cuenta lecturas que cubren todo el recorrido e identifican una sola alternativa."""
+def _counts(alignments, candidates, graph, support_mode):
+    """Cuenta lecturas que identifican una sola alternativa en la zona."""
     support = [set() for _ in candidates]
     by_query = {}
     for alignment in alignments:
@@ -65,13 +66,37 @@ def _counts(alignments, candidates):
         if len(records) != 1:
             continue
         alignment = records[0]
-        if alignment.path_start != 0 or alignment.path_end != alignment.path_length or alignment.mapping_quality in (0, 255):
+        if alignment.mapping_quality in (0, 255):
+            continue
+        if support_mode == "partial" and not (
+                alignment.matches == alignment.block_length
+                == alignment.query_end - alignment.query_start
+                == alignment.path_end - alignment.path_start):
             continue
         walk = alignment.path
+        covered = set()
+        if support_mode == "partial":
+            offset = 0
+            for j in range(len(walk) - 1):
+                left, right = walk[j], walk[j + 1]
+                candidate = Candidate(OrientedSegment(*left), OrientedSegment(*right))
+                link = _link_for(graph, candidate)
+                match = re.fullmatch(r"([0-9]+)M", link.overlap)
+                if match is None or graph.segments[left[0]].length is None:
+                    raise ValueError("Recorrido sin solapamiento o longitud verificable")
+                overlap = int(match.group(1))
+                end = offset + graph.segments[left[0]].length
+                if alignment.path_start < end - overlap and alignment.path_end > end:
+                    covered.add(j)
+                offset = end - overlap
+        if support_mode == "complete" and (
+                alignment.path_start != 0 or alignment.path_end != alignment.path_length):
+            continue
         matched = {
             i for i, candidate in enumerate(candidates)
             if any(walk[j:j + 2] == ((candidate.left.segment, candidate.left.orientation),
                                        (candidate.right.segment, candidate.right.orientation))
+                   and (support_mode == "complete" or j in covered)
                    for j in range(len(walk) - 1))
         }
         if len(matched) == 1:
@@ -101,12 +126,16 @@ def _validate_walk(graph, alignment):
 
 def load_evidence_case(*, gfa_path, gaf_path, zones, coverage, unique_coverage,
                        ont_n50, reference_path, placements, max_gap, max_overlap,
-                       hic_path=None, hic_scale=None):
+                       hic_path=None, hic_scale=None, support_mode="complete", join_overlap_mode="tolerant"):
     """Carga entradas explícitas sin modificar archivos ni inferir verdad."""
     if not math.isfinite(unique_coverage) or unique_coverage <= 0 or not math.isfinite(ont_n50) or ont_n50 <= 0:
         raise ValueError("unique_coverage y ont_n50 deben ser positivos y finitos")
     if isinstance(max_gap, bool) or not isinstance(max_gap, int) or max_gap < 0 or isinstance(max_overlap, bool) or not isinstance(max_overlap, int) or max_overlap < 0:
         raise ValueError("max_gap y max_overlap deben ser enteros no negativos")
+    if support_mode not in ("complete", "partial"):
+        raise ValueError("support_mode debe ser complete o partial")
+    if join_overlap_mode not in ("tolerant", "exact"):
+        raise ValueError("join_overlap_mode debe ser tolerant o exact")
     graph = load_gfa(gfa_path)
     alignments = load_gaf(gaf_path, graph)
     for alignment in alignments:
@@ -132,8 +161,10 @@ def load_evidence_case(*, gfa_path, gaf_path, zones, coverage, unique_coverage,
         for candidate in zone.candidates:
             if candidate.left.orientation not in ("+", "-") or candidate.right.orientation not in ("+", "-"):
                 raise ValueError("Orientación inválida")
-            _link_for(graph, candidate)
-        counts = _counts(alignments, zone.candidates)
+            link = _link_for(graph, candidate)
+            if join_overlap_mode == "exact" and re.fullmatch(r"[0-9]+M", link.overlap) is None:
+                raise ValueError("El modo exact requiere solapamientos nM")
+        counts = _counts(alignments, zone.candidates, graph, support_mode)
         hic_signals = [contacts.support(c.left.segment, c.right.segment) for c in zone.candidates] if contacts else []
         hic_available = bool(hic_signals) and all(signal.has_hic for signal in hic_signals)
         order = sorted(range(len(counts)), key=lambda i: (-counts[i], i))
@@ -152,4 +183,5 @@ def load_evidence_case(*, gfa_path, gaf_path, zones, coverage, unique_coverage,
     if not result:
         raise ValueError("El caso debe contener zonas")
     copied_placements = {name: tuple(items) for name, items in placements.items()}
-    return EvidenceCase(graph, tuple(result), reference, MappingProxyType(copied_placements), max_gap, max_overlap)
+    return EvidenceCase(graph, tuple(result), reference, MappingProxyType(copied_placements),
+                        max_gap, max_overlap, join_overlap_mode)

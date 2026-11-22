@@ -51,7 +51,8 @@ def load_evidence_config(config_path):
     with config_path.open(encoding="utf-8") as handle:
         data = json.load(handle, object_pairs_hook=_unique_pairs)
     _object(data, ("gfa", "gaf", "reference", "zones", "coverage", "unique_coverage",
-                   "ont_n50", "placements", "max_gap", "max_overlap"), ("hic",))
+                   "ont_n50", "placements", "max_gap", "max_overlap"),
+            ("hic", "support_mode", "join_overlap_mode"))
 
     def file_path(value, label):
         return (config_path.parent / _text(value, label)).resolve()
@@ -105,6 +106,8 @@ def load_evidence_config(config_path):
         ont_n50=_number(data["ont_n50"], "ont_n50"), placements=placements,
         max_gap=_integer(data["max_gap"], "max_gap"), max_overlap=_integer(data["max_overlap"], "max_overlap"),
         hic_path=hic_path, hic_scale=hic_scale,
+        support_mode=_text(data.get("support_mode", "complete"), "support_mode"),
+        join_overlap_mode=_text(data.get("join_overlap_mode", "tolerant"), "join_overlap_mode"),
     )
     return case, input_paths
 

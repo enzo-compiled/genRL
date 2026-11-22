@@ -40,8 +40,9 @@ python scripts/construir_grafo.py --lecturas /ruta/lecturas.fa --k 31 \
 El lector FASTQ espera cuatro líneas por registro y no valida completamente
 el formato. El umbral descarta k-mers menos frecuentes. El comando **sobrescribe la salida**
 si existe: elige una ruta diferente de las entradas y de cualquier archivo que
-quieras conservar. El GFA no se convierte todavía automáticamente en un caso
-de entrenamiento con evidencias. La visualización con
+quieras conservar. Este comando no genera por sí mismo un caso de
+entrenamiento; para grafos sintéticos se puede usar el adaptador descrito
+abajo. La visualización con
 `scripts/dibujar_grafo.py` utiliza `matplotlib` y `networkx`, instalados junto
 con el proyecto.
 
@@ -71,9 +72,30 @@ a las lecturas simuladas **antes** del filtro; el manifiesto indica la cobertura
 nominal posterior. Las lecturas tienen sustituciones, no un modelo completo
 de errores de cada tecnología. Los recuentos de bifurcaciones del manifiesto
 son topológicos, no etiquetas biológicas. El flujo no garantiza que aparezcan
-bifurcaciones ni genera todavía GAF, zonas, candidatos o un caso `evidence`.
-Si no quedan k-mers, el comando informa el error y deja la salida parcial para
-su inspección. No entrena el modelo automáticamente.
+bifurcaciones. Si no quedan k-mers, el comando informa el error y deja la salida
+parcial para su inspección. No entrena el modelo automáticamente.
+
+Para adaptar **un caso** generado, elige una cobertura única de referencia
+justificada y un directorio de salida nuevo. El valor 4 siguiente es solo un
+ejemplo, no una estimación automática:
+
+```bash
+python scripts/adaptar_evidencia_sintetica.py \
+  --caso data/synthetic/experimento-01/train/caso-0000 \
+  --salida data/synthetic/evidence-01 --cobertura-unica 4
+python scripts/train.py --scenario evidence \
+  --case-config data/synthetic/evidence-01/case.json \
+  --timesteps 5000 --device cpu --output checkpoints/evidence-sintetico.zip
+python scripts/evaluate.py checkpoints/evidence-sintetico.zip --scenario evidence \
+  --case-config data/synthetic/evidence-01/case.json --device cpu
+```
+
+El adaptador no modifica los archivos del caso. Identifica bifurcaciones
+salientes, calcula una señal de k-mers y alinea lecturas exactas con una
+regla limitada; no usa Hi-C. La referencia solo aporta ubicaciones para
+evaluación. Sus limitaciones, incluido el nuevo modo optativo de soporte
+parcial y la falta de generalización al entrenar un caso fijo, se detallan en
+[integración de evidencias](docs/integracion-evidencias.md#adaptador-sintético-local).
 
 ## Escenarios y uso
 
@@ -154,8 +176,9 @@ Los experimentos previos se describen en
 
 ## Limitaciones y trabajo pendiente
 
-- Los lectores soportan subconjuntos restringidos; no extraen automáticamente
-  zonas, no alinean lecturas ni comprueban la calidad biológica del mapeo.
+- Los lectores soportan subconjuntos restringidos; no extraen zonas ni alinean
+  lecturas por sí solos. El adaptador sintético usa reglas limitadas y no
+  comprueba la calidad biológica del mapeo.
 - Hi-C mide proximidad y no implica adyacencia directa; la normalización es
   experimental y no corrige sesgos.
 - Faltan integración automática de grafos y evidencias, validación con datos

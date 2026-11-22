@@ -115,6 +115,40 @@ class EvidenceIntegrationTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Longitud GAF inconsistente"):
             self.make_case()
 
+    def test_partial_support_requires_both_sides_of_overlap(self):
+        self.write("graph.gfa", "S\ta\tAACCGG\nS\tb\tGGTACC\nS\tc\tGGATCC\n"
+                   "L\ta\t+\tb\t+\t2M\nL\ta\t+\tc\t+\t2M\n")
+        self.write("reads.gaf",
+                   "span\t4\t0\t4\t+\t>a>b\t10\t3\t7\t4\t4\t60\n"
+                   "overlap\t2\t0\t2\t+\t>a>c\t10\t4\t6\t2\t2\t60\n"
+                   "end\t3\t0\t3\t+\t>a>c\t10\t3\t6\t3\t3\t60\n"
+                   "mismatch\t4\t0\t4\t+\t>a>c\t10\t3\t7\t3\t4\t60\n")
+        args = dict(hic_path=None, hic_scale=None)
+        old_case = self.make_case(**args)
+        new_case = self.make_case(**args, support_mode="partial")
+        self.assertEqual(old_case.zones[0][1][2], 0)
+        self.assertAlmostEqual(new_case.zones[0][1][2], np.tanh(0.1))
+        self.assertEqual(new_case.zones[0][1][3], 1)
+        self.assertEqual(new_case.zones[0][3], self.zones[0].candidates[0])
+
+    def test_exact_join_overlap_is_opt_in(self):
+        self.write("graph.gfa", "S\ta\tAACCGG\nS\tb\tGGTACC\nS\tc\tGGATCC\n"
+                   "L\ta\t+\tb\t+\t2M\nL\ta\t+\tc\t+\t2M\n")
+        self.write("reads.gaf", "")
+        placements = {"a": [Placement("chr", 0, 6, "+")],
+                      "b": [Placement("chr", 6, 12, "+")]}
+        args = dict(placements=placements, max_overlap=2, hic_path=None, hic_scale=None)
+        for mode, expected in (("tolerant", "compatible"), ("exact", "incompatible")):
+            env = RepeatResolutionEnv(scenario="evidence",
+                                      evidence_case=self.make_case(**args, join_overlap_mode=mode))
+            env.reset()
+            self.assertEqual(env.step(0)[4]["join_status"], expected)
+        placements["b"] = [Placement("chr", 4, 10, "+")]
+        env = RepeatResolutionEnv(scenario="evidence",
+                                  evidence_case=self.make_case(**args, join_overlap_mode="exact"))
+        env.reset()
+        self.assertEqual(env.step(0)[4]["join_status"], "compatible")
+
     def test_masked_training_on_evidence_case(self):
         env = RepeatResolutionEnv(scenario="evidence", evidence_case=self.make_case())
         model = MaskedDQN(RowPolicy, env, learning_starts=5, seed=3)

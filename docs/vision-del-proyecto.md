@@ -107,15 +107,19 @@ la recompensa; no participa en la selección del candidato ni en la
 observación. En el CLI actual de `evidence` se requiere el archivo FASTA de
 referencia, aunque una unión puede quedar indeterminada si faltan ubicaciones.
 
-El constructor y `evidence` comparten GFA, pero **no hay un pipeline automático
-completo**: se deben proporcionar zonas, candidatos, alineamientos, cobertura,
-ubicaciones y parámetros de normalización. Las decisiones del entorno se
-registran en memoria, sin podar ramas ni modificar el grafo de entrada.
+Un adaptador experimental prepara zonas topológicas, alineamientos exactos
+restringidos y ubicaciones para un caso sintético; requiere una cobertura
+única explícita y no garantiza mapeos únicos en todo el grafo. Sus reglas y
+limitaciones están en
+[integración de evidencias](integracion-evidencias.md#adaptador-sintético-local).
+No hay un pipeline automático completo para datos reales ni entrenamiento
+con múltiples casos. Las decisiones del entorno se registran en memoria, sin
+podar ramas ni modificar el grafo de entrada.
 
 ## Antes de entrenar con grafos sintéticos
 
-El siguiente trabajo es revisar cómo generar varios casos con verdad conocida,
-preparar sus evidencias y conectarlos al entorno. Habrá que separar las
+El siguiente trabajo es conectar varios casos al entrenamiento y evaluar
+su evidencia y las decisiones del agente. Habrá que separar las
 secuencias de origen de entrenamiento, validación y prueba, comparar con
 heurísticas sencillas y medir los resultados antes de asumir que el agente
 generaliza. Un único caso fijo, o una prueba de que el modelo aprende a

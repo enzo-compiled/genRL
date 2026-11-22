@@ -8,7 +8,7 @@ import numpy as np
 from genrl.env.reward import evidence_reward, invalid_reward, resolution_reward
 from genrl.graph.continuity import graph_continuity
 from genrl.graph.coupled import apply_effects, episode_zones, make_coupled_case, select_path
-from genrl.graph.evidence_case import EvidenceCase
+from genrl.graph.evidence_case import EvidenceCase, _link_for
 from genrl.graph.feature_builder import F, K, build_features
 from genrl.graph.synthetic import make_case
 from genrl.reference.verifier import check_join
@@ -85,8 +85,12 @@ class RepeatResolutionEnv(gym.Env):
             if self._evidence_case is not None:
                 case = self._evidence_case
                 candidate = zone["candidate"]
+                expected_overlap = None
+                if case.join_overlap_mode == "exact":
+                    expected_overlap = int(_link_for(case.graph, candidate).overlap[:-1])
                 result = check_join(candidate.left, candidate.right, placements=case.placements,
-                                    reference=case.reference, max_gap=case.max_gap, max_overlap=case.max_overlap)
+                                    reference=case.reference, max_gap=case.max_gap, max_overlap=case.max_overlap,
+                                    expected_overlap=expected_overlap)
                 before = graph_continuity(case.graph, self._joins)
                 after = graph_continuity(case.graph, self._joins + [candidate])
                 lengths = [segment.length for segment in case.graph.segments.values()]

@@ -26,11 +26,15 @@ class JoinResult:
 
 def check_join(left: OrientedSegment, right: OrientedSegment, *,
                placements: Mapping[str, Sequence[Placement]],
-               reference: Mapping[str, str], max_gap: int, max_overlap: int):
+               reference: Mapping[str, str], max_gap: int, max_overlap: int,
+               expected_overlap: Optional[int] = None):
     """Evalúa uniones solo con una ubicación completa y fiable por segmento."""
     if (isinstance(max_gap, bool) or not isinstance(max_gap, int) or max_gap < 0
             or isinstance(max_overlap, bool) or not isinstance(max_overlap, int) or max_overlap < 0):
         raise ValueError("max_gap y max_overlap deben ser enteros no negativos")
+    if expected_overlap is not None and (
+            isinstance(expected_overlap, bool) or not isinstance(expected_overlap, int) or expected_overlap < 0):
+        raise ValueError("expected_overlap debe ser un entero no negativo o None")
     if not left.segment or not right.segment or left.orientation not in ("+", "-") or right.orientation not in ("+", "-"):
         raise ValueError("segmento u orientación inválidos")
     for segment in (left.segment, right.segment):
@@ -57,6 +61,8 @@ def check_join(left: OrientedSegment, right: OrientedSegment, *,
         return JoinResult("incompatible", "orden o contención incompatible")
     gap = second.start - first.end if direction_a else first.start - second.end
     if -max_overlap <= gap <= max_gap:
+        if expected_overlap is not None and gap != -expected_overlap:
+            return JoinResult("incompatible", "solapamiento distinto del enlace")
         return JoinResult("compatible", "distancia y orientación compatibles")
     return JoinResult("incompatible", "distancia o orden incompatibles")
 
