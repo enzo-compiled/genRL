@@ -97,6 +97,132 @@ evaluación. Sus limitaciones, incluido el nuevo modo optativo de soporte
 parcial y la falta de generalización al entrenar un caso fijo, se detallan en
 [integración de evidencias](docs/integracion-evidencias.md#adaptador-sintético-local).
 
+### Entrenar con varios casos sintéticos
+
+Ejemplo inicial en CPU, desde la raíz y con el entorno activado. Elige nombres
+de directorio nuevos; `4` es una cobertura única de ejemplo, no calibrada:
+
+```bash
+python scripts/preparar_grafos_sinteticos.py --salida data/synthetic/lote-01 \
+  --semilla 1 --train 3 --validacion 1 --prueba 1
+python scripts/adaptar_conjunto_sintetico.py --conjunto data/synthetic/lote-01 \
+  --salida data/synthetic/evidence-lote-01 --cobertura-unica 4
+python scripts/train.py --scenario evidence \
+  --case-list data/synthetic/evidence-lote-01/train.json \
+  --timesteps 5000 --seed 42 --device cpu --output checkpoints/evidence-multicaso.zip
+python scripts/comparar_politicas.py checkpoints/evidence-multicaso.zip \
+  --scenario evidence --case-list data/synthetic/evidence-lote-01/validacion.json \
+  --seed 42 --random-repeats 20 --device cpu
+```
+
+Consulta la salida de adaptación: indica soporte por caso y falla
+explícitamente ante casos no adaptables, dejando la salida parcial para
+inspección. El entrenamiento selecciona casos aleatoriamente por episodio.
+Usa validación para elegir ajustes y reserva `prueba.json` para la evaluación
+final, sin usarla para decidir hiperparámetros. Son solo cinco genomas de
+ejemplo: aumenta la cantidad y diversidad para investigar generalización.
+En `evidence` no se actualiza la evidencia vecina tras una decisión; si solo
+hay una zona no existe una decisión de orden. Por tanto, este flujo todavía
+no demuestra que el DQN aprenda a priorizar ni valida resultados biológicos.
+
+#### Explorar casos con varias familias de repeticiones
+
+El siguiente experimento crea más bifurcaciones potenciales por genoma. Usa
+directorios nuevos y revisa los avisos; no se garantiza que cada familia
+produzca una zona detectable o con soporte:
+
+```bash
+python scripts/preparar_grafos_sinteticos.py --salida data/synthetic/lote-familias-01 \
+  --semilla 21 --train 6 --validacion 2 --prueba 2 \
+  --genoma 4000 --familias 3 --copias 3 --cobertura 12
+python scripts/adaptar_conjunto_sintetico.py \
+  --conjunto data/synthetic/lote-familias-01 \
+  --salida data/synthetic/evidence-familias-01 --cobertura-unica 6
+python scripts/analizar_orden_evidence.py \
+  --case-list data/synthetic/evidence-familias-01/train.json --gamma 0.99 --resumen
+python scripts/analizar_orden_evidence.py \
+  --case-list data/synthetic/evidence-familias-01/validacion.json --gamma 0.99 --resumen
+```
+
+El último comando imprime JSON con soporte y estados de unión; para casos de
+hasta seis zonas enumera todos los órdenes y compara sus sumas de recompensa
+y retornos descontados. Quita `--resumen` para ver cada recorrido completo.
+Casos mayores quedan explícitamente sin enumerar.
+El límite evita el crecimiento factorial. `gamma=0.99` coincide con el
+descuento predeterminado del DQN nuevo; para un checkpoint con otro gamma,
+usa su valor. Diferencias minúsculas pueden ser redondeo numérico.
+Reserva `prueba.json`: no la uses para seleccionar parámetros.
+
+El retorno descontado puede variar aunque la suma no cambie, simplemente
+porque una recompensa llega antes. La continuidad también puede cambiar con
+el orden y volverse indeterminada si los enlaces entran en conflicto; esto no
+demuestra una dependencia biológica ni que aumentar esa recompensa mejore un
+ensamblaje. No se recomienda entrenar un modelo largo sin revisar primero la
+calidad y utilidad de las señales.
+
+#### Examinar enlaces repetitivos con la referencia sintética
+
+```bash
+python scripts/evaluar_contexto_sintetico.py \
+  --case-list data/synthetic/evidence-familias-01/train.json
+python scripts/evaluar_contexto_sintetico.py \
+  --case-list data/synthetic/evidence-familias-01/validacion.json
+```
+
+El informe busca cada enlace completo de dos segmentos en la referencia,
+en ambas hebras, e incluye posiciones y flancos de ejemplo. Puede encontrar
+el enlace aunque el verificador habitual lo marque indeterminado por múltiples
+ubicaciones de segmentos. **Encontrarlo no identifica cuál copia se debe usar**:
+varias alternativas pueden aparecer en el mismo genoma. No encontrar una
+coincidencia exacta tampoco demuestra que el enlace sea falso. Este diagnóstico
+no cambia la recompensa, el entrenamiento ni la selección de candidatos.
+
+Se puede agregar el mismo diagnóstico para los enlaces seleccionados por las
+políticas con `--contexto-exacto` en `comparar_politicas.py`. Su alcance y
+restricciones están en [integración de evidencias](docs/integracion-evidencias.md#diagnóstico-de-contexto-exacto-sintético).
+
+#### Recorridos, verdad de lecturas y presupuesto
+
+Para un caso sintético generado y adaptado como arriba:
+
+```bash
+python scripts/analizar_recorridos_sinteticos.py \
+  --case-config data/synthetic/evidence-familias-01/train/caso-0000/case.json \
+  --caso data/synthetic/lote-familias-01/train/caso-0000
+
+python scripts/analizar_recorridos_sinteticos.py \
+  --case-config data/synthetic/evidence-familias-01/train/caso-0000/case.json \
+  --caso data/synthetic/lote-familias-01/train/caso-0000 \
+  --modelo checkpoints/evidence-multicaso.zip --presupuesto 2 \
+  --semilla 42 --repeticiones-azar 20
+```
+
+El primer comando enumera recorridos de tres segmentos, sus ocurrencias
+exactas, intervalos sintéticos solapados y lecturas que cruzan los dos
+flancos; audita también los alineamientos GAF contra el origen simulado.
+El segundo compara las primeras dos zonas de cada política usando un
+**indicador experimental de potencial**, no una tasa de resolución correcta.
+La verdad no entra en las observaciones, decisiones ni recompensa.
+Solo examina un caso por ejecución y está limitado a grafos sintéticos
+pequeños con enlaces `+/+`. Se detallan supuestos, límites y significado del
+indicador en [integración de evidencias](docs/integracion-evidencias.md#recorridos-y-presupuesto-sintéticos).
+
+Para auditar todos los casos de entrenamiento y validación del lote:
+
+```bash
+python scripts/resumir_conjunto_sintetico.py \
+  --conjunto data/synthetic/lote-familias-01 \
+  --case-list data/synthetic/evidence-familias-01/train.json
+python scripts/resumir_conjunto_sintetico.py \
+  --conjunto data/synthetic/lote-familias-01 \
+  --case-list data/synthetic/evidence-familias-01/validacion.json
+```
+
+El resumen incluye casos, zonas, estados y motivos de recorridos no
+evaluables, lecturas puente y auditoría GAF. `--detalle` añade los recorridos
+completos por caso. El indicador de potencial es experimental y las zonas
+sin potencial demostrado no son necesariamente errores o irresolubles.
+
 ## Escenarios y uso
 
 El entorno entrega hasta ocho zonas como una matriz `(8, 8)`, con la primera
@@ -151,12 +277,13 @@ En `evidence` se reportan estados de unión y continuidad, sin convertir
 `indeterminada` en acierto o error. La recompensa no es calidad biológica ni
 equivale necesariamente al objetivo descontado del DQN. Los conteos de azar
 acumulan todas sus repeticiones: comparar tasas o medias, no conteos brutos con
-los de políticas deterministas. `coupled` y `evidence` son un único caso fijo;
-repetir azar no crea casos independientes. `independent` evalúa 100 semillas,
+los de políticas deterministas. `coupled` es un único caso fijo; `evidence`
+puede comparar una lista de casos mediante `--case-list`. Repetir azar no crea
+casos independientes. `independent` evalúa 100 semillas,
 pero al procesar todas las zonas su conteo total no mide calidad del orden.
 En ese escenario las características son simuladas: la columna de margen no
-proviene de lecturas reales. La comparación de `evidence` todavía acepta un
-solo caso y no demuestra generalización.
+proviene de lecturas reales. La comparación de `evidence` informa zonas con
+soporte de lecturas y los estados de unión por transición.
 
 ### Evidencias GFA/GAF/Hi-C
 

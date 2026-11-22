@@ -6,6 +6,11 @@ import sys
 import tempfile
 import unittest
 
+import numpy as np
+
+from genrl.env.repeat_env import RepeatResolutionEnv
+from genrl.graph.evidence_config import load_evidence_list
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -80,6 +85,17 @@ class EvidenceCliTest(unittest.TestCase):
         self.assertEqual(report["politicas"]["azar"]["resultados"], {"compatible": 3})
         self.assertEqual(report["politicas"]["dqn"]["primeras_decisiones"], {"compatible": 1})
         self.assertEqual(before, {path: path.read_bytes() for path in paths})
+        context_comparison = self.run_cli(
+            "comparar_politicas.py", resumed, "--scenario", "evidence",
+            "--case-config", paths[-1], "--random-repeats", "3", "--contexto-exacto")
+        context_report = json.loads(context_comparison.stdout.splitlines()[-1])
+        for policy, baseline in report["politicas"].items():
+            diagnosed = context_report["politicas"][policy]
+            self.assertEqual(diagnosed["recompensa_media"], baseline["recompensa_media"])
+            self.assertEqual(diagnosed["resultados"], baseline["resultados"])
+            transition = diagnosed["casos"][0]["episodios"][0]["transiciones"][0]
+            self.assertEqual(transition["contexto_exacto"]["estado"], "sin_coincidencia_exacta")
+        self.assertEqual(before, {path: path.read_bytes() for path in paths})
 
         self.config["placements"]["b"][0]["start"] = 16
         self.config["placements"]["b"][0]["end"] = 20
@@ -136,6 +152,64 @@ class EvidenceCliTest(unittest.TestCase):
         self.run_cli("train.py", "--scenario", "coupled", "--timesteps", "5", "--output", model)
         result = self.run_cli("evaluate.py", model, "--scenario", "coupled")
         self.assertIn("Casos: 100, transiciones correctas:", result.stdout)
+
+    def test_multiple_cases_sampling_training_and_comparison(self):
+        self.write("case2.json", json.dumps(self.config))
+        del self.config["placements"]["b"]
+        self.write("case3.json", json.dumps(self.config))
+        listing = self.write("lista.json", json.dumps(["case.json", "case2.json", "case3.json"]))
+        cases, inputs, paths = load_evidence_list(listing)
+        self.assertEqual(len(cases), 3)
+        self.assertIn(listing.resolve(), inputs)
+        env = RepeatResolutionEnv(scenario="evidence", evidence_cases=cases)
+        self.addCleanup(env.close)
+        obs, info = env.reset(seed=123, options={"case_index": 2})
+        self.assertEqual(obs.shape, (8, 8))
+        np.testing.assert_array_equal(info["action_mask"], obs[:, 0])
+        self.assertEqual(info["case_index"], 2)
+        env.step(0)
+        restored, _ = env.reset(options={"case_index": 2})
+        np.testing.assert_array_equal(obs, restored)
+        def sequence():
+            return [env.reset(seed=45)[1]["case_index"]] + [
+                env.reset()[1]["case_index"] for _ in range(30)
+            ]
+        self.assertEqual(sequence(), sequence())
+        self.assertEqual(set(sequence()), {0, 1, 2})
+        for index in (-1, 3, True):
+            with self.assertRaises(ValueError):
+                env.reset(options={"case_index": index})
+        before = {path: path.read_bytes() for path in inputs}
+        model = self.path / "multi.zip"
+        self.run_cli("train.py", "--scenario", "evidence", "--case-list", listing,
+                     "--timesteps", "110", "--seed", "5", "--device", "cpu", "--output", model)
+        result = self.run_cli("comparar_politicas.py", model, "--scenario", "evidence",
+                              "--case-list", listing, "--random-repeats", "2")
+        report = json.loads(result.stdout.splitlines()[-1])
+        self.assertEqual(report["casos_distintos"], 3)
+        for policy in report["politicas"].values():
+            self.assertEqual([item["case_config"] for item in policy["casos"]], list(map(str, paths)))
+            self.assertEqual(policy["resultados"]["compatible"], 4 if policy["episodios"] == 6 else 2)
+            self.assertEqual(policy["resultados"]["indeterminada"], 2 if policy["episodios"] == 6 else 1)
+            self.assertEqual(policy["casos"][0]["calidad_evidencia"]["zonas"], 1)
+        self.assertEqual(before, {path: path.read_bytes() for path in inputs})
+        error = self.run_cli("train.py", "--scenario", "evidence", "--case-list", listing,
+                             "--timesteps", "1", "--output", self.path / "case2.json", success=False)
+        self.assertIn("no puede sobrescribir", error.stderr)
+        self.assertEqual(before, {path: path.read_bytes() for path in inputs})
+
+    def test_case_list_validation(self):
+        listing = self.write("lista.json", "[]")
+        with self.assertRaises(ValueError):
+            load_evidence_list(listing)
+        listing.write_text(json.dumps(["case.json", "./case.json"]))
+        with self.assertRaisesRegex(ValueError, "duplicadas"):
+            load_evidence_list(listing)
+        self.config["support_mode"] = "partial"
+        self.write("case2.json", json.dumps(self.config))
+        listing.write_text(json.dumps(["case.json", "case2.json"]))
+        with self.assertRaisesRegex(ValueError, "mismos modos"):
+            load_evidence_list(listing)
 
 
 if __name__ == "__main__":

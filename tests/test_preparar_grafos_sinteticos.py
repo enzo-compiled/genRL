@@ -93,6 +93,23 @@ class PrepararGrafosTest(unittest.TestCase):
             self.assertIn("no hay k-mers", result.stderr)
             self.assertIn("salida parcial", result.stderr)
 
+    def test_multiple_families_written_in_manifest_and_truth(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "familias"
+            result = self.run_script(output, "--familias", "2")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            manifest = json.loads((output / "manifest.json").read_text())
+            self.assertEqual(manifest["parametros"]["familias"], 2)
+            folder = output / manifest["casos"][0]["directorio"]
+            genome = (folder / "genoma.fa").read_text().splitlines()[1]
+            intervals = (folder / "repeticiones.tsv").read_text().splitlines()[1:]
+            copies = [genome[int(start):int(end)] for start, end in
+                      (row.split("\t") for row in intervals)]
+            self.assertEqual(len(copies), 4)
+            self.assertEqual(copies[0], copies[1])
+            self.assertEqual(copies[2], copies[3])
+            self.assertNotEqual(copies[0], copies[2])
+
 
 if __name__ == "__main__":
     unittest.main()

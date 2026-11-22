@@ -94,6 +94,30 @@ class AdaptarEvidenciaTest(unittest.TestCase):
             self.assertIn("no contiene bifurcaciones", result.stderr)
             self.assertFalse(output.exists())
 
+    def test_batch_prepares_splits_and_reports_failures(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, output = root / "data", root / "evidence"
+            self.run_script("preparar_grafos_sinteticos.py", "--salida", source)
+            result = self.run_script("adaptar_conjunto_sintetico.py", "--conjunto", source,
+                                     "--salida", output, "--cobertura-unica", "4")
+            self.assertIn("zonas sin soporte", result.stdout)
+            from genrl.graph.evidence_config import load_evidence_list
+            for split, count in (("train", 3), ("validacion", 1), ("prueba", 1)):
+                cases, _, _ = load_evidence_list(output / f"{split}.json")
+                self.assertEqual(len(cases), count)
+            result = self.run_script("adaptar_conjunto_sintetico.py", "--conjunto", source,
+                                     "--salida", output, "--cobertura-unica", "4", ok=False)
+            self.assertIn("ya existe", result.stderr)
+            broken = root / "broken"
+            (source / "train/caso-0000/grafo.gfa").write_text(
+                "S\ta\tACGT\nS\tb\tGTTT\nL\ta\t+\tb\t+\t2M\n")
+            result = self.run_script("adaptar_conjunto_sintetico.py", "--conjunto", source,
+                                     "--salida", broken, "--cobertura-unica", "4", ok=False)
+            self.assertIn("caso-0000", result.stderr)
+            self.assertIn("adaptación fallida", result.stderr)
+            self.assertFalse((broken / "train.json").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

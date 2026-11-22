@@ -91,8 +91,167 @@ rutas relativas. No sobrescribe ni modifica los archivos de entrada.
 - La referencia y sus coordenadas solo alimentan el verificador; la selección
   de candidatos y las características se calculan a partir del grafo y las
   lecturas. El adaptador no usa `verdad_lecturas.tsv` ni `repeticiones.tsv`.
-  No crea Hi-C. No genera dependencias entre zonas ni múltiples casos por
-  ejecución; un entrenamiento con un caso fijo solo es una prueba técnica.
+  No crea Hi-C ni genera dependencias entre zonas.
+
+### Listas y adaptación por lotes
+
+El adaptador de lotes `scripts/adaptar_conjunto_sintetico.py` usa el manifiesto
+generado y crea `train.json`, `validacion.json` y `prueba.json`. Cada lista es
+un arreglo JSON no vacío de rutas de configuración relativas a la lista, por
+ejemplo `["train/caso-0000/case.json", "train/caso-0001/case.json"]`.
+No omite silenciosamente casos fallidos: se detiene con el caso y error, y
+deja una salida parcial. Las listas individuales rechazan rutas repetidas y
+modos `support_mode` o `join_overlap_mode` inconsistentes. No detectan
+automáticamente genomas copiados ni fugas entre listas; comprueba la
+procedencia y mantén conjuntos independientes. Los valores de normalización
+deben obtenerse con criterios equivalentes, incluso entre listas.
+
+`train.py --case-list` muestrea un caso uniformemente por episodio;
+`comparar_politicas.py --case-list` evalúa todas las políticas sobre cada
+caso de la lista. Su informe incluye zonas y zonas con soporte de lecturas
+por caso y los estados de las uniones. Los comandos de ejemplo están en el
+[README](../README.md#entrenar-con-varios-casos-sintéticos). `evaluate.py`
+conserva su interfaz de un solo caso.
+
+Los candidatos de `evidence` se fijan antes del episodio y no se actualiza
+la evidencia vecina: las diferencias de recompensa o continuidad por orden,
+si aparecen, no prueban una dependencia biológica. Es necesario analizar si
+los casos tienen más de una zona y señal suficiente para evaluar priorización.
+
+`preparar_grafos_sinteticos.py --familias N` inserta N familias de
+repeticiones por genoma, cada una con `--copias` copias; las filas de
+`repeticiones.tsv` están agrupadas por familia. Con el valor predeterminado 1
+se conserva el generador anterior. Las familias adicionales no garantizan
+zonas ni evidencias útiles: los filtros y la topología también influyen.
+
+`analizar_orden_evidence.py` procesa listas sin cargar ni entrenar un modelo.
+Informa zonas con soporte y estados de los candidatos seleccionados; para
+hasta seis zonas prueba cada permutación usando acciones válidas del entorno y
+registra recompensas, motivos de unión y deltas de continuidad por transición.
+Para casos mayores informa los estados en un recorrido por primera fila, pero
+marca el análisis de orden como no evaluado. La suma sin descuento y el
+retorno `sum(gamma**t * recompensa_t)` se resumen con mínimos, máximos y
+órdenes correspondientes. Puede haber diferencias de redondeo de punto
+flotante. La comparación se hace en memoria y no modifica las entradas.
+
+Una diferencia descontada puede reflejar únicamente que la recompensa se
+recibe antes; una diferencia de suma también puede proceder de que la
+continuidad se vuelve indeterminada y ese término se omite. Ninguna de las
+dos es evidencia por sí sola de una mejora biológica. La referencia y sus
+ubicaciones participan en el análisis: no deben usarse los resultados del
+conjunto de prueba para escoger reglas o hiperparámetros.
+
+### Diagnóstico de contexto exacto sintético
+
+`evaluar_contexto_sintetico.py --case-list /ruta/train.json` analiza **todas**
+las alternativas configuradas y marca la que selecciona la heurística, además
+de mostrar el estado del verificador conservador. Para cada enlace con
+secuencias ACGT completas y solapamiento `nM` coherente, concatena las
+secuencias orientadas descontando el solapamiento y busca exactamente esa
+secuencia completa en ambas hebras de la referencia. Informa el número total
+de ocurrencias orientadas y hasta diez ejemplos con referencia, coordenadas
+0-based semiabiertas, hebra y hasta 20 bases flanqueantes a cada lado, en el
+sentido del enlace. Los flancos pueden ser más cortos en extremos de referencia.
+Un palíndromo puede contar dos orientaciones en una misma posición.
+
+`encontrado` indica presencia exacta del enlace en al menos una posición,
+no que una copia concreta esté resuelta o que el ensamblaje sea correcto.
+`sin_coincidencia_exacta` no es una etiqueta de error: cambios, errores,
+referencias incompletas u otras limitaciones pueden impedir la coincidencia.
+`no_evaluable` indica secuencias o solapamientos no admitidos; no se interpreta
+como ausencia. El diagnóstico rechaza símbolos fuera de ACGT, no hace
+alineamiento aproximado y es apropiado para referencias sintéticas pequeñas,
+no para evaluar directamente datos reales de gran tamaño. La referencia
+fue usada tanto para generar como para evaluar estos datos; no es una
+validación independiente. No usa `verdad_lecturas.tsv` ni asigna identidades
+de copia. Varias alternativas exactas en una zona revelan que el enlace de
+dos segmentos es insuficiente para resolver la repetición.
+
+Con `comparar_politicas.py ... --scenario evidence --contexto-exacto`, el
+diagnóstico de cada enlace seleccionado se agrega a sus transiciones, pero
+no modifica la observación, las decisiones, el verificador conservador ni la
+recompensa. Sin esa opción el formato de la comparación permanece igual.
+Estos datos usan la referencia: no se deben usar resultados de prueba para
+escoger parámetros. No se debe cambiar la recompensa sin definir y validar
+un objetivo que distinga contexto y ocurrencias.
+
+### Recorridos y presupuesto sintéticos
+
+`analizar_recorridos_sinteticos.py` recibe por separado `--case-config` del
+adaptador y `--caso` del generador. Verifica que el GFA y el genoma sean los
+mismos archivos, y valida los IDs, coordenadas, hebras y conteos de errores de
+las lecturas contra la referencia. También carga `repeticiones.tsv`. No modifica
+datos ni utiliza la verdad para cambiar características, selección o recompensa.
+Por diseño procesa un solo genoma de referencia y un solo caso cada vez.
+
+Para cada zona enumera la combinación de enlaces entrantes y salientes
+`+/+` como recorrido simple de tres segmentos: entrada, segmento central,
+salida. Muestra si la salida es la elegida por la heurística, no elige una
+entrada ni propone una resolución de copia. Hay un límite explícito
+`--max-recorridos` (5000 por defecto, máximo 10000); al excederlo falla en vez
+de omitir alternativas. Ciclos, secuencias ausentes y solapamientos no
+compatibles quedan `no_evaluable`; orientaciones distintas de `+/+` provocan
+un error explícito. Recorridos de longitud mayor no se buscan.
+
+Busca cada secuencia completa en ambas hebras, incluyendo coincidencias
+solapadas, y muestra todas sus ocurrencias, coordenadas de los tres segmentos
+y los intervalos insertados que solapan el central. Las coordenadas son
+0-based y semiabiertas en la referencia, también en hebra inversa.
+Se admiten solapamientos de ambos enlaces que se superponen dentro del
+segmento central: se verifica la concordancia de secuencias por enlace y
+contra el recorrido acumulado antes de buscarlo. Esto solo amplía el
+diagnóstico sintético; el cálculo de continuidad y la recompensa del entorno
+conservan sus propias reglas conservadoras. Ese solapamiento **no asigna una
+identidad de copia** ni requiere que los intervalos coincidan exactamente.
+`sin_coincidencia_exacta` no significa error. Un palíndromo puede producir dos
+ocurrencias orientadas en las mismas coordenadas.
+
+Para cada ocurrencia usa el origen simulado para listar lecturas que cubren al
+menos una base exclusiva de cada segmento exterior. Una lectura sin errores
+se marca con mapeo exacto único solo si su secuencia tiene una única
+coincidencia orientada en toda la referencia; para lecturas con errores el
+campo es `null`, no se supone que sean no únicas. La cobertura de ambos
+flancos es verdad simulada: **no significa que el alineador haya encontrado
+ese recorrido completo**. Las lecturas no identifican una copia de manera
+automática; tampoco se prueban lecturas parcialmente alineadas o mapeos
+aproximados.
+
+La auditoría GAF examina alineamientos de lectura completa y dos segmentos
+`+/+`, compara secuencias y busca todas las ocurrencias exactas de ese enlace.
+`compatible_origen` indica que el origen simulado coincide con al menos una
+posición proyectada; `incompatible_origen` indica que ninguna de las
+ocurrencias exactas del enlace coincide con ese origen, no necesariamente un
+error biológico; `no_evaluable` indica que no se pudo aplicar esa regla. No
+analiza lecturas omitidas del GAF ni calcula sensibilidad del alineador.
+
+Opcionalmente `--modelo ... --presupuesto k` compara el DQN, azar y las dos
+heurísticas sobre el mismo caso. Tras producir el orden de cada política,
+cuenta en sus primeras `min(k, número de zonas)` cuántas zonas tienen **algún**
+recorrido de salida seleccionada con una única ocurrencia orientada y al
+menos una lectura puente sin errores de mapeo exacto único en la referencia.
+Es un indicador oracular de potencial bajo esta definición estricta, no una
+resolución propuesta o verificada, ni una medida completa de sensibilidad:
+recorridos no evaluables, otras entradas, errores y datos omitidos limitan el
+resultado. Se informa la media por episodio; azar tiene varias repeticiones.
+El modelo anterior se entrenó en casos de una sola zona: usarlo aquí es solo
+una demostración técnica, no una comparación concluyente. Reservar prueba y
+usar validación para elegir criterios.
+
+`resumir_conjunto_sintetico.py --conjunto /ruta/lote --case-list /ruta/train.json`
+audita todos los casos de una lista. Empareja cada configuración por la ruta
+GFA registrada en el manifiesto original, no por posición de la lista; el
+análisis individual verifica además que la referencia sea la misma. Rechaza
+casos duplicados, rutas fuera del conjunto y entradas faltantes o incoherentes;
+no omite casos fallidos. Muestra resúmenes por caso y agregados, con
+`--detalle` para conservar recorridos y alineamientos. Solo lee las entradas.
+
+Los contadores de ocurrencias y lecturas puente se refieren a combinaciones
+de recorrido y posición: una misma lectura puede contarse varias veces. Las
+zonas con salida no evaluable o sin entrada pueden solaparse con las zonas
+con potencial. Las que no satisfacen el indicador no se clasifican como
+irresolubles: podrían carecer de datos o contener recorridos no evaluables.
+El resumen no compara políticas ni modifica el DQN; para comparación por
+presupuesto se usa la herramienta individual descrita arriba.
 
 ### Guardado, evaluación y continuación
 
@@ -127,10 +286,11 @@ el modelo, siempre que se cumpla lo siguiente:
   columnas, las fórmulas de normalización y la regla de máscara. La cobertura,
   N50 y escala Hi-C pueden depender del conjunto, pero deben obtenerse con
   criterios equivalentes. SB3 comprueba espacios, **no** esta compatibilidad
-  semántica; el CLI tampoco la verifica automáticamente.
+  semántica; una lista comprueba los modos de soporte y unión, pero no la
+  equivalencia de los demás criterios de normalización.
 - Conservar configuración, parámetros, versiones y procedencia por separado
-  y respetar la separación entre entrenamiento y evaluación. Este CLI utiliza
-  **un único caso fijo** por ejecución y no genera una evaluación independiente.
+  y respetar la separación entre entrenamiento y evaluación. Para múltiples
+  casos usa listas separadas; la separación depende de su procedencia.
 
 El replay buffer **no se guarda ni carga con estos comandos**: al reanudar se
 empieza con un búfer nuevo. SB3 dispone de `save_replay_buffer` y

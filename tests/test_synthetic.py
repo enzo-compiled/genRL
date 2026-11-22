@@ -21,6 +21,21 @@ class SyntheticTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             random_genome(100, 1, repeat_length=40, repeat_copies=2)
 
+    def test_multiple_repeat_families(self):
+        genome, intervals = random_genome(1200, 9, repeat_length=40, repeat_copies=3,
+                                          repeat_families=3)
+        copies = [genome[start:end] for start, end in intervals]
+        self.assertEqual(len(copies), 9)
+        for i in range(0, 9, 3):
+            self.assertEqual(len(set(copies[i:i + 3])), 1)
+        self.assertEqual(len(set(copies)), 3)
+        self.assertEqual((genome, intervals), random_genome(
+            1200, 9, repeat_length=40, repeat_copies=3, repeat_families=3))
+        with self.assertRaises(ValueError):
+            random_genome(100, 1, repeat_length=20, repeat_copies=2, repeat_families=2)
+        with self.assertRaises(ValueError):
+            random_genome(100, 1, repeat_families=0)
+
     def test_reads_match_truth(self):
         genome, _ = random_genome(1000, 2)
         reads = simulate_reads(genome, 100, coverage=5, error_rate=0.0, seed=3)

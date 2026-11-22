@@ -124,3 +124,30 @@ def ensure_output_safe(output, input_paths):
         source = Path(source)
         if resolved == source.resolve() or (target.exists() and source.exists() and target.samefile(source)):
             raise ValueError(f"El checkpoint no puede sobrescribir una entrada: {source}")
+
+
+def load_evidence_list(list_path):
+    """Carga una lista JSON de configuraciones relativas a la lista."""
+    list_path = Path(list_path).resolve()
+    with list_path.open(encoding="utf-8") as handle:
+        paths = json.load(handle, object_pairs_hook=_unique_pairs)
+    if not isinstance(paths, list) or not paths:
+        raise ValueError("La lista debe ser un arreglo JSON no vacío de rutas")
+    configs = [(list_path.parent / _text(path, "ruta de caso")).resolve() for path in paths]
+    if len(set(configs)) != len(configs):
+        raise ValueError("La lista contiene rutas de caso duplicadas")
+    cases, inputs = [], {list_path}
+    modes = set()
+    for path in configs:
+        with path.open(encoding="utf-8") as handle:
+            config = json.load(handle, object_pairs_hook=_unique_pairs)
+        if not isinstance(config, dict):
+            raise ValueError(f"{path}: se esperaba un objeto JSON")
+        modes.add((_text(config.get("support_mode", "complete"), "support_mode"),
+                   _text(config.get("join_overlap_mode", "tolerant"), "join_overlap_mode")))
+        case, case_inputs = load_evidence_config(path)
+        cases.append(case)
+        inputs.update(case_inputs)
+    if len(modes) != 1:
+        raise ValueError("Los casos deben usar los mismos modos de soporte y unión")
+    return tuple(cases), inputs, tuple(configs)

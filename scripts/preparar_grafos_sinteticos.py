@@ -23,6 +23,8 @@ def main():
     parser.add_argument("--genoma", type=int, default=2000, help="Longitud del genoma en bases")
     parser.add_argument("--repeticion", type=int, default=100, help="Longitud de cada repetición")
     parser.add_argument("--copias", type=int, default=3)
+    parser.add_argument("--familias", type=int, default=1,
+                        help="Número de familias de repeticiones por genoma")
     parser.add_argument("--divergencia", type=float, default=0.0)
     parser.add_argument("--lectura", type=int, default=100, help="Longitud de lectura en bases")
     parser.add_argument("--cobertura", type=float, default=8.0, help="Cobertura simulada antes de filtrar hebras")
@@ -33,8 +35,8 @@ def main():
 
     if args.semilla < 0 or min(args.train, args.validacion, args.prueba) < 1:
         parser.error("la semilla debe ser no negativa y cada conjunto necesita al menos un genoma")
-    if (args.genoma <= 0 or args.repeticion <= 0 or args.copias < 2
-            or args.copias * args.repeticion > args.genoma // 2):
+    if (args.genoma <= 0 or args.repeticion <= 0 or args.copias < 2 or args.familias < 1
+            or args.familias * args.copias * args.repeticion > args.genoma // 2):
         parser.error("parámetros de genoma o repeticiones inválidos")
     if not 2 <= args.k <= args.lectura <= args.genoma or args.minimo < 1:
         parser.error("se requiere 2 <= k <= lectura <= genoma y minimo >= 1")
@@ -62,6 +64,7 @@ def main():
             genome, intervals = random_genome(
                 args.genoma, seed, repeat_length=args.repeticion,
                 repeat_copies=args.copias, repeat_divergence=args.divergencia,
+                repeat_families=args.familias,
             )
             reads = simulate_reads(genome, args.lectura, args.cobertura, args.error, seed)
             forward = [read for read in reads if read[3] == "+"]

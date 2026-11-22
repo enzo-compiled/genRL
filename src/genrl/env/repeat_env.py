@@ -17,16 +17,25 @@ from genrl.reference.verifier import check_join
 class RepeatResolutionEnv(gym.Env):
     metadata = {"render_modes": []}
 
-    def __init__(self, seeds=range(400), scenario="independent", evidence_case=None):
+    def __init__(self, seeds=range(400), scenario="independent", evidence_case=None, evidence_cases=None):
         super().__init__()
         self.seeds = tuple(seeds)
         if not self.seeds or any(isinstance(s, bool) or not isinstance(s, int) or s < 0 for s in self.seeds):
             raise ValueError("seeds debe contener enteros no negativos")
         if scenario not in ("independent", "coupled", "evidence"):
             raise ValueError("Escenario desconocido")
-        if (scenario == "evidence") != isinstance(evidence_case, EvidenceCase):
+        if evidence_cases is not None:
+            if evidence_case is not None or scenario != "evidence":
+                raise ValueError("evidence_cases solo se admite para evidence y sin evidence_case")
+            evidence_cases = tuple(evidence_cases)
+            if not evidence_cases or not all(isinstance(case, EvidenceCase) for case in evidence_cases):
+                raise ValueError("evidence_cases debe contener casos válidos")
+        elif scenario == "evidence" and isinstance(evidence_case, EvidenceCase):
+            evidence_cases = (evidence_case,)
+        elif scenario == "evidence" or evidence_case is not None:
             raise ValueError("evidence_case es obligatorio solo para el escenario evidence")
         self.scenario = scenario
+        self._evidence_cases = evidence_cases
         self._evidence_case = evidence_case
         self._base_case = make_coupled_case() if scenario == "coupled" else None
         self.action_space = gym.spaces.Discrete(K)
@@ -45,17 +54,33 @@ class RepeatResolutionEnv(gym.Env):
         mask[:len(self._visible)] = 1
         return mask
 
+    @property
+    def visible_zone_ids(self):
+        """Identificadores de las filas visibles en la observación actual."""
+        return tuple(self._visible)
+
     def reset(self, *, seed=None, options=None):
         super().reset(seed=seed)
         options = {} if options is None else options
-        if set(options) - {"case_seed"}:
+        if set(options) - {"case_seed", "case_index"}:
             raise ValueError("Opciones desconocidas")
+        if "case_index" in options and self._evidence_cases is None:
+            raise ValueError("case_index solo se admite en evidence")
         case_seed = options.get("case_seed")
         if case_seed is None:
             case_seed = self.seeds[int(self.np_random.integers(len(self.seeds)))]
         if isinstance(case_seed, bool) or not isinstance(case_seed, int) or case_seed not in self.seeds:
             raise ValueError("case_seed fuera del conjunto")
-        if self._evidence_case is not None:
+        case_index = None
+        if self._evidence_cases is not None:
+            case_index = options.get("case_index")
+            if case_index is None:
+                case_index = (0 if len(self._evidence_cases) == 1
+                              else int(self.np_random.integers(len(self._evidence_cases))))
+            if (isinstance(case_index, bool) or not isinstance(case_index, int)
+                    or not 0 <= case_index < len(self._evidence_cases)):
+                raise ValueError("case_index fuera del conjunto")
+            self._evidence_case = self._evidence_cases[case_index]
             self.zones = [{"id": name, "features": list(features), "ambiguity": ambiguity, "candidate": candidate}
                           for name, features, ambiguity, candidate in self._evidence_case.zones]
         elif self._base_case is None:
@@ -69,7 +94,10 @@ class RepeatResolutionEnv(gym.Env):
         self._steps = 0
         self._done = False
         obs = self._observe()
-        return obs, {"action_mask": self.get_action_mask(), "case_seed": case_seed}
+        info = {"action_mask": self.get_action_mask(), "case_seed": case_seed}
+        if case_index is not None:
+            info["case_index"] = case_index
+        return obs, info
 
     def step(self, action):
         if self._done:
