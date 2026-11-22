@@ -121,6 +121,43 @@ python scripts/evaluate.py checkpoints/coupled.zip --scenario coupled
 Los detalles del caso acoplado y las columnas están en
 [escenario acoplado](docs/escenario-acoplado.md).
 
+### Comparar políticas
+
+Para comparar el modelo con azar y reglas sencillas sobre los mismos casos:
+
+```bash
+python scripts/comparar_politicas.py checkpoints/coupled.zip \
+  --scenario coupled --seed 42 --random-repeats 100
+python scripts/comparar_politicas.py checkpoints/independent.zip \
+  --scenario independent --seed 42 --random-repeats 20
+python scripts/comparar_politicas.py checkpoints/evidence-sintetico.zip \
+  --scenario evidence --case-config /ruta/case.json --seed 42 --random-repeats 20
+```
+
+La última línea de salida es JSON; se puede guardar en un archivo nuevo sin
+sobrescribir entradas. Las políticas reciben la misma observación y máscara:
+
+- `dqn`: acción válida con mayor Q, sin exploración.
+- `azar`: elige uniformemente entre zonas visibles válidas; la semilla y las
+  repeticiones son configurables.
+- `mayor_ambiguedad`: elige la primera fila, ordenada por ambigüedad
+  descendente por el entorno.
+- `mayor_margen_lecturas`: elige la fila con mayor margen de soporte de
+  lecturas (columna 4); los empates se resuelven por orden de fila.
+
+El informe incluye número de casos distintos y episodios, recompensa media
+**sin descuento**, resultados, primera decisión y detalle de cada transición.
+En `evidence` se reportan estados de unión y continuidad, sin convertir
+`indeterminada` en acierto o error. La recompensa no es calidad biológica ni
+equivale necesariamente al objetivo descontado del DQN. Los conteos de azar
+acumulan todas sus repeticiones: comparar tasas o medias, no conteos brutos con
+los de políticas deterministas. `coupled` y `evidence` son un único caso fijo;
+repetir azar no crea casos independientes. `independent` evalúa 100 semillas,
+pero al procesar todas las zonas su conteo total no mide calidad del orden.
+En ese escenario las características son simuladas: la columna de margen no
+proviene de lecturas reales. La comparación de `evidence` todavía acepta un
+solo caso y no demuestra generalización.
+
 ### Evidencias GFA/GAF/Hi-C
 
 `evidence` recibe un **caso explícito**, sus zonas y candidatos, cobertura,

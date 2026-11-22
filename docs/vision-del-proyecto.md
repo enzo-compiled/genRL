@@ -8,6 +8,11 @@ prototipo de investigación, no un ensamblador completo ni una solución
 validada biológicamente. El desarrollo inicial se hace en local; más adelante
 se considera un clúster para cargas mayores.
 
+El alcance prioritario actual es estudiar el **orden de atención de las
+zonas**, no recorrer el grafo para producir un ensamblaje completo. Un agente
+que elija aristas sucesivas y construya contigs queda como posible trabajo
+futuro; no se presupone que la priorización actual lo resuelva.
+
 ## Parte biológica: del ADN a un grafo
 
 Los datos previstos incluyen lecturas Illumina, Oxford Nanopore (ONT) y Hi-C
@@ -129,3 +134,52 @@ El flujo existente de guardado y continuación, sus requisitos de
 compatibilidad y la ausencia de restauración automática del replay buffer y
 el estado aleatorio se documentan en
 [integración de evidencias](integracion-evidencias.md#guardado-evaluación-y-continuación).
+
+## Evaluación por etapas
+
+La comparación formal con ensambladores completos como Flye y SPAdes puede
+quedar para después del desarrollo y entrenamiento inicial. No obstante,
+conviene definir desde el principio las métricas y los conjuntos separados,
+y comparar durante el desarrollo el DQN con azar y heurísticas sencillas
+**sobre los mismos casos y la misma tarea de priorización**. La validación
+sirve para elegir el diseño y los parámetros; el conjunto de prueba se reserva
+para una evaluación final después de esas decisiones. Repetir entrenamientos
+con distintas semillas y reportar resultados por caso y agregados.
+
+En primer lugar se evaluará la priorización: calidad y disponibilidad de la
+evidencia, decisiones compatibles, incompatibles e indeterminadas, efecto del
+orden y costo de ejecución, sin convertir una unión indeterminada en acierto o
+error. Las métricas de continuidad son experimentales y no sustituyen una
+evaluación de ensamblaje completo. Se deben diseñar casos donde existan varias
+zonas y el orden pueda tener un efecto medible.
+
+El script `comparar_politicas.py` permite comparar un checkpoint con azar,
+mayor ambigüedad y mayor margen de lecturas en los mismos escenarios; sus
+reglas, salidas y limitaciones están en
+[README](../README.md#comparar-políticas). La comparación de `evidence` todavía
+usa un solo caso y no reemplaza una evaluación con conjuntos separados.
+
+Una comparación formal de **ensamblajes completos** con Flye o SPAdes requiere
+una salida comparable, datos adecuados, condiciones de cómputo documentadas
+y métricas de calidad y recursos aplicables a todos los métodos. Mientras genRL
+solo priorice zonas y no produzca ensamblajes completos, no se puede afirmar
+una comparación equivalente de calidad de contigs ni una mejora sobre esos
+ensambladores. Esa comparación queda condicionada al trabajo futuro o a una
+integración con un flujo que sí produzca una salida comparable.
+
+### Antes de usar datos reales en clúster
+
+El prototipo aún no está listo para afirmar que un entrenamiento con datos
+Illumina, ONT y Hi-C será válido o escalable. Faltan, como mínimo: acordar y
+verificar formatos y preparación locales sin compartir datos confidenciales;
+producir zonas, alineamientos, cobertura, contactos y ubicaciones fiables para
+el subconjunto GFA/GAF admitido; definir normalización y validación cuando no
+haya referencia; admitir varios casos separados y reportar su calidad; y
+medir memoria y tiempo con un subconjunto autorizado. El adaptador sintético
+de coincidencias exactas no es un alineador de lecturas reales.
+
+También se necesita conocer el gestor de trabajos, recursos, rutas y entorno
+del clúster; las plantillas actuales no lanzan trabajos. La portabilidad del
+checkpoint no restaura el replay buffer ni el estado aleatorio. Una prueba
+pequeña autorizada puede ayudar a identificar requisitos, pero no equivale a
+validar un entrenamiento completo o la calidad biológica.

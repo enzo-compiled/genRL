@@ -73,6 +73,13 @@ class EvidenceCliTest(unittest.TestCase):
         self.assertEqual(report["continuity"][0]["n50_after"], 8)
         self.assertAlmostEqual(report["continuity"][0]["normalized_delta"], 1 / 3)
         self.assertEqual(before, {path: path.read_bytes() for path in paths})
+        comparison = self.run_cli("comparar_politicas.py", resumed, "--scenario", "evidence",
+                                  "--case-config", paths[-1], "--random-repeats", "3")
+        report = json.loads(comparison.stdout.splitlines()[-1])
+        self.assertEqual(report["casos_distintos"], 1)
+        self.assertEqual(report["politicas"]["azar"]["resultados"], {"compatible": 3})
+        self.assertEqual(report["politicas"]["dqn"]["primeras_decisiones"], {"compatible": 1})
+        self.assertEqual(before, {path: path.read_bytes() for path in paths})
 
         self.config["placements"]["b"][0]["start"] = 16
         self.config["placements"]["b"][0]["end"] = 20
@@ -83,6 +90,10 @@ class EvidenceCliTest(unittest.TestCase):
         self.write_config()
         result = self.run_cli("evaluate.py", resumed, "--scenario", "evidence", "--case-config", paths[-1])
         self.assertEqual(json.loads(result.stdout.splitlines()[-1])["join_status"]["indeterminada"], 1)
+        comparison = self.run_cli("comparar_politicas.py", resumed, "--scenario", "evidence",
+                                  "--case-config", paths[-1], "--random-repeats", "2")
+        report = json.loads(comparison.stdout.splitlines()[-1])
+        self.assertEqual(report["politicas"]["azar"]["resultados"], {"indeterminada": 2})
         self.write("graph.gfa", "S\ta\tAAAA\nS\tb\tCCCC\nS\tc\tGGGG\nL\ta\t+\tb\t+\t*\nL\ta\t+\tc\t+\t*\n")
         self.write("reads.gaf", "")
         result = self.run_cli("evaluate.py", resumed, "--scenario", "evidence", "--case-config", paths[-1])
