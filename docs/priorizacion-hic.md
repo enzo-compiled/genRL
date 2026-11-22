@@ -102,7 +102,7 @@ comparar condiciones de forma controlada antes de sacar conclusiones.
 - Revisar localmente si se conserva el emparejamiento de lecturas Hi-C; no
   hace falta compartir los datos confidenciales.
 - Acordar con el equipo la escala de los candidatos y cómo asociar contactos
-  a segmentos o caminos del grafo construido en C.
+  a segmentos o caminos del grafo construido en Python.
 - Diseñar ejemplos sintéticos más realistas y evaluación con referencias
   conocidas, evitando fugas entre genomas de entrenamiento y prueba.
 - Explorar recompensas, abstención y casos sin solución observable; este

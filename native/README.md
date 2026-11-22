@@ -1,8 +1,9 @@
-# Procesamiento nativo en C
+# Reserva histórica para procesamiento en C
 
-`src/` e `include/` estan reservados para la implementacion de k-mers y del
-grafo de De Bruijn; `tests/` para sus pruebas. La herramienta de compilacion,
-el contrato de entrada y salida y la interfaz con Python estan por definir.
+El plan original contemplaba implementar aquí el procesamiento de k-mers y
+grafos. El cambio de planes llevó esa implementación a
+[`src/genrl/bruijn/`](../src/genrl/bruijn/) en Python. Este directorio es una
+reserva histórica vacía y no participa en el flujo actual.
 
-Documentar las convenciones del grafo y los metadatos necesarios cuando se
-acuerden. Los datos de prueba deben ser pequenos y sinteticos.
+Consulta la [visión del proyecto](../docs/vision-del-proyecto.md) para el
+estado y las limitaciones actuales.

@@ -3,7 +3,9 @@
 Esta guía presenta conceptos básicos de redes neuronales usando como ejemplo
 el experimento local de priorización de bifurcaciones con Hi-C simulado.
 El modelo es didáctico: todavía no procesa un grafo biológico ni datos Hi-C
-reales.
+reales. Describe un **prototipo anterior**, no la red del entorno actual
+`RepeatResolutionEnv`; para el estado actual, ver la
+[visión del proyecto](vision-del-proyecto.md).
 
 ## 1. ¿Qué es una red neuronal?
 

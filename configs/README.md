@@ -5,4 +5,5 @@ herramienta de configuracion, definir su esquema y validacion, y registrar la
 configuracion efectiva junto a cada ejecucion.
 
 No incluir datos sensibles ni asumir que las rutas locales existen en el
-cluster. Los parametros del entorno y del DQN siguen pendientes de diseno.
+cluster. Estas plantillas no configuran actualmente los scripts; consulta la
+[visión del proyecto](../docs/vision-del-proyecto.md) para el estado actual.

@@ -9,6 +9,8 @@ description = "Prototipo de aprendizaje por refuerzo sobre grafos"
 requires-python = ">=3.9"
 dependencies = [
     "gymnasium>=1.0,<2",
+    "matplotlib>=3.5",
+    "networkx>=2.8",
     "numpy>=1.21",
     "stable-baselines3>=2.3,<3",
     "torch>=1.13",

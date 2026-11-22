@@ -1,8 +1,11 @@
 # Entorno Gymnasium y DQN para explorar grafos de ensamblaje
 
 > Nota: este documento describe las primeras etapas y parte de su estado es
-> histórico. Para el experimento posterior con Hi-C simulado, consultar
-> [Priorización de bifurcaciones](priorizacion-hic.md).
+> histórico: las afirmaciones sobre estado y pasos pendientes describen ese
+> momento, no el proyecto actual. La construcción del grafo se implementó
+> posteriormente en Python, no en C. Consultar la
+> [visión actual](vision-del-proyecto.md) y, para el experimento posterior
+> con Hi-C simulado, [Priorización de bifurcaciones](priorizacion-hic.md).
 
 ## Contexto y objetivo
 
@@ -12,21 +15,19 @@ posibles en un grafo, el agente tendría que aprender a favorecer los caminos
 útiles y evitar los que no sirven.
 
 Los datos previstos incluyen lecturas Illumina, Oxford Nanopore y Hi-C de una
-misma especie, disponibles en FASTA. El procesamiento de entrada, la
-formación de k-mers y la construcción del grafo de De Bruijn están previstos
-en C; el entorno de aprendizaje se desarrolla en Python con Gymnasium. La
-interfaz entre ambos todavía debe acordarse.
+misma especie, disponibles en FASTA. Al escribir esta etapa se preveía
+construir el grafo en C; posteriormente se implementó en Python. El entorno de
+aprendizaje también se desarrolla en Python con Gymnasium.
 
 El desarrollo y las pruebas iniciales se harán localmente; el entrenamiento
 a gran escala está previsto para un clúster.
 
 ## Estado actual
 
-Existe un entorno didáctico en
+En esta etapa existía un entorno didáctico en
 [`graph_env.py`](../src/genrl/prototypes/envs/graph_env.py). Funciona con un grafo
 sintético fijo y permite practicar el ciclo de un entorno Gymnasium. **Todavía
-no hay un agente DQN conectado, entrenamiento, guardado de modelos ni
-integración con el código en C.**
+no había un agente DQN conectado ni entrenamiento y guardado de modelos.**
 
 El entorno actual no construye k-mers, no procesa datos reales y no descarta
 caminos permanentemente. Sus resultados no son una medida de calidad de
@@ -184,8 +185,8 @@ experiencias y recursos, y la información local puede ser insuficiente.
    condiciones de finalización.
 4. Acordar qué evidencia aportará cada tecnología de secuenciación y verificar
    los metadatos y el emparejamiento disponibles para Hi-C.
-5. Definir con el equipo la interfaz C/Python y el acceso eficiente al grafo
-   sin asumir que puede cargarse o copiarse entero en memoria.
+5. Definir con el equipo el acceso eficiente al grafo sin asumir que puede
+   cargarse o copiarse entero en memoria.
 6. Diseñar la ejecución y los checkpoints para los recursos y el almacenamiento
    del clúster.
 
