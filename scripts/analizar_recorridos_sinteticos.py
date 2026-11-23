@@ -68,7 +68,8 @@ def budget_comparison(case, zones, model_path, budget, seed, repeats, device):
         with redirect_stdout(sys.stderr):
             model = MaskedDQN.load(model_path, env=env, device=device)
         policies = {}
-        for policy in ("dqn", "azar", "mayor_ambiguedad", "mayor_margen_lecturas"):
+        for policy in ("dqn", "azar", "mayor_ambiguedad", "mayor_margen_lecturas",
+                       "mayor_soporte_lecturas", "soporte_y_margen"):
             runs = []
             for index in range(repeats if policy == "azar" else 1):
                 result = episode(env, 0, policy, model, np.random.SeedSequence([seed, index]))

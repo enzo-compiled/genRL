@@ -223,6 +223,30 @@ evaluables, lecturas puente y auditoría GAF. `--detalle` añade los recorridos
 completos por caso. El indicador de potencial es experimental y las zonas
 sin potencial demostrado no son necesariamente errores o irresolubles.
 
+Para comparar seis políticas al priorizar las primeras dos zonas (DQN,
+azar, ambigüedad, margen, soporte, y soporte con desempate por margen):
+
+```bash
+python scripts/train.py --scenario evidence \
+  --case-list data/synthetic/evidence-familias-01/train.json \
+  --timesteps 5000 --seed 42 --device cpu \
+  --output checkpoints/evidence-multizona-5000.zip
+python scripts/resumir_conjunto_sintetico.py \
+  --conjunto data/synthetic/lote-familias-01 \
+  --case-list data/synthetic/evidence-familias-01/train.json \
+  --modelo checkpoints/evidence-multizona-5000.zip --presupuesto 2 \
+  --semilla 42 --repeticiones-azar 100
+python scripts/resumir_conjunto_sintetico.py \
+  --conjunto data/synthetic/lote-familias-01 \
+  --case-list data/synthetic/evidence-familias-01/validacion.json \
+  --modelo checkpoints/evidence-multizona-5000.zip --presupuesto 2 \
+  --semilla 42 --repeticiones-azar 100
+```
+
+El resumen agregado promedia primero dentro de cada caso y luego da el mismo
+peso a cada caso. Interpreta el indicador como potencial oracular experimental,
+no como resolución validada. Mantén `prueba.json` reservada.
+
 ## Escenarios y uso
 
 El entorno entrega hasta ocho zonas como una matriz `(8, 8)`, con la primera
@@ -270,6 +294,9 @@ sobrescribir entradas. Las políticas reciben la misma observación y máscara:
   descendente por el entorno.
 - `mayor_margen_lecturas`: elige la fila con mayor margen de soporte de
   lecturas (columna 4); los empates se resuelven por orden de fila.
+- `mayor_soporte_lecturas`: elige la fila con mayor soporte (columna 3).
+- `soporte_y_margen`: maximiza primero el soporte de lecturas (columna 3) y
+  desempata con el margen (columna 4).
 
 El informe incluye número de casos distintos y episodios, recompensa media
 **sin descuento**, resultados, primera decisión y detalle de cada transición.

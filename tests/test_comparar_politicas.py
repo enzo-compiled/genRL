@@ -21,9 +21,12 @@ class ComparePoliciesTest(unittest.TestCase):
         obs = np.zeros((8, 8), dtype=np.float32)
         obs[:2, 0] = 1
         obs[0, 4], obs[1, 4] = 0.1, 0.9
+        obs[0, 3], obs[1, 3] = 0.8, 0.2
         rng = np.random.default_rng(42)
         self.assertEqual(comparison.select_action("mayor_ambiguedad", obs, None, rng), 0)
         self.assertEqual(comparison.select_action("mayor_margen_lecturas", obs, None, rng), 1)
+        self.assertEqual(comparison.select_action("mayor_soporte_lecturas", obs, None, rng), 0)
+        self.assertEqual(comparison.select_action("soporte_y_margen", obs, None, rng), 0)
         self.assertTrue(all(comparison.select_action("azar", obs, None, rng) in (0, 1)
                             for _ in range(100)))
 

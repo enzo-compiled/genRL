@@ -5,6 +5,41 @@ construido por `load_evidence_case`. Este adaptador es experimental: no
 extrae zonas automáticamente ni implementa un ensamblador. Los escenarios
 `independent` y `coupled` no cambian.
 
+## Preflight local de lecturas reales
+
+Antes de cualquier conversión o entrenamiento, `scripts/validar_lecturas.py`
+comprueba en streaming la integridad gzip (leyendo cada archivo hasta el final),
+la estructura FASTQ, secuencia/calidad, alfabeto IUPAC y correspondencia de
+pares R1/R2. Para ONT acepta FASTA comprimido o plano, incluidas secuencias
+multilínea. El resumen contiene conteos y estadísticas agregadas, sin secuencias
+ni identificadores de lecturas; `--json-out` crea un reporte nuevo y falla si
+la ruta ya existe. No almacena los IDs ni las secuencias de todas las lecturas;
+mantiene un histograma de longitudes para calcular N50.
+
+Si los datos están en un directorio `genRL/` junto a `Illumina/`, `hic/` y
+`ONT/`, mantén el clon en un subdirectorio independiente para no mezclar ni
+sobrescribir los datos crudos. Por ejemplo:
+
+```bash
+cd /ruta/al/directorio/genRL
+git clone https://github.com/enzo-compiled/genRL.git code
+cd code
+python scripts/validar_lecturas.py \
+  --illumina-r1 ../Illumina/trimmed1.fastq.gz \
+  --illumina-r2 ../Illumina/trimmed2.fastq.gz \
+  --hic-r1 ../hic/X94_S1_R1_001.fastq.gz \
+  --hic-r2 ../hic/X94_S1_R2_001.fastq.gz \
+  --ont ../ONT/corrected_alloro_minQ10-10kb.fasta.gz \
+  --json-out ../analysis/preflight-lecturas.json
+```
+
+El reporte se escribe solo si esa ruta no existe; el resultado también se
+imprime en la terminal. Ajusta las rutas al directorio real y usa una ruta nueva
+para cada reporte. Este preflight solo valida archivos: no construye un grafo,
+no genera GFA/GAF ni tabla de contactos Hi-C, y no prepara casos `evidence`.
+Por tanto, pasar el preflight no significa que esos datos ya puedan entrenarse
+con el modelo actual.
+
 ## Entradas explícitas
 
 ### CLI: configuración JSON
@@ -224,18 +259,22 @@ ocurrencias exactas del enlace coincide con ese origen, no necesariamente un
 error biológico; `no_evaluable` indica que no se pudo aplicar esa regla. No
 analiza lecturas omitidas del GAF ni calcula sensibilidad del alineador.
 
-Opcionalmente `--modelo ... --presupuesto k` compara el DQN, azar y las dos
-heurísticas sobre el mismo caso. Tras producir el orden de cada política,
-cuenta en sus primeras `min(k, número de zonas)` cuántas zonas tienen **algún**
+Opcionalmente `--modelo ... --presupuesto k` compara el DQN, azar y las
+heurísticas sobre el mismo caso. Además de ambigüedad y margen, incluye mayor
+soporte de lecturas (columna 3) y soporte con desempate por margen (columnas 3
+y 4). Tras producir el orden de cada política, cuenta en sus primeras
+`min(k, número de zonas)` cuántas zonas tienen **algún**
 recorrido de salida seleccionada con una única ocurrencia orientada y al
 menos una lectura puente sin errores de mapeo exacto único en la referencia.
 Es un indicador oracular de potencial bajo esta definición estricta, no una
 resolución propuesta o verificada, ni una medida completa de sensibilidad:
 recorridos no evaluables, otras entradas, errores y datos omitidos limitan el
 resultado. Se informa la media por episodio; azar tiene varias repeticiones.
-El modelo anterior se entrenó en casos de una sola zona: usarlo aquí es solo
-una demostración técnica, no una comparación concluyente. Reservar prueba y
-usar validación para elegir criterios.
+Para una lista, la comparación puede incluirse con `--modelo` y `--presupuesto`
+en el resumen por conjunto. El promedio agregado calcula primero la media por
+caso y asigna igual peso a cada caso, para que conjuntos mayores no dominen.
+Una lista pequeña no permite conclusiones estadísticas sólidas. Usa
+validación para elegir y reserva prueba.
 
 `resumir_conjunto_sintetico.py --conjunto /ruta/lote --case-list /ruta/train.json`
 audita todos los casos de una lista. Empareja cada configuración por la ruta
@@ -243,15 +282,17 @@ GFA registrada en el manifiesto original, no por posición de la lista; el
 análisis individual verifica además que la referencia sea la misma. Rechaza
 casos duplicados, rutas fuera del conjunto y entradas faltantes o incoherentes;
 no omite casos fallidos. Muestra resúmenes por caso y agregados, con
-`--detalle` para conservar recorridos y alineamientos. Solo lee las entradas.
+`--detalle` para conservar recorridos y alineamientos. Con `--modelo` y
+`--presupuesto` también compara políticas en cada caso. Solo lee las entradas.
 
 Los contadores de ocurrencias y lecturas puente se refieren a combinaciones
 de recorrido y posición: una misma lectura puede contarse varias veces. Las
 zonas con salida no evaluable o sin entrada pueden solaparse con las zonas
 con potencial. Las que no satisfacen el indicador no se clasifican como
 irresolubles: podrían carecer de datos o contener recorridos no evaluables.
-El resumen no compara políticas ni modifica el DQN; para comparación por
-presupuesto se usa la herramienta individual descrita arriba.
+El resumen no modifica el DQN ni sus recompensas; la comparación por
+presupuesto usa las secuencias de acciones de las políticas y la etiqueta
+oracular solo se consulta después.
 
 ### Guardado, evaluación y continuación
 

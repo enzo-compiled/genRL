@@ -25,6 +25,10 @@ def select_action(policy, observation, model, rng):
         return int(valid[0])
     if policy == "mayor_margen_lecturas":
         return int(valid[np.argmax(observation[valid, 4])])
+    if policy == "mayor_soporte_lecturas":
+        return int(valid[np.argmax(observation[valid, 3])])
+    if policy == "soporte_y_margen":
+        return int(max(valid, key=lambda i: (observation[i, 3], observation[i, 4], -i)))
     raise ValueError(f"Política desconocida: {policy}")
 
 
@@ -106,7 +110,8 @@ def main():
     env = RepeatResolutionEnv(seeds=seeds, scenario=args.scenario, evidence_case=case, evidence_cases=cases)
     try:
         model = MaskedDQN.load(args.model, env=env, device=args.device)
-        policies = ("dqn", "azar", "mayor_ambiguedad", "mayor_margen_lecturas")
+        policies = ("dqn", "azar", "mayor_ambiguedad", "mayor_margen_lecturas",
+                    "mayor_soporte_lecturas", "soporte_y_margen")
         results = {}
         for policy in policies:
             cases_report = []

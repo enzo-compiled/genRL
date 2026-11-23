@@ -5,7 +5,7 @@ from collections import Counter
 import json
 from pathlib import Path
 
-from analizar_recorridos_sinteticos import analyze_files, oracle_potential
+from analizar_recorridos_sinteticos import analyze_files, budget_comparison, oracle_potential
 from genrl.graph.evidence_config import load_evidence_list
 
 
@@ -61,7 +61,8 @@ def source_index(root):
     return index
 
 
-def summarize_list(list_path, root, max_walks, detail=False):
+def summarize_list(list_path, root, max_walks, detail=False, model_path=None, budget=None,
+                   seed=0, random_repeats=20, device="cpu"):
     cases, _, paths = load_evidence_list(list_path)
     index = source_index(root)
     reports = []
@@ -83,7 +84,16 @@ def summarize_list(list_path, root, max_walks, detail=False):
         except (ValueError, OSError) as exc:
             raise ValueError(f"{path} ({source}): {exc}") from exc
         summary = summarize(report)
+        if model_path is not None:
+            report["comparacion_presupuesto"] = {
+                "presupuesto": budget,
+                "politicas": budget_comparison(
+                    case, report["zonas"], model_path, budget, seed, random_repeats, device),
+            }
+            summary["comparacion_presupuesto"] = report["comparacion_presupuesto"]
         for key, value in summary.items():
+            if key == "comparacion_presupuesto":
+                continue
             if key in grouped:
                 grouped[key].update(value)
             else:
@@ -91,10 +101,37 @@ def summarize_list(list_path, root, max_walks, detail=False):
         item = {"case_config": str(path), "caso": str(source), "conjunto": split, "resumen": summary}
         if detail:
             item["detalle"] = report
+        elif "comparacion_presupuesto" in report:
+            item["comparacion_presupuesto"] = report["comparacion_presupuesto"]
         reports.append(item)
+    aggregate = {"casos": len(reports), **dict(totals),
+                 **{key: dict(value) for key, value in grouped.items()}}
+    if model_path is not None:
+        names = ("dqn", "azar", "mayor_ambiguedad", "mayor_margen_lecturas",
+                 "mayor_soporte_lecturas", "soporte_y_margen")
+        policies = {}
+        for name in names:
+            scores = []
+            counts = []
+            for item in reports:
+                details = item["comparacion_presupuesto"]["politicas"][name]["episodios_detalle"]
+                denominator = min(budget, item["resumen"]["zonas"])
+                case_scores = [run["zonas_con_potencial_oraculo"] / denominator
+                               for run in details]
+                scores.append(sum(case_scores) / len(case_scores))
+                counts.append(sum(run["zonas_con_potencial_oraculo"] for run in details) / len(details))
+            policies[name] = {
+                "media_por_caso_fraccion_presupuesto_con_potencial": sum(scores) / len(scores),
+                "media_por_caso_zonas_con_potencial": sum(counts) / len(counts),
+                "casos": len(scores),
+            }
+        aggregate["comparacion_presupuesto"] = {
+            "modelo": str(Path(model_path).resolve()), "presupuesto": budget,
+            "repeticiones_azar_por_caso": random_repeats, "promedio_ponderado_igual_por_caso": True,
+            "politicas": policies,
+        }
     return {"case_list": str(Path(list_path).resolve()), "conjunto_origen": str(Path(root).resolve()),
-            "casos": reports, "resumen": {"casos": len(reports), **dict(totals),
-                                           **{key: dict(value) for key, value in grouped.items()}}}
+            "casos": reports, "resumen": aggregate}
 
 
 def main():
@@ -103,11 +140,22 @@ def main():
     parser.add_argument("--conjunto", required=True, help="Directorio original con manifest.json")
     parser.add_argument("--max-recorridos", type=int, default=5000)
     parser.add_argument("--detalle", action="store_true", help="Incluir auditoría completa por caso")
+    parser.add_argument("--modelo", help="Checkpoint DQN para comparar orden por presupuesto")
+    parser.add_argument("--presupuesto", type=int, help="Cantidad de zonas evaluadas al inicio")
+    parser.add_argument("--repeticiones-azar", type=int, default=20)
+    parser.add_argument("--semilla", type=int, default=0)
+    parser.add_argument("--device", default="cpu")
     args = parser.parse_args()
     if not 1 <= args.max_recorridos <= 10000:
         parser.error("--max-recorridos debe estar entre 1 y 10000")
+    if (args.modelo is None) != (args.presupuesto is None):
+        parser.error("--modelo y --presupuesto deben utilizarse juntos")
+    if (args.presupuesto is not None and args.presupuesto < 1) or args.repeticiones_azar < 1 or args.semilla < 0:
+        parser.error("presupuesto y repeticiones deben ser positivos; semilla no negativa")
     try:
-        report = summarize_list(args.case_list, args.conjunto, args.max_recorridos, args.detalle)
+        report = summarize_list(args.case_list, args.conjunto, args.max_recorridos, args.detalle,
+                                args.modelo, args.presupuesto, args.semilla,
+                                args.repeticiones_azar, args.device)
         print(json.dumps(report, ensure_ascii=False, indent=2))
     except (ValueError, OSError) as exc:
         parser.error(str(exc))

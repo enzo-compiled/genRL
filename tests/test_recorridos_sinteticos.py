@@ -218,6 +218,17 @@ class SyntheticWalkTest(unittest.TestCase):
             result = run("train.py", "--scenario", "evidence", "--case-config", output / "case.json",
                          "--timesteps", "1", "--output", model, "--device", "cpu")
             self.assertEqual(result.returncode, 0, result.stderr)
+            listing = root / "case-list.json"
+            listing.write_text(json.dumps([str(output / "case.json")]))
+            batch = run("resumir_conjunto_sintetico.py", "--conjunto", data,
+                        "--case-list", listing, "--modelo", model, "--presupuesto", "1",
+                        "--semilla", "3", "--repeticiones-azar", "3")
+            self.assertEqual(batch.returncode, 0, batch.stderr)
+            batch_report = json.loads(batch.stdout)
+            comparison = batch_report["resumen"]["comparacion_presupuesto"]
+            self.assertEqual(comparison["presupuesto"], 1)
+            self.assertEqual(comparison["politicas"]["azar"]["casos"], 1)
+            self.assertIn("comparacion_presupuesto", batch_report["casos"][0])
             result = run("analizar_recorridos_sinteticos.py", "--case-config", output / "case.json",
                          "--caso", source, "--modelo", model, "--presupuesto", "2",
                          "--semilla", "3", "--repeticiones-azar", "3")
@@ -230,7 +241,8 @@ class SyntheticWalkTest(unittest.TestCase):
                          "--case-config", output / "case.json", "--random-repeats", "3", "--seed", "3")
             self.assertEqual(result.returncode, 0, result.stderr)
             baseline = json.loads(result.stdout.splitlines()[-1])["politicas"]
-            for name in ("dqn", "mayor_ambiguedad", "mayor_margen_lecturas"):
+            for name in ("dqn", "mayor_ambiguedad", "mayor_margen_lecturas",
+                         "mayor_soporte_lecturas", "soporte_y_margen"):
                 expected = [item["zona"] for item in
                             baseline[name]["casos"][0]["episodios"][0]["transiciones"][:2]]
                 self.assertEqual(policies[name]["episodios_detalle"][0]["zonas"], expected)
