@@ -9,10 +9,6 @@ dist/
 #Datos y resultados locales, conservando solo los directorios vacios.
 /data/raw/*
 !/data/raw/.gitkeep
-/data/processed/*
-!/data/processed/.gitkeep
-/data/synthetic/*
-!/data/synthetic/.gitkeep
 /data/subgraphs/*
 !/data/evidence/realista-01/.gitkeep
 /data/evidence/realista-01/*
