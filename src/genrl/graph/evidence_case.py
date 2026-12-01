@@ -41,23 +41,42 @@ def _reverse(segment):
     return OrientedSegment(segment.segment, "-" if segment.orientation == "+" else "+")
 
 
+_INDICES_ENLACES = {}
+
+
+def _indice_enlaces(graph):
+    """Índice (origen, orientación, destino, orientación) -> enlaces; se arma una vez por grafo."""
+    guardado = _INDICES_ENLACES.get(id(graph))
+    if guardado is None or guardado[0] is not graph:
+        indice = {}
+        for link in graph.links:
+            clave = (link.source, link.source_orientation, link.target, link.target_orientation)
+            indice.setdefault(clave, []).append(link)
+        guardado = (graph, indice)
+        _INDICES_ENLACES[id(graph)] = guardado
+    return guardado[1]
+
+
 def _link_for(graph, candidate):
-    matches = [
-        link for link in graph.links
-        if (link.source, link.source_orientation, link.target, link.target_orientation)
-        in (
-            (candidate.left.segment, candidate.left.orientation, candidate.right.segment, candidate.right.orientation),
-            (candidate.right.segment, _reverse(candidate.right).orientation,
-             candidate.left.segment, _reverse(candidate.left).orientation),
-        )
-    ]
+    indice = _indice_enlaces(graph)
+    claves = {
+        (candidate.left.segment, candidate.left.orientation, candidate.right.segment, candidate.right.orientation),
+        (candidate.right.segment, _reverse(candidate.right).orientation,
+         candidate.left.segment, _reverse(candidate.left).orientation),
+    }
+    matches = [link for clave in claves for link in indice.get(clave, [])]
     if len(matches) != 1:
         raise ValueError(f"Se necesita exactamente un enlace GFA para {candidate}")
     return matches[0]
 
 
-def _counts(alignments, candidates, graph, support_mode):
-    """Cuenta lecturas que identifican una sola alternativa en la zona."""
+def _counts(alignments, candidates, graph, support_mode, min_flank=0):
+    """Cuenta lecturas que identifican una sola alternativa en la zona.
+
+    El modo spanning acepta alineamientos aproximados (por ejemplo, lecturas
+    largas con inserciones y deleciones): la lectura debe cruzar el enlace y
+    extenderse al menos min_flank bases hacia cada lado.
+    """
     support = [set() for _ in candidates]
     by_query = {}
     for alignment in alignments:
@@ -75,7 +94,7 @@ def _counts(alignments, candidates, graph, support_mode):
             continue
         walk = alignment.path
         covered = set()
-        if support_mode == "partial":
+        if support_mode in ("partial", "spanning"):
             offset = 0
             for j in range(len(walk) - 1):
                 left, right = walk[j], walk[j + 1]
@@ -86,19 +105,27 @@ def _counts(alignments, candidates, graph, support_mode):
                     raise ValueError("Recorrido sin solapamiento o longitud verificable")
                 overlap = int(match.group(1))
                 end = offset + graph.segments[left[0]].length
-                if alignment.path_start < end - overlap and alignment.path_end > end:
+                if support_mode == "partial":
+                    crosses = alignment.path_start < end - overlap and alignment.path_end > end
+                else:
+                    crosses = (alignment.path_start <= end - overlap - min_flank
+                               and alignment.path_end >= end + min_flank)
+                if crosses:
                     covered.add(j)
                 offset = end - overlap
         if support_mode == "complete" and (
                 alignment.path_start != 0 or alignment.path_end != alignment.path_length):
             continue
-        matched = {
-            i for i, candidate in enumerate(candidates)
-            if any(walk[j:j + 2] == ((candidate.left.segment, candidate.left.orientation),
-                                       (candidate.right.segment, candidate.right.orientation))
-                   and (support_mode == "complete" or j in covered)
-                   for j in range(len(walk) - 1))
-        }
+        matched = set()
+        for i, candidate in enumerate(candidates):
+            forms = [((candidate.left.segment, candidate.left.orientation),
+                      (candidate.right.segment, candidate.right.orientation))]
+            if support_mode == "spanning":  # el mismo enlace recorrido en sentido contrario
+                forms.append(((candidate.right.segment, _reverse(candidate.right).orientation),
+                              (candidate.left.segment, _reverse(candidate.left).orientation)))
+            if any(walk[j:j + 2] in forms and (support_mode == "complete" or j in covered)
+                   for j in range(len(walk) - 1)):
+                matched.add(i)
         if len(matched) == 1:
             support[next(iter(matched))].add(query)
     return tuple(len(reads) for reads in support)
@@ -126,14 +153,17 @@ def _validate_walk(graph, alignment):
 
 def load_evidence_case(*, gfa_path, gaf_path, zones, coverage, unique_coverage,
                        ont_n50, reference_path, placements, max_gap, max_overlap,
-                       hic_path=None, hic_scale=None, support_mode="complete", join_overlap_mode="tolerant"):
+                       hic_path=None, hic_scale=None, support_mode="complete", join_overlap_mode="tolerant",
+                       min_flank=20):
     """Carga entradas explícitas sin modificar archivos ni inferir verdad."""
     if not math.isfinite(unique_coverage) or unique_coverage <= 0 or not math.isfinite(ont_n50) or ont_n50 <= 0:
         raise ValueError("unique_coverage y ont_n50 deben ser positivos y finitos")
     if isinstance(max_gap, bool) or not isinstance(max_gap, int) or max_gap < 0 or isinstance(max_overlap, bool) or not isinstance(max_overlap, int) or max_overlap < 0:
         raise ValueError("max_gap y max_overlap deben ser enteros no negativos")
-    if support_mode not in ("complete", "partial"):
-        raise ValueError("support_mode debe ser complete o partial")
+    if support_mode not in ("complete", "partial", "spanning"):
+        raise ValueError("support_mode debe ser complete, partial o spanning")
+    if isinstance(min_flank, bool) or not isinstance(min_flank, int) or min_flank < 0:
+        raise ValueError("min_flank debe ser un entero no negativo")
     if join_overlap_mode not in ("tolerant", "exact"):
         raise ValueError("join_overlap_mode debe ser tolerant o exact")
     graph = load_gfa(gfa_path)
@@ -164,7 +194,7 @@ def load_evidence_case(*, gfa_path, gaf_path, zones, coverage, unique_coverage,
             link = _link_for(graph, candidate)
             if join_overlap_mode == "exact" and re.fullmatch(r"[0-9]+M", link.overlap) is None:
                 raise ValueError("El modo exact requiere solapamientos nM")
-        counts = _counts(alignments, zone.candidates, graph, support_mode)
+        counts = _counts(alignments, zone.candidates, graph, support_mode, min_flank)
         hic_signals = [contacts.support(c.left.segment, c.right.segment) for c in zone.candidates] if contacts else []
         hic_available = bool(hic_signals) and all(signal.has_hic for signal in hic_signals)
         order = sorted(range(len(counts)), key=lambda i: (-counts[i], i))

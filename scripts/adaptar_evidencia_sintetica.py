@@ -9,8 +9,10 @@ from pathlib import Path
 import re
 import statistics
 
+from genrl.bruijn.alinear import (alinear_lectura, construir_indice, construir_siguientes,
+                                  leer_fasta_con_nombres, linea_gaf)
 from genrl.graph.evidence_config import load_evidence_config
-from genrl.graph.gfa_parser import load_gfa
+from genrl.graph.gfa_parser import load_gfa, valid_name
 from genrl.reference.fasta import load_fasta
 from genrl.prototypes.synthetic.reads import reverse_complement
 
@@ -28,7 +30,16 @@ def main():
     parser.add_argument("--salida", required=True, help="Directorio nuevo para los archivos del adaptador")
     parser.add_argument("--cobertura-unica", type=float, required=True,
                         help="Cobertura de referencia positiva estimada por el usuario")
+    parser.add_argument("--ambas-hebras", action="store_true",
+                        help="Contar los k-mers de las lecturas en ambas hebras (cobertura de k-mers)")
+    parser.add_argument("--largas", help="Lecturas largas FASTA (.gz opcional): se alinean al grafo y "
+                                         "se usan como evidencia con support_mode spanning")
+    parser.add_argument("--ka", type=int, default=17, help="Largo de las anclas al alinear las largas")
+    parser.add_argument("--min-flank", type=int, default=20,
+                        help="Bases mínimas a cada lado de un enlace para que una larga lo apoye")
     args = parser.parse_args()
+    if args.ka < 8 or args.min_flank < 0:
+        parser.error("--ka debe ser al menos 8 y --min-flank no negativo")
     if not math.isfinite(args.cobertura_unica) or args.cobertura_unica <= 0:
         parser.error("--cobertura-unica debe ser positiva y finita")
 
@@ -47,46 +58,53 @@ def main():
         if any(set(sequence) - set("ACGT") for sequence in reads.values()):
             raise ValueError("las lecturas deben contener solo A, C, G y T")
 
+        def oriented(name, orientation):
+            sequence = graph.segments[name].sequence
+            return sequence if orientation == "+" else reverse_complement(sequence)
+
         edge_sequences = []
         outgoing = defaultdict(list)
         overlaps = set()
         for link in graph.links:
             match = re.fullmatch(r"([0-9]+)M", link.overlap)
-            if link.source_orientation != "+" or link.target_orientation != "+" or match is None:
-                raise ValueError("solo se admiten enlaces +/+ con solapamiento nM")
+            if match is None:
+                raise ValueError("solo se admiten enlaces con solapamiento nM")
             overlap = int(match.group(1))
-            left = graph.segments[link.source].sequence
-            right = graph.segments[link.target].sequence
+            left = oriented(link.source, link.source_orientation)
+            right = oriented(link.target, link.target_orientation)
             if overlap <= 0 or overlap >= min(len(left), len(right)) or left[-overlap:] != right[:overlap]:
                 raise ValueError("solapamiento inválido o sin bases únicas a ambos lados")
             overlaps.add(overlap)
             spelled = left + right[overlap:]
             edge_sequences.append((link, spelled, len(left) - overlap, len(left)))
-            outgoing[link.source].append(link)
+            outgoing[(link.source, link.source_orientation)].append(link)
         if len(overlaps) != 1:
             raise ValueError("se requiere un único solapamiento k-1 en todos los enlaces")
         overlap = next(iter(overlaps))
         k = overlap + 1
         zones = []
-        for name, links in outgoing.items():
+        for (name, orientation), links in outgoing.items():
             if len(links) < 2:
                 continue
-            endpoints = [(link.source, link.target) for link in links]
+            endpoints = [(link.target, link.target_orientation) for link in links]
+            zone_id = name if orientation == "+" else f"{name}{orientation}"
             if len(set(endpoints)) != len(endpoints):
-                raise ValueError(f"enlaces duplicados en la zona {name}")
+                raise ValueError(f"enlaces duplicados en la zona {zone_id}")
             zones.append({
-                "id": name, "repeat_segment": name,
+                "id": zone_id, "repeat_segment": name,
                 "candidates": [
-                    {"left": {"segment": link.source, "orientation": "+"},
-                     "right": {"segment": link.target, "orientation": "+"}}
+                    {"left": {"segment": link.source, "orientation": link.source_orientation},
+                     "right": {"segment": link.target, "orientation": link.target_orientation}}
                     for link in links
                 ],
             })
         if not zones:
             raise ValueError("el grafo no contiene bifurcaciones salientes")
 
-        kmers = Counter(sequence[i:i + k] for sequence in reads.values()
-                        for i in range(len(sequence) - k + 1))
+        kmers = Counter()
+        for sequence in reads.values():
+            for version in ((sequence, reverse_complement(sequence)) if args.ambas_hebras else (sequence,)):
+                kmers.update(version[i:i + k] for i in range(len(version) - k + 1))
         coverage = {}
         for zone in zones:
             sequence = graph.segments[zone["repeat_segment"]].sequence
@@ -96,24 +114,43 @@ def main():
             coverage[zone["repeat_segment"]] = statistics.median(counts)
 
         gaf = []
-        for name, read in reads.items():
-            matches = []
-            for link, sequence, left_end, right_start in edge_sequences:
-                for start in occurrences(sequence, read):
-                    if start < left_end and start + len(read) > right_start:
-                        matches.append((link, sequence, start))
-                if next(occurrences(reverse_complement(sequence), read), None) is not None:
-                    matches.append(None)
-            if any(next(occurrences(segment.sequence, read), None) is not None
-                   or next(occurrences(reverse_complement(segment.sequence), read), None) is not None
-                   for segment in graph.segments.values()):
-                continue
-            if len(matches) != 1 or matches[0] is None:
-                continue
-            link, sequence, start = matches[0]
-            length = len(read)
-            gaf.append(f"{name}\t{length}\t0\t{length}\t+\t>{link.source}>{link.target}"
-                       f"\t{len(sequence)}\t{start}\t{start + length}\t{length}\t{length}\t1\n")
+        if args.largas:
+            # lecturas largas: se alinean al grafo con anclas de k-mers (alineamiento aproximado)
+            index = construir_indice(graph, args.ka)
+            successors = construir_siguientes(graph)
+            evidence_lengths = []
+            for name, read in leer_fasta_con_nombres(args.largas):
+                evidence_lengths.append(len(read))
+                if not valid_name(name) or set(read) - set("ACGT"):
+                    continue
+                alignment = alinear_lectura(name, read, graph, index, successors, args.ka)
+                if alignment is not None:
+                    gaf.append(linea_gaf(alignment) + "\n")
+            evidence_total = len(evidence_lengths)
+        else:
+            arrow = {"+": ">", "-": "<"}
+            for name, read in reads.items():
+                matches = []
+                for link, sequence, left_end, right_start in edge_sequences:
+                    for start in occurrences(sequence, read):
+                        if start < left_end and start + len(read) > right_start:
+                            matches.append((link, sequence, start))
+                    if next(occurrences(reverse_complement(sequence), read), None) is not None:
+                        matches.append(None)
+                if any(next(occurrences(segment.sequence, read), None) is not None
+                       or next(occurrences(reverse_complement(segment.sequence), read), None) is not None
+                       for segment in graph.segments.values()):
+                    continue
+                if len(matches) != 1 or matches[0] is None:
+                    continue
+                link, sequence, start = matches[0]
+                length = len(read)
+                path = (f"{arrow[link.source_orientation]}{link.source}"
+                        f"{arrow[link.target_orientation]}{link.target}")
+                gaf.append(f"{name}\t{length}\t0\t{length}\t+\t{path}"
+                           f"\t{len(sequence)}\t{start}\t{start + length}\t{length}\t{length}\t1\n")
+            evidence_lengths = [len(read) for read in reads.values()]
+            evidence_total = len(reads)
 
         ref_name, genome = next(iter(reference.items()))
         placements = {}
@@ -125,7 +162,7 @@ def main():
             if entries:
                 placements[name] = entries
 
-        lengths = sorted((len(read) for read in reads.values()), reverse=True)
+        lengths = sorted(evidence_lengths, reverse=True)
         total, cumulative, n50 = sum(lengths), 0, None
         for length in lengths:
             cumulative += length
@@ -142,13 +179,16 @@ def main():
             "reference": os.path.relpath(source / "genoma.fa", output),
             "zones": zones, "coverage": coverage, "unique_coverage": args.cobertura_unica,
             "ont_n50": n50, "placements": placements,
-            "max_gap": 0, "max_overlap": overlap, "support_mode": "partial", "join_overlap_mode": "exact",
+            "max_gap": 0, "max_overlap": overlap,
+            "support_mode": "spanning" if args.largas else "partial", "join_overlap_mode": "exact",
         }
+        if args.largas:
+            config["min_flank"] = args.min_flank
         config_path = output / "case.json"
         config_path.write_text(json.dumps(config, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         case, _ = load_evidence_config(config_path)
         supported = sum(zone[1][2] > 0 for zone in case.zones)
-        print(f"Zonas: {len(zones)}; lecturas alineadas: {len(gaf)}/{len(reads)}; "
+        print(f"Zonas: {len(zones)}; lecturas alineadas: {len(gaf)}/{evidence_total}; "
               f"zonas con soporte: {supported}/{len(zones)}")
         if supported < len(zones):
             print("Advertencia: zonas sin soporte utilizable se desempatarán por orden de entrada.")

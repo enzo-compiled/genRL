@@ -52,7 +52,7 @@ def load_evidence_config(config_path):
         data = json.load(handle, object_pairs_hook=_unique_pairs)
     _object(data, ("gfa", "gaf", "reference", "zones", "coverage", "unique_coverage",
                    "ont_n50", "placements", "max_gap", "max_overlap"),
-            ("hic", "support_mode", "join_overlap_mode"))
+            ("hic", "support_mode", "join_overlap_mode", "min_flank"))
 
     def file_path(value, label):
         return (config_path.parent / _text(value, label)).resolve()
@@ -108,6 +108,7 @@ def load_evidence_config(config_path):
         hic_path=hic_path, hic_scale=hic_scale,
         support_mode=_text(data.get("support_mode", "complete"), "support_mode"),
         join_overlap_mode=_text(data.get("join_overlap_mode", "tolerant"), "join_overlap_mode"),
+        min_flank=_integer(data.get("min_flank", 20), "min_flank"),
     )
     return case, input_paths
 
@@ -144,7 +145,8 @@ def load_evidence_list(list_path):
         if not isinstance(config, dict):
             raise ValueError(f"{path}: se esperaba un objeto JSON")
         modes.add((_text(config.get("support_mode", "complete"), "support_mode"),
-                   _text(config.get("join_overlap_mode", "tolerant"), "join_overlap_mode")))
+                   _text(config.get("join_overlap_mode", "tolerant"), "join_overlap_mode"),
+                   config.get("min_flank")))
         case, case_inputs = load_evidence_config(path)
         cases.append(case)
         inputs.update(case_inputs)

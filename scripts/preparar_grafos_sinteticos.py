@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 
 from genrl.bruijn.gfa import escribir_gfa
-from genrl.bruijn.grafo import compactar_unitigs, construir_grafo
+from genrl.bruijn.grafo import compactar_unitigs, construir_grafo, plegar_hebras
 from genrl.bruijn.kmers import contar_kmers
 from genrl.prototypes.synthetic.genome import random_genome
 from genrl.prototypes.synthetic.reads import simulate_reads, write_fasta, write_truth
@@ -31,6 +31,8 @@ def main():
     parser.add_argument("--error", type=float, default=0.0, help="Probabilidad de sustitución por base")
     parser.add_argument("--k", type=int, default=21)
     parser.add_argument("--minimo", type=int, default=2, help="Frecuencia mínima del k-mer")
+    parser.add_argument("--ambas-hebras", action="store_true",
+                        help="Usar lecturas de las dos hebras y plegar el grafo (enlaces con orientación)")
     args = parser.parse_args()
 
     if args.semilla < 0 or min(args.train, args.validacion, args.prueba) < 1:
@@ -67,8 +69,8 @@ def main():
                 repeat_families=args.familias,
             )
             reads = simulate_reads(genome, args.lectura, args.cobertura, args.error, seed)
-            forward = [read for read in reads if read[3] == "+"]
-            counts = contar_kmers((read[1] for read in forward), args.k)
+            forward = reads if args.ambas_hebras else [read for read in reads if read[3] == "+"]
+            counts = contar_kmers((read[1] for read in forward), args.k, args.ambas_hebras)
             graph = construir_grafo(counts, args.minimo)
             if not graph:
                 raise ValueError(
@@ -76,6 +78,8 @@ def main():
                     f"la salida parcial está en {root}"
                 )
             sequences, links = compactar_unitigs(graph, args.k)
+            if args.ambas_hebras:
+                sequences, links = plegar_hebras(sequences, links)
             write_fasta(directory / "genoma.fa", [("genoma", genome)])
             write_fasta(directory / "lecturas.fa", [(read[0], read[1]) for read in forward])
             write_truth(directory / "verdad_lecturas.tsv", forward)
@@ -84,8 +88,14 @@ def main():
                 encoding="ascii",
             )
             escribir_gfa(directory / "grafo.gfa", sequences, links, args.k)
-            outgoing = Counter(source for source, _ in links)
-            incoming = Counter(target for _, target in links)
+            outgoing, incoming = Counter(), Counter()
+            for link in links:
+                if len(link) == 2:
+                    source, target = (link[0], "+"), (link[1], "+")
+                else:
+                    source, target = (link[0], link[1]), (link[2], link[3])
+                outgoing[source] += 1
+                incoming[target] += 1
             cases.append({
                 "conjunto": split, "directorio": f"{split}/{case_name}",
                 "semilla_genoma": seed, "semilla_lecturas": seed,
@@ -101,7 +111,8 @@ def main():
     manifest = {
         "version": 1,
         "parametros": settings,
-        "convencion": "Solo se guardan y usan lecturas simuladas de hebra positiva.",
+        "convencion": ("Se usan lecturas de ambas hebras y el grafo se pliega (enlaces con orientación)."
+                       if args.ambas_hebras else "Solo se guardan y usan lecturas simuladas de hebra positiva."),
         "coordenadas": "0-based, semiabiertas",
         "casos": cases,
     }
