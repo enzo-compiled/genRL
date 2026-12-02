@@ -1,0 +1,549 @@
+{
+  "gfa": "../../../lote-familias-01/train/caso-0000/grafo.gfa",
+  "gaf": "lecturas.gaf",
+  "reference": "../../../lote-familias-01/train/caso-0000/genoma.fa",
+  "zones": [
+    {
+      "id": "u3",
+      "repeat_segment": "u3",
+      "candidates": [
+        {
+          "left": {
+            "segment": "u3",
+            "orientation": "+"
+          },
+          "right": {
+            "segment": "u8",
+            "orientation": "+"
+          }
+        },
+        {
+          "left": {
+            "segment": "u3",
+            "orientation": "+"
+          },
+          "right": {
+            "segment": "u9",
+            "orientation": "+"
+          }
+        },
+        {
+          "left": {
+            "segment": "u3",
+            "orientation": "+"
+          },
+          "right": {
+            "segment": "u10",
+            "orientation": "+"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u7",
+      "repeat_segment": "u7",
+      "candidates": [
+        {
+          "left": {
+            "segment": "u7",
+            "orientation": "+"
+          },
+          "right": {
+            "segment": "u17",
+            "orientation": "+"
+          }
+        },
+        {
+          "left": {
+            "segment": "u7",
+            "orientation": "+"
+          },
+          "right": {
+            "segment": "u18",
+            "orientation": "+"
+          }
+        },
+        {
+          "left": {
+            "segment": "u7",
+            "orientation": "+"
+          },
+          "right": {
+            "segment": "u19",
+            "orientation": "+"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u9",
+      "repeat_segment": "u9",
+      "candidates": [
+        {
+          "left": {
+            "segment": "u9",
+            "orientation": "+"
+          },
+          "right": {
+            "segment": "u11",
+            "orientation": "+"
+          }
+        },
+        {
+          "left": {
+            "segment": "u9",
+            "orientation": "+"
+          },
+          "right": {
+            "segment": "u12",
+            "orientation": "+"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u14",
+      "repeat_segment": "u14",
+      "candidates": [
+        {
+          "left": {
+            "segment": "u14",
+            "orientation": "+"
+          },
+          "right": {
+            "segment": "u15",
+            "orientation": "+"
+          }
+        },
+        {
+          "left": {
+            "segment": "u14",
+            "orientation": "+"
+          },
+          "right": {
+            "segment": "u16",
+            "orientation": "+"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u16",
+      "repeat_segment": "u16",
+      "candidates": [
+        {
+          "left": {
+            "segment": "u16",
+            "orientation": "+"
+          },
+          "right": {
+            "segment": "u0",
+            "orientation": "+"
+          }
+        },
+        {
+          "left": {
+            "segment": "u16",
+            "orientation": "+"
+          },
+          "right": {
+            "segment": "u1",
+            "orientation": "+"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u17",
+      "repeat_segment": "u17",
+      "candidates": [
+        {
+          "left": {
+            "segment": "u17",
+            "orientation": "+"
+          },
+          "right": {
+            "segment": "u20",
+            "orientation": "+"
+          }
+        },
+        {
+          "left": {
+            "segment": "u17",
+            "orientation": "+"
+          },
+          "right": {
+            "segment": "u21",
+            "orientation": "+"
+          }
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "u3": 18.0,
+    "u7": 26.0,
+    "u9": 11,
+    "u14": 16.5,
+    "u16": 8.0,
+    "u17": 14
+  },
+  "unique_coverage": 6.0,
+  "ont_n50": 100,
+  "placements": {
+    "u0": [
+      {
+        "reference": "genoma",
+        "start": 2564,
+        "end": 2591,
+        "orientation": "+"
+      }
+    ],
+    "u1": [
+      {
+        "reference": "genoma",
+        "start": 1892,
+        "end": 1963,
+        "orientation": "+"
+      }
+    ],
+    "u2": [
+      {
+        "reference": "genoma",
+        "start": 1730,
+        "end": 1829,
+        "orientation": "+"
+      }
+    ],
+    "u3": [
+      {
+        "reference": "genoma",
+        "start": 0,
+        "end": 100,
+        "orientation": "+"
+      },
+      {
+        "reference": "genoma",
+        "start": 128,
+        "end": 228,
+        "orientation": "+"
+      },
+      {
+        "reference": "genoma",
+        "start": 603,
+        "end": 703,
+        "orientation": "+"
+      },
+      {
+        "reference": "genoma",
+        "start": 1039,
+        "end": 1139,
+        "orientation": "+"
+      }
+    ],
+    "u4": [
+      {
+        "reference": "genoma",
+        "start": 2575,
+        "end": 2767,
+        "orientation": "+"
+      }
+    ],
+    "u5": [
+      {
+        "reference": "genoma",
+        "start": 2920,
+        "end": 2941,
+        "orientation": "+"
+      },
+      {
+        "reference": "genoma",
+        "start": 3747,
+        "end": 3768,
+        "orientation": "+"
+      }
+    ],
+    "u6": [
+      {
+        "reference": "genoma",
+        "start": 2921,
+        "end": 2969,
+        "orientation": "+"
+      },
+      {
+        "reference": "genoma",
+        "start": 3442,
+        "end": 3490,
+        "orientation": "+"
+      },
+      {
+        "reference": "genoma",
+        "start": 3748,
+        "end": 3796,
+        "orientation": "+"
+      }
+    ],
+    "u7": [
+      {
+        "reference": "genoma",
+        "start": 228,
+        "end": 300,
+        "orientation": "+"
+      },
+      {
+        "reference": "genoma",
+        "start": 2949,
+        "end": 3021,
+        "orientation": "+"
+      },
+      {
+        "reference": "genoma",
+        "start": 3470,
+        "end": 3542,
+        "orientation": "+"
+      },
+      {
+        "reference": "genoma",
+        "start": 3776,
+        "end": 3848,
+        "orientation": "+"
+      }
+    ],
+    "u8": [
+      {
+        "reference": "genoma",
+        "start": 80,
+        "end": 117,
+        "orientation": "+"
+      }
+    ],
+    "u9": [
+      {
+        "reference": "genoma",
+        "start": 208,
+        "end": 229,
+        "orientation": "+"
+      },
+      {
+        "reference": "genoma",
+        "start": 1119,
+        "end": 1140,
+        "orientation": "+"
+      }
+    ],
+    "u10": [
+      {
+        "reference": "genoma",
+        "start": 683,
+        "end": 1059,
+        "orientation": "+"
+      }
+    ],
+    "u11": [
+      {
+        "reference": "genoma",
+        "start": 1120,
+        "end": 1253,
+        "orientation": "+"
+      }
+    ],
+    "u12": [
+      {
+        "reference": "genoma",
+        "start": 209,
+        "end": 248,
+        "orientation": "+"
+      }
+    ],
+    "u13": [
+      {
+        "reference": "genoma",
+        "start": 97,
+        "end": 120,
+        "orientation": "+"
+      },
+      {
+        "reference": "genoma",
+        "start": 1809,
+        "end": 1832,
+        "orientation": "+"
+      }
+    ],
+    "u14": [
+      {
+        "reference": "genoma",
+        "start": 100,
+        "end": 128,
+        "orientation": "+"
+      },
+      {
+        "reference": "genoma",
+        "start": 1631,
+        "end": 1659,
+        "orientation": "+"
+      },
+      {
+        "reference": "genoma",
+        "start": 1812,
+        "end": 1840,
+        "orientation": "+"
+      },
+      {
+        "reference": "genoma",
+        "start": 2484,
+        "end": 2512,
+        "orientation": "+"
+      }
+    ],
+    "u15": [
+      {
+        "reference": "genoma",
+        "start": 108,
+        "end": 148,
+        "orientation": "+"
+      }
+    ],
+    "u16": [
+      {
+        "reference": "genoma",
+        "start": 1639,
+        "end": 1731,
+        "orientation": "+"
+      },
+      {
+        "reference": "genoma",
+        "start": 1820,
+        "end": 1912,
+        "orientation": "+"
+      },
+      {
+        "reference": "genoma",
+        "start": 2492,
+        "end": 2584,
+        "orientation": "+"
+      }
+    ],
+    "u17": [
+      {
+        "reference": "genoma",
+        "start": 280,
+        "end": 301,
+        "orientation": "+"
+      },
+      {
+        "reference": "genoma",
+        "start": 3522,
+        "end": 3543,
+        "orientation": "+"
+      }
+    ],
+    "u18": [
+      {
+        "reference": "genoma",
+        "start": 3828,
+        "end": 3999,
+        "orientation": "+"
+      }
+    ],
+    "u19": [
+      {
+        "reference": "genoma",
+        "start": 3001,
+        "end": 3166,
+        "orientation": "+"
+      }
+    ],
+    "u20": [
+      {
+        "reference": "genoma",
+        "start": 281,
+        "end": 499,
+        "orientation": "+"
+      }
+    ],
+    "u21": [
+      {
+        "reference": "genoma",
+        "start": 3523,
+        "end": 3767,
+        "orientation": "+"
+      }
+    ],
+    "u22": [
+      {
+        "reference": "genoma",
+        "start": 1615,
+        "end": 1636,
+        "orientation": "+"
+      }
+    ],
+    "u23": [
+      {
+        "reference": "genoma",
+        "start": 1300,
+        "end": 1612,
+        "orientation": "+"
+      }
+    ],
+    "u24": [
+      {
+        "reference": "genoma",
+        "start": 2752,
+        "end": 2940,
+        "orientation": "+"
+      }
+    ],
+    "u25": [
+      {
+        "reference": "genoma",
+        "start": 1970,
+        "end": 2504,
+        "orientation": "+"
+      }
+    ],
+    "u26": [
+      {
+        "reference": "genoma",
+        "start": 3205,
+        "end": 3365,
+        "orientation": "+"
+      }
+    ],
+    "u27": [
+      {
+        "reference": "genoma",
+        "start": 3168,
+        "end": 3199,
+        "orientation": "+"
+      }
+    ],
+    "u28": [
+      {
+        "reference": "genoma",
+        "start": 494,
+        "end": 623,
+        "orientation": "+"
+      }
+    ],
+    "u29": [
+      {
+        "reference": "genoma",
+        "start": 3365,
+        "end": 3462,
+        "orientation": "+"
+      }
+    ],
+    "u30": [
+      {
+        "reference": "genoma",
+        "start": 1255,
+        "end": 1318,
+        "orientation": "+"
+      }
+    ]
+  },
+  "max_gap": 0,
+  "max_overlap": 20,
+  "support_mode": "partial",
+  "join_overlap_mode": "exact"
+}
