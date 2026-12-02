@@ -1,0 +1,9 @@
+semilla,estado,registros
+305,consistente_origen,1272
+305,sin_coincidencia_exacta,200
+305,fuera_origen_o_hebra,28
+305,ambiguo_origen,8
+306,sin_coincidencia_exacta,93
+306,consistente_origen,1172
+306,ambiguo_origen,12
+306,fuera_origen_o_hebra,24

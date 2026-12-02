@@ -2,8 +2,10 @@
 
 import argparse
 import json
+import sys
 
 from genrl.agent.masked_dqn import MaskedDQN
+from genrl.env.reporting import audit_zones, print_zone_audit
 from genrl.env.repeat_env import RepeatResolutionEnv
 from genrl.graph.evidence_config import load_evidence_config
 
@@ -32,6 +34,7 @@ def main():
         seeds = (env.seeds[0],) if args.scenario == "evidence" else env.seeds
         for seed in seeds:
             obs, _ = env.reset(options={"case_seed": seed})
+            expected_zones = [zone["id"] for zone in env.zones]
             done = False
             while not done:
                 action, _ = model.predict(obs, deterministic=True)
@@ -53,7 +56,13 @@ def main():
                     errors += int(info.get("correct") is False)
                 done = terminated or truncated
         if args.scenario == "evidence":
-            print(json.dumps({"cases": 1, "join_status": statuses, "continuity": continuity}, ensure_ascii=False))
+            audit = audit_zones(expected_zones, [item["zone"] for item in env.history], truncated)
+            print_zone_audit(audit, "Resumen de evaluación DQN")
+            print(f"Uniones: compatible={statuses['compatible']}, "
+                  f"incompatible={statuses['incompatible']}, "
+                  f"indeterminada={statuses['indeterminada']}", file=sys.stderr)
+            print(json.dumps({"cases": 1, "join_status": statuses, "continuity": continuity,
+                              "zone_audit": audit}, ensure_ascii=False))
         else:
             print(f"Casos: {len(seeds)}, transiciones correctas: {correct}, incorrectas: {errors}")
     finally:

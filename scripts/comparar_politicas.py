@@ -3,10 +3,12 @@
 import argparse
 from collections import Counter
 import json
+import sys
 
 import numpy as np
 
 from genrl.agent.masked_dqn import MaskedDQN
+from genrl.env.reporting import audit_zones, print_zone_audit
 from genrl.env.repeat_env import RepeatResolutionEnv
 from genrl.graph.evidence_config import load_evidence_config, load_evidence_list
 from genrl.reference.exact_context import exact_link_context
@@ -155,6 +157,22 @@ def main():
                 "resultados": dict(counts), "primeras_decisiones": dict(first),
                 "casos": cases_report,
             }
+        if args.scenario == "evidence":
+            print("\nResumen de comparación (recompensa media sin descuento)", file=sys.stderr)
+            for policy, result in results.items():
+                print(f"{policy}: episodios={result['episodios']}, "
+                      f"recompensa_media={result['recompensa_media']:.3f}, "
+                      f"estados={result['resultados']}", file=sys.stderr)
+            for index, record in enumerate(results["dqn"]["casos"]):
+                evidence = cases[index] if cases else case
+                run = record["episodios"][0]
+                audit = audit_zones(
+                    [name for name, _, _, _ in evidence.zones],
+                    [transition["zona"] for transition in run["transiciones"]],
+                    run["truncado"],
+                )
+                label = record.get("case_config", args.case_config)
+                print_zone_audit(audit, f"Recorrido DQN: {label}")
         print(json.dumps({"scenario": args.scenario, "casos_distintos": len(seeds),
                           "semilla_azar": args.seed, "repeticiones_azar": args.random_repeats,
                           "politicas": results}, ensure_ascii=False))

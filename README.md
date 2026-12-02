@@ -1,10 +1,11 @@
 # genRL: priorización de zonas repetitivas
 
 Proyecto de investigación para explorar aprendizaje por refuerzo profundo
-aplicado a grafos de ensamblaje genómico. Un agente DQN prioriza zonas
-repetitivas; una heurística escoge un enlace candidato usando evidencia de
-lecturas y, cuando existe, Hi-C. El proyecto trabaja localmente y contempla
-una futura ejecución en clúster.
+aplicado a grafos de ensamblaje genómico. El experimento actual usa un DQN
+para priorizar bifurcaciones topológicas en grafos sintéticos. Las lecturas
+largas se usan después para una comprobación exploratoria; el DQN actual no
+selecciona enlaces. Hay otros prototipos históricos de selección de enlaces y
+Hi-C. El proyecto trabaja localmente y contempla una futura ejecución en clúster.
 
 **Estado:** prototipo experimental, no un ensamblador ni una evaluación
 biológica validada. Los cambios de cada episodio se registran en memoria:
@@ -12,6 +13,19 @@ no se podan ramas ni se modifican los archivos de entrada.
 
 Para una explicación conjunta de la parte biológica, el DQN y su conexión,
 consulta la [visión del proyecto](docs/vision-del-proyecto.md).
+
+## Dónde está cada cosa
+
+- [Resultados para análisis](resultados/experimento-200k/README.md): CSV e
+  informes originales del piloto y experimento actual, listos para exportar.
+- [Experimento 200k](data/processed/extension-200k/README.md): datos,
+  particiones, grafos, resultados y límites de la comprobación con largas.
+- [Piloto](data/processed/piloto-200k-resumen.md): comparación de volúmenes.
+- [Guía de Bandage](tools/bandage/README.md): inspección de grafos GFA, que
+  permanecen bajo `data/processed/`.
+- Los escenarios `independent`, `coupled` y `evidence` descritos más abajo son
+  flujos anteriores conservados para investigación; no son el experimento
+  actual `branch_ranking_v1`.
 
 ## Instalación y pruebas
 
@@ -25,7 +39,9 @@ python -m unittest discover -s tests
 ```
 
 Los comandos siguientes se ejecutan desde la raíz con el entorno virtual
-activado. Los checkpoints y datos locales están excluidos de Git.
+activado. Los checkpoints y `outputs/` están excluidos de Git; `data/processed/`
+y `data/synthetic/` no lo están. Consulta [datos](data/README.md) antes de
+agregar archivos, especialmente secuencias reales.
 
 ## Construcción inicial de grafos
 
@@ -66,8 +82,9 @@ las coordenadas se reservan para evaluación, no se entregan como observación.
 Los conjuntos usan semillas de genoma distintas: es una separación inicial,
 no una garantía de independencia o generalización biológica.
 
-Por ahora solo se guardan lecturas simuladas de hebra positiva: el constructor
-actual no integra explícitamente ambas orientaciones. `--cobertura` corresponde
+Este generador histórico guarda lecturas simuladas de hebra positiva; el
+constructor también admite ambas orientaciones con `--ambas-hebras`.
+`--cobertura` corresponde
 a las lecturas simuladas **antes** del filtro; el manifiesto indica la cobertura
 nominal posterior. Las lecturas tienen sustituciones, no un modelo completo
 de errores de cada tecnología. Los recuentos de bifurcaciones del manifiesto
@@ -312,6 +329,14 @@ En ese escenario las características son simuladas: la columna de margen no
 proviene de lecturas reales. La comparación de `evidence` informa zonas con
 soporte de lecturas y los estados de unión por transición.
 
+En `evidence`, la comparación muestra en la terminal, por la salida de errores
+(stderr), un resumen de cada política y el orden del DQN para cada caso, con
+zonas proporcionadas, visitadas y pendientes. La última línea de stdout sigue
+siendo el JSON; las bibliotecas pueden imprimir mensajes antes de esa línea.
+El recorrido completo solo demuestra que se procesaron
+las zonas configuradas, no que se detectaran todas las bifurcaciones o
+repeticiones del grafo.
+
 ### Evidencias GFA/GAF/Hi-C
 
 `evidence` recibe un **caso explícito**, sus zonas y candidatos, cobertura,
@@ -333,6 +358,10 @@ El último comando muestra cómo continuar con un caso diferente; úsalo en el
 destino con rutas y recursos disponibles allí. Para GPU, `--device cuda`
 requiere una instalación y dispositivo compatibles. La evaluación `evidence`
 procesa el caso una vez y reporta `join_status` y continuidad en JSON.
+También muestra en stderr el orden y la cobertura de las zonas configuradas;
+el JSON añade `zone_audit` con orden, pendientes, duplicadas y truncamiento.
+El resumen posterior al entrenamiento informa pasos, casos y ruta del modelo,
+pero no evalúa automáticamente el modelo ni acredita generalización.
 Las comparaciones de uniones son geométricas y dependen de la referencia y
 mapeos proporcionados: no prueban por sí solas un *misassembly* biológico.
 
@@ -345,9 +374,149 @@ ininterrumpida. Consulta las condiciones y limitaciones en
 
 ## Organización
 
+Para inventariar bifurcaciones orientadas en un grafo de lecturas cortas:
+
+```bash
+python scripts/inventariar_bifurcaciones.py \
+  data/processed/piloto-200k-semilla-101/grafo_30000.gfa \
+  --salida outputs/inventario-101.json
+```
+
+Cada bifurcación tiene al menos dos destinos orientados distintos. El informe
+incluye el segmento, orientación, longitud y vecinos inmediatos de entrada y
+salida, además de cuántas salidas vuelven a bifurcarse en el siguiente segmento
+orientado. Se consideran ambas direcciones de cada enlace GFA y se agrupan enlaces
+duplicados al mismo destino orientado. Si se omite `--salida`, el JSON se
+imprime en stdout; una ruta existente no se sobrescribe.
+
+Son candidatas topológicas, no nudos biológicos confirmados: una misma región
+puede producir varias bifurcaciones y no se identifican burbujas ni regiones
+completas. Las puntas no se clasifican como objetivo separado, pero pueden
+aparecer como vecinas de una bifurcación. Este inventario no entrena ni
+jerarquiza y no utiliza lecturas largas, referencia ni Hi-C.
+
+Para agrupar candidatas por simplicidad topológica provisional:
+
+```bash
+python scripts/medir_simplicidad.py \
+  data/processed/piloto-200k-semilla-101/grafo_30000.gfa \
+  --salida outputs/simplicidad-101.json
+```
+
+La referencia ordena grupos por el producto de entradas y salidas orientadas,
+de menor a mayor; las candidatas del mismo grupo están empatadas, no ordenadas
+por prioridad. Sin entradas se informa la candidata por separado sin
+puntuación. El producto no es un número validado de caminos ni demuestra
+dificultad biológica o resolución. No agrupa bifurcaciones de una misma
+región y no usa largas, referencia ni Hi-C. Es una regla de comparación
+experimental, no una recompensa o evaluación del DQN. La cantidad de salidas
+que vuelven a bifurcarse es solo descriptiva: no cambia el producto ni
+desempata candidatas. Solo describe los vecinos inmediatos y no toda la región.
+
+Para contrastar el inventario contra un cálculo independiente con NetworkX:
+
+```bash
+python scripts/evaluar_inventario_bifurcaciones.py \
+  data/processed/piloto-200k-semilla-101/grafo_30000.gfa \
+  --salida outputs/evaluacion-topologica-101.json
+```
+
+La comparación comprueba identidades de segmentos orientados, entradas,
+salidas y salidas que vuelven a bifurcarse, e informa faltantes, adicionales,
+duplicados y discrepancias. La precisión y exhaustividad son topológicas y
+se informan como `null` si su denominador es cero. En caso de discrepancia el
+comando termina con código 1. Ambos cálculos comparten el lector GFA y el
+mismo criterio topológico: no son una referencia biológica independiente ni
+prueban detectar todas las repeticiones, burbujas o nudos del genoma.
+Las pruebas en `tests/test_branch_detector_evaluation.py` incluyen ejemplos
+pequeños con resultados esperados explícitos y casos sin bifurcaciones.
+
+### DQN experimental de priorización topológica
+
+Este flujo independiente no modifica grafos ni selecciona uniones. Detecta las
+bifurcaciones orientadas del GFA y excluye del orden las que no tienen entradas,
+que quedan informadas por separado. La observación incluye una fila por
+candidata puntuable y una máscara; todas son visibles hasta la capacidad
+configurada. Si un grafo supera esa capacidad, el comando falla en lugar de
+omitir zonas. Las filas se permutan al inicio de cada episodio.
+
+La recompensa es `2 / (entradas × salidas)`: es una **regla experimental**
+que favorece productos menores y trata los empates por igual. El producto
+también forma parte de la observación, por lo que aprender a seguirlo no
+demuestra que el DQN descubra una prioridad biológica ni supere la regla.
+No se usan lecturas largas, referencia ni Hi-C. La longitud y la cantidad de
+salidas que vuelven a bifurcarse no afectan este objetivo. El checkpoint de
+`evidence` no es compatible con este escenario: entrenar uno nuevo.
+
+Ejemplo desde la raíz, eligiendo un directorio de salida **nuevo**:
+
+```bash
+python scripts/train_branch_ranking.py --grafos \
+  data/processed/piloto-200k-semilla-101/grafo_30000.gfa \
+  data/processed/piloto-200k-semilla-202/grafo_30000.gfa \
+  data/processed/extension-200k/train/semilla-301/grafo_30000.gfa \
+  data/processed/extension-200k/train/semilla-302/grafo_30000.gfa \
+  data/processed/extension-200k/train/semilla-303/grafo_30000.gfa \
+  data/processed/extension-200k/train/semilla-304/grafo_30000.gfa \
+  --salida checkpoints/MI-EXPERIMENTO --timesteps 5000 --capacidad 512 --seed 42
+python scripts/evaluate_branch_ranking.py --entrenamiento checkpoints/MI-EXPERIMENTO \
+  --grafos data/processed/extension-200k/validacion/semilla-305/grafo_30000.gfa \
+           data/processed/extension-200k/validacion/semilla-306/grafo_30000.gfa \
+  --salida outputs/MI-EVALUACION.json --presupuesto 20 --repeticiones-azar 10 --seed 42
+```
+
+El entrenamiento imprime un resumen y guarda `modelo.zip` y
+`entrenamiento.json`; no realiza evaluación automáticamente. El segundo
+comando compara DQN, regla de menor producto y azar, informando recorridos,
+zonas sin puntuación, producto medio de las primeras 20 y fracción de pares
+con productos distintos en orden inverso al deseado. En esta última métrica
+los empates no cuentan y `null` significa que no hay pares comparables. Los
+informes y checkpoints bajo `outputs/` y `checkpoints/` son locales e ignorados
+por Git. La partición `prueba/` permanece reservada para una evaluación final.
+
+### Comprobación posterior con lecturas largas sintéticas
+
+Las largas no participan en el entrenamiento. Para alinearlas y contrastar el
+orden guardado, usando rutas de salida **nuevas**:
+
+```bash
+python scripts/alinear_longs.py \
+  --gfa data/processed/extension-200k/validacion/semilla-305/grafo_30000.gfa \
+  --largas data/synthetic/extension-200k/validacion/semilla-305/largas.fasta.gz \
+  --salida data/processed/extension-200k/validacion/semilla-305/OTRO.gaf
+python scripts/comprobar_puentes_largas.py \
+  --gfa data/processed/extension-200k/validacion/semilla-305/grafo_30000.gfa \
+  --gaf data/processed/extension-200k/validacion/semilla-305/OTRO.gaf \
+  --largas data/synthetic/extension-200k/validacion/semilla-305/largas.fasta.gz \
+  --verdad data/synthetic/extension-200k/validacion/semilla-305/largas_verdad.tsv \
+  --genoma data/synthetic/extension-200k/validacion/semilla-305/genoma.fa \
+  --ranking outputs/prioridad-topologica-validacion-01.json \
+  --salida outputs/OTRO-INFORME.json --flanco 20 --presupuesto 20
+```
+
+El alineador es experimental: usa anclas de k-mers y no hace alineamiento
+base a base. Una propuesta local necesita un segmento central completo en el
+recorrido GAF, segmentos vecinos y al menos `--flanco` bases fuera del
+central a cada lado, según las coordenadas aproximadas. El diagnóstico busca
+la secuencia exacta de ese segmento y sus flancos en el intervalo y hebra de
+origen de la lectura simulada. Una coincidencia es **consistencia local**, no
+una demostración de alineamiento correcto a nivel de bases, mapeo único ni
+resolución de toda la repetición. Sin coincidencia exacta se informa como no
+evaluable; la ausencia de propuesta tampoco demuestra que no exista un puente.
+
+El JSON incluye los estados de cada propuesta y compara los prefijos
+previamente guardados del DQN, producto y azar. Una lectura puede aportar
+propuestas a varias zonas u orientaciones; los conteos de zonas no son
+conteos de nudos independientes. Las visitas repetidas también pueden producir
+varios registros para una misma lectura y zona. La comprobación utiliza verdad
+sintética, que no está disponible en datos reales. Para inspeccionar un FASTA
+sin crear una copia descomprimida, se puede usar `gzip -dc archivo.fasta.gz`.
+
 ```text
 configs/              Plantillas para local y clúster, no conectadas al CLI
-data/synthetic/       Espacio para datos sintéticos locales
+data/raw/             Datos originales locales, ignorados por Git
+data/synthetic/       Datos y casos sintéticos; pueden estar versionados
+data/processed/       Grafos y productos procesados; pueden estar versionados
 data/subgraphs/       Espacio para subgrafos; no se versionan
 native/               Reserva histórica para C; no usada por el flujo actual
 src/genrl/bruijn/     Conteo de k-mers y construcción de grafos en Python
@@ -364,6 +533,8 @@ docs/                 Diseño y límites de las interfaces
 
 Los experimentos previos se describen en
 [prototipos](src/genrl/prototypes/README.md).
+La organización de datos y el uso de Bandage para inspeccionar grafos se
+detallan en [datos del proyecto](data/README.md).
 
 ## Limitaciones y trabajo pendiente
 

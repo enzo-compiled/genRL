@@ -13,6 +13,12 @@ zonas**, no recorrer el grafo para producir un ensamblaje completo. Un agente
 que elija aristas sucesivas y construya contigs queda como posible trabajo
 futuro; no se presupone que la priorización actual lo resuelva.
 
+El experimento actual usa genomas sintéticos, seis grafos de entrenamiento y
+dos de validación. El DQN aprende a priorizar bifurcaciones por un producto
+topológico; las largas se utilizan después en una comprobación exploratoria,
+no en el entrenamiento. Resultados y límites:
+[experimento 200k](../data/processed/extension-200k/README.md).
+
 ## Parte biológica: del ADN a un grafo
 
 Los datos previstos incluyen lecturas Illumina, Oxford Nanopore (ONT) y Hi-C
@@ -59,6 +65,17 @@ admitidos y sus límites se describen en [interfaces de datos](interfaces-datos.
 
 La pregunta del agente es: **¿qué zona ambigua conviene procesar primero?**
 El entorno usa Gymnasium y el agente emplea DQN con Stable-Baselines3.
+En el flujo actual `branch_ranking_v1`, las candidatas son bifurcaciones
+orientadas con entradas, las observaciones incluyen sus características
+topológicas, y la acción elige una candidata pendiente. La recompensa
+`2 / (entradas × salidas)` favorece productos menores; no usa largas, Hi-C
+ni referencia. Este flujo no elige enlaces ni modifica el grafo. En validación
+reprodujo la regla de producto, sin demostrar ventaja biológica.
+
+### Escenarios anteriores conservados
+
+Los siguientes detalles corresponden a `independent`, `coupled` y `evidence`,
+no al experimento actual:
 
 - **Observación:** matriz `(8, 8)` con hasta ocho zonas. Cada fila contiene
   validez, multiplicidad, longitud relativa, soporte y margen de lecturas,
@@ -117,18 +134,17 @@ restringidos y ubicaciones para un caso sintético; requiere una cobertura
 única explícita y no garantiza mapeos únicos en todo el grafo. Sus reglas y
 limitaciones están en
 [integración de evidencias](integracion-evidencias.md#adaptador-sintético-local).
-No hay un pipeline automático completo para datos reales ni entrenamiento
-con múltiples casos. Las decisiones del entorno se registran en memoria, sin
-podar ramas ni modificar el grafo de entrada.
+No hay un pipeline automático completo para datos reales. Hay entrenamiento
+con múltiples casos sintéticos; las decisiones de estos escenarios anteriores
+se registran en memoria, sin podar ramas ni modificar el grafo de entrada.
 
-## Antes de entrenar con grafos sintéticos
+## Estado y siguientes pasos
 
-El siguiente trabajo es conectar varios casos al entrenamiento y evaluar
-su evidencia y las decisiones del agente. Habrá que separar las
-secuencias de origen de entrenamiento, validación y prueba, comparar con
-heurísticas sencillas y medir los resultados antes de asumir que el agente
-generaliza. Un único caso fijo, o una prueba de que el modelo aprende a
-memorizarlo, no basta para demostrarlo.
+Ya se entrenó con seis grafos y se comparó con una regla sencilla y azar en
+dos grafos de validación. Permanecen dos genomas reservados para prueba final.
+El número de casos y entrenamientos es pequeño y todavía no permite asumir
+generalización. Es necesario definir y congelar un protocolo antes de usar
+prueba, y evaluar con señales biológicas más fiables.
 
 El flujo existente de guardado y continuación, sus requisitos de
 compatibilidad y la ausencia de restauración automática del replay buffer y
@@ -153,11 +169,14 @@ error. Las métricas de continuidad son experimentales y no sustituyen una
 evaluación de ensamblaje completo. Se deben diseñar casos donde existan varias
 zonas y el orden pueda tener un efecto medible.
 
-El script `comparar_politicas.py` permite comparar un checkpoint con azar,
+En los escenarios anteriores, `comparar_politicas.py` permite comparar un checkpoint con azar,
 mayor ambigüedad y mayor margen de lecturas en los mismos escenarios; sus
 reglas, salidas y limitaciones están en
-[README](../README.md#comparar-políticas). La comparación de `evidence` todavía
-usa un solo caso y no reemplaza una evaluación con conjuntos separados.
+[README](../README.md#comparar-políticas). `evidence` admite conjuntos
+sintéticos de varios casos, pero esto no reemplaza una validación biológica.
+El flujo actual usa `evaluate_branch_ranking.py` para la comparación con
+producto y azar; sus resultados están en
+[resultados](../resultados/experimento-200k/README.md).
 
 Una comparación formal de **ensamblajes completos** con Flye o SPAdes requiere
 una salida comparable, datos adecuados, condiciones de cómputo documentadas
@@ -174,7 +193,7 @@ Illumina, ONT y Hi-C será válido o escalable. Faltan, como mínimo: acordar y
 verificar formatos y preparación locales sin compartir datos confidenciales;
 producir zonas, alineamientos, cobertura, contactos y ubicaciones fiables para
 el subconjunto GFA/GAF admitido; definir normalización y validación cuando no
-haya referencia; admitir varios casos separados y reportar su calidad; y
+haya referencia; preparar casos reales separados y reportar su calidad; y
 medir memoria y tiempo con un subconjunto autorizado. El adaptador sintético
 de coincidencias exactas no es un alineador de lecturas reales.
 

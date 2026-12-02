@@ -1,0 +1,4 @@
+k-mers distintos: 805780
+unitigs: 587  enlaces: 801  bifurcaciones: 420
+suma de largos de unitigs: 208289
+guardado en data/processed/extension-200k/train/semilla-303/grafo_30000.gfa

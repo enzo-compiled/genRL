@@ -1,0 +1,7 @@
+semilla,particion,esperadas,detectadas,coincidentes,registros_duplicados,precision_topologica,exhaustividad_topologica,cantidad_faltantes,cantidad_adicionales,cantidad_vecindades_discrepantes
+101,entrenamiento,380,380,380,0,1.0,1.0,0,0,0
+202,entrenamiento,406,406,406,0,1.0,1.0,0,0,0
+301,entrenamiento,436,436,436,0,1.0,1.0,0,0,0
+302,entrenamiento,383,383,383,0,1.0,1.0,0,0,0
+303,entrenamiento,420,420,420,0,1.0,1.0,0,0,0
+304,entrenamiento,415,415,415,0,1.0,1.0,0,0,0

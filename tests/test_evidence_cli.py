@@ -9,6 +9,7 @@ import unittest
 import numpy as np
 
 from genrl.env.repeat_env import RepeatResolutionEnv
+from genrl.env.reporting import audit_zones
 from genrl.graph.evidence_config import load_evidence_list
 
 
@@ -64,14 +65,20 @@ class EvidenceCliTest(unittest.TestCase):
         before = {path: path.read_bytes() for path in paths}
         model = self.path / "local.zip"
         resumed = self.path / "resumed.zip"
-        self.run_cli("train.py", "--scenario", "evidence", "--case-config", paths[-1],
-                     "--timesteps", "120", "--device", "cpu", "--output", model)
+        training = self.run_cli("train.py", "--scenario", "evidence", "--case-config", paths[-1],
+                                "--timesteps", "120", "--device", "cpu", "--output", model)
+        self.assertIn("Resumen de entrenamiento", training.stderr)
+        self.assertIn("Casos proporcionados: 1; zonas por caso: 1", training.stderr)
+        self.assertIn("no es una evaluación", training.stderr)
         self.assertTrue(model.is_file())
         self.run_cli("train.py", "--scenario", "evidence", "--case-config", paths[-1],
                      "--timesteps", "8", "--device", "cpu", "--pretrained", model, "--output", resumed)
         result = self.run_cli("evaluate.py", resumed, "--scenario", "evidence",
                               "--case-config", paths[-1], "--device", "cpu")
         report = json.loads(result.stdout.splitlines()[-1])
+        self.assertIn("Zonas proporcionadas: 1; visitadas: 1; pendientes: 0", result.stderr)
+        self.assertEqual(report["zone_audit"]["orden"], ["z"])
+        self.assertTrue(report["zone_audit"]["recorrido_completo"])
         self.assertEqual(report["cases"], 1)
         self.assertEqual(report["join_status"], {"compatible": 1, "incompatible": 0, "indeterminada": 0})
         self.assertEqual(report["continuity"][0]["n50_before"], 4)
@@ -81,6 +88,8 @@ class EvidenceCliTest(unittest.TestCase):
         comparison = self.run_cli("comparar_politicas.py", resumed, "--scenario", "evidence",
                                   "--case-config", paths[-1], "--random-repeats", "3")
         report = json.loads(comparison.stdout.splitlines()[-1])
+        self.assertIn("Resumen de comparación", comparison.stderr)
+        self.assertIn("Orden: z", comparison.stderr)
         self.assertEqual(report["casos_distintos"], 1)
         self.assertEqual(report["politicas"]["azar"]["resultados"], {"compatible": 3})
         self.assertEqual(report["politicas"]["dqn"]["primeras_decisiones"], {"compatible": 1})
@@ -117,6 +126,35 @@ class EvidenceCliTest(unittest.TestCase):
         self.assertEqual(metrics["status_after"], "indeterminada")
         self.assertIsNone(metrics["n50_after"])
         self.assertIsNone(metrics["normalized_delta"])
+
+    def test_more_than_eight_zones_are_all_visited(self):
+        zone = self.config["zones"][0]
+        self.config["zones"] = [dict(zone, id=f"z{i:02}") for i in range(10)]
+        config = self.write_config()
+        model = self.path / "model.zip"
+        self.run_cli("train.py", "--scenario", "evidence", "--case-config", config,
+                     "--timesteps", "1", "--device", "cpu", "--output", model)
+        result = self.run_cli("evaluate.py", model, "--scenario", "evidence",
+                              "--case-config", config, "--device", "cpu")
+        audit = json.loads(result.stdout.splitlines()[-1])["zone_audit"]
+        self.assertEqual(audit["zonas_proporcionadas"], 10)
+        self.assertEqual(audit["zonas_visitadas"], 10)
+        self.assertEqual(set(audit["orden"]), {f"z{i:02}" for i in range(10)})
+        self.assertEqual(audit["pendientes"], [])
+        self.assertTrue(audit["recorrido_completo"])
+        self.assertIn("visitadas: 10; pendientes: 0", result.stderr)
+        comparison = self.run_cli("comparar_politicas.py", model, "--scenario", "evidence",
+                                  "--case-config", config, "--random-repeats", "1")
+        self.assertIn("visitadas: 10; pendientes: 0", comparison.stderr)
+
+    def test_zone_audit_reports_incomplete_and_duplicate_visits(self):
+        audit = audit_zones(["a", "b", "c"], ["a", "a", "x"], True)
+        self.assertEqual(audit["zonas_visitadas"], 1)
+        self.assertEqual(audit["pendientes"], ["b", "c"])
+        self.assertEqual(audit["duplicadas"], ["a"])
+        self.assertEqual(audit["inesperadas"], ["x"])
+        self.assertTrue(audit["truncado"])
+        self.assertFalse(audit["recorrido_completo"])
 
     def test_cli_rejects_bad_config_and_input_overwrite(self):
         case = self.path / "case.json"

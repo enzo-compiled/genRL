@@ -2,6 +2,7 @@
 
 import argparse
 from pathlib import Path
+import sys
 
 from genrl.agent.masked_dqn import MaskedDQN, RowPolicy
 from genrl.env.repeat_env import RepeatResolutionEnv
@@ -46,9 +47,24 @@ def main():
         else:
             model = MaskedDQN(RowPolicy, env, learning_starts=100, target_update_interval=250,
                               seed=args.seed, verbose=1, device=args.device)
+        starting_steps = model.num_timesteps
         model.learn(args.timesteps, reset_num_timesteps=args.pretrained is None)
         Path(args.output).parent.mkdir(parents=True, exist_ok=True)
         model.save(args.output)
+        output = Path(args.output)
+        if not output.suffix:
+            output = Path(f"{output}.zip")
+        print("\nResumen de entrenamiento", file=sys.stderr)
+        print(f"Escenario: {args.scenario}; pasos solicitados: {args.timesteps}; "
+              f"pasos ejecutados: {model.num_timesteps - starting_steps}; "
+              f"pasos totales: {model.num_timesteps}", file=sys.stderr)
+        if args.scenario == "evidence":
+            training_cases = cases if cases is not None else (case,)
+            print(f"Casos proporcionados: {len(training_cases)}; zonas por caso: "
+                  + ", ".join(str(len(item.zones)) for item in training_cases), file=sys.stderr)
+            print("Los casos se muestrean durante el entrenamiento; esto no es una evaluación.",
+                  file=sys.stderr)
+        print(f"Modelo guardado en: {output}", file=sys.stderr)
     finally:
         env.close()
 
