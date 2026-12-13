@@ -1,0 +1,50 @@
+{
+  "estado": "valido",
+  "archivos": {
+    "illumina_r1": {
+      "archivo": "cortas_R1.fastq.gz",
+      "formato": "FASTQ",
+      "bytes": 770485,
+      "registros": 15000,
+      "bases": 2250000,
+      "longitud_minima": 150,
+      "longitud_maxima": 150,
+      "longitud_media": 150.0,
+      "N50_lecturas": 150,
+      "fraccion_GC": 0.5022968888888889,
+      "fraccion_bases_ambiguas": 0.0,
+      "calidad_ascii_minima": 41,
+      "calidad_ascii_maxima": 63
+    },
+    "illumina_r2": {
+      "archivo": "cortas_R2.fastq.gz",
+      "formato": "FASTQ",
+      "bytes": 769598,
+      "registros": 15000,
+      "bases": 2250000,
+      "longitud_minima": 150,
+      "longitud_maxima": 150,
+      "longitud_media": 150.0,
+      "N50_lecturas": 150,
+      "fraccion_GC": 0.502772,
+      "fraccion_bases_ambiguas": 0.0,
+      "calidad_ascii_minima": 41,
+      "calidad_ascii_maxima": 63
+    },
+    "ont": {
+      "archivo": "largas.fasta.gz",
+      "formato": "FASTA",
+      "bytes": 1114022,
+      "registros": 260,
+      "bases": 4011933,
+      "longitud_minima": 10043,
+      "longitud_maxima": 42070,
+      "longitud_media": 15430.511538461538,
+      "N50_lecturas": 15427,
+      "fraccion_GC": 0.5025809254541389,
+      "fraccion_bases_ambiguas": 0.0,
+      "calidad_ascii_minima": null,
+      "calidad_ascii_maxima": null
+    }
+  }
+}

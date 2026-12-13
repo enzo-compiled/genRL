@@ -1,414 +1,373 @@
-# genRL: priorización de zonas repetitivas
+# genRL: priorización de bifurcaciones en grafos
 
-Proyecto de investigación para explorar aprendizaje por refuerzo profundo
-aplicado a grafos de ensamblaje genómico. Un agente DQN prioriza zonas
-repetitivas; una heurística escoge un enlace candidato usando evidencia de
-lecturas y, cuando existe, Hi-C. El proyecto trabaja localmente y contempla
-una futura ejecución en clúster.
+genRL es un prototipo de investigación que explora el uso de aprendizaje por
+refuerzo profundo para **ordenar bifurcaciones de un grafo de De Bruijn**.
+El agente genera un orden de prioridad sin modificar el grafo ni construir
+un ensamblaje. Actualmente se trabaja con datos sintéticos y entrenamiento
+local.
 
-**Estado:** prototipo experimental, no un ensamblador ni una evaluación
-biológica validada. Los cambios de cada episodio se registran en memoria:
-no se podan ramas ni se modifican los archivos de entrada.
+## Contenido
 
-Para una explicación conjunta de la parte biológica, el DQN y su conexión,
-consulta la [visión del proyecto](docs/vision-del-proyecto.md).
+1. [Cómo funciona](#cómo-funciona)
+2. [Instalación](#instalación)
+3. [Ejemplo completo con datos sintéticos](#ejemplo-completo-con-datos-sintéticos)
+4. [Modelos preentrenados y entrenamiento](#modelos-preentrenados-y-entrenamiento)
+5. [Inspección de grafos con Bandage](#inspección-de-grafos-con-bandage)
+6. [Experimentos y resultados](#experimentos-y-resultados)
+7. [Organización del proyecto](#organización-del-proyecto)
+8. [Pruebas y solución de problemas](#pruebas-y-solución-de-problemas)
 
-## Instalación y pruebas
+## Cómo funciona
 
-Desde la raíz del proyecto:
+```text
+Genoma y lecturas sintéticas
+         │
+         ├─ lecturas cortas ──> k-mers ──> grafo GFA ──> bifurcaciones
+         │                                                │
+         │                       Gymnasium + DQN ─────────┤
+         │                                                ▼
+         │                            orden DQN / regla / azar (JSON)
+         │                                                │
+         └─ lecturas largas ──> alineamiento GAF ──────────┴─> auditoría
+                                  con origen sintético conocido
+```
+
+Cada bifurcación es un **segmento orientado con al menos dos salidas
+distintas**. El entorno excluye del ranking las bifurcaciones sin entradas y
+las informa por separado. El agente elige una candidata pendiente por paso.
+La máscara limita la selección a las posiciones válidas.
+
+La recompensa es `2 / (entradas × salidas)`: cuanto menor el producto, mayor
+la recompensa. La observación incluye esta puntuación y el experimento
+compara el orden del DQN con la regla de menor producto y con el azar. Los
+empates no cuentan como inversiones. `null` indica que no hay pares
+comparables.
+
+Hay dos modos:
+
+- **Grafo completo:** todas las candidatas puntuables deben caber en
+  `--capacidad`. Si la capacidad es insuficiente, el programa informa un error.
+- **Ventanas:** cada episodio toma hasta `--capacidad` candidatas de un grafo,
+  sin reemplazo dentro de esa muestra. Las ventanas pueden solaparse. La
+  evaluación compara las mismas muestras para las tres políticas y el orden
+  obtenido corresponde a cada ventana, no al grafo completo.
+
+## Instalación
+
+Se requiere Python 3.9 o posterior, `pip` y acceso a las
+dependencias indicadas en [`pyproject.toml`](pyproject.toml).
+
+Los requisitos declarados son Gymnasium `>=1.0,<2`, Matplotlib `>=3.5`,
+NetworkX `>=2.8`, NumPy `>=1.21`, Stable-Baselines3 `>=2.3,<3` y PyTorch
+`>=1.13`.
+
+Los comandos siguientes son para Linux y se ejecutan **desde la raíz del
+proyecto**:
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
 python -m unittest discover -s tests
 ```
 
-Los comandos siguientes se ejecutan desde la raíz con el entorno virtual
-activado. Los checkpoints y datos locales están excluidos de Git.
+Por defecto se usa CPU. `--device cuda` requiere una instalación de PyTorch y
+una GPU compatibles. Bandage se instala por separado, como se explica
+[más abajo](#inspección-de-grafos-con-bandage).
 
-## Construcción inicial de grafos
+## Ejemplo completo con datos sintéticos
 
-El conteo de k-mers y la construcción de grafos de De Bruijn se implementaron
-en Python. Para generar un GFA a partir de lecturas FASTA o FASTQ:
+Este ejemplo **entrena desde cero** con un genoma y evalúa en otro. Usa rutas
+nuevas: si ya existen, cambia
+`ejemplo-711`, `ejemplo-712`, `ejemplo-modelo`, `ejemplo-ranking.json` y
+los nombres de las demás salidas.
 
-```bash
-python scripts/construir_grafo.py --lecturas /ruta/lecturas.fa --k 31 \
-  --minimo 2 --salida outputs/grafo.gfa
-```
+### 1. Simular y construir grafos
 
-El lector FASTQ espera cuatro líneas por registro y no valida completamente
-el formato. El umbral descarta k-mers menos frecuentes. El comando **sobrescribe la salida**
-si existe: elige una ruta diferente de las entradas y de cualquier archivo que
-quieras conservar. Este comando no genera por sí mismo un caso de
-entrenamiento; para grafos sintéticos se puede usar el adaptador descrito
-abajo. La visualización con
-`scripts/dibujar_grafo.py` utiliza `matplotlib` y `networkx`, instalados junto
-con el proyecto.
-
-### Preparar conjuntos sintéticos locales
-
-Para generar genomas separados por conjunto, lecturas, verdad y grafos:
+Cada simulación genera un genoma de 50.000 bases, lecturas cortas pareadas,
+lecturas largas, verdad sintética y un manifiesto de parámetros.
 
 ```bash
-python scripts/preparar_grafos_sinteticos.py --salida data/synthetic/experimento-01 \
-  --semilla 1 --train 3 --validacion 1 --prueba 1
+python scripts/simular_lecturas_realistas.py --semilla 711 --genoma 50000 \
+  --repeticion 300 --familias 2 --copias 3 --cobertura-corta 20 \
+  --largo-minimo-larga 1200 --largo-medio-larga 2500 --cobertura-larga 4 \
+  --salida data/synthetic/ejemplo-711
+python scripts/simular_lecturas_realistas.py --semilla 712 --genoma 50000 \
+  --repeticion 300 --familias 2 --copias 3 --cobertura-corta 20 \
+  --largo-minimo-larga 1200 --largo-medio-larga 2500 --cobertura-larga 4 \
+  --salida data/synthetic/ejemplo-712
+
+python scripts/comparar_volumenes.py --datos data/synthetic/ejemplo-711 \
+  --salida data/processed/ejemplo-711 --volumenes 4000 --unidad lecturas \
+  --k 21 --minimo 3
+python scripts/comparar_volumenes.py --datos data/synthetic/ejemplo-712 \
+  --salida data/processed/ejemplo-712 --volumenes 4000 --unidad lecturas \
+  --k 21 --minimo 3
 ```
 
-La salida debe ser un directorio **nuevo**: el comando no sobrescribe uno
-existente. Ejecuta `python scripts/preparar_grafos_sinteticos.py --help` para
-ver los parámetros de repeticiones, lecturas y construcción del grafo.
+Se toman 4.000 **lecturas individuales** de cada caso. El grafo utiliza ambas
+hebras, k=21 y frecuencia mínima 3. Los GFA resultantes son
+`data/processed/ejemplo-711/grafo_4000.gfa` y
+`data/processed/ejemplo-712/grafo_4000.gfa`. Guarda cada experimento en una
+carpeta nueva bajo `data/processed/`, junto con parámetros y procedencia.
 
-Cada caso contiene `genoma.fa`, `lecturas.fa`, `verdad_lecturas.tsv`,
-`repeticiones.tsv` y `grafo.gfa`. El `manifest.json` registra parámetros,
-semillas, cantidades y estadísticas de los grafos. La verdad del genoma y
-las coordenadas se reservan para evaluación, no se entregan como observación.
-Los conjuntos usan semillas de genoma distintas: es una separación inicial,
-no una garantía de independencia o generalización biológica.
+Para datos FASTA/FASTQ propios también existe `scripts/construir_grafo.py`.
+**Ese comando sobrescribe su archivo de salida**, por lo que debes elegir una
+ruta distinta de las entradas y de los archivos que quieras conservar. Su
+lector FASTQ es básico.
+`python scripts/validar_lecturas.py --help` explica el validador de formato
+independiente. Los formatos GFA y GAF admitidos son subconjuntos restringidos.
 
-Por ahora solo se guardan lecturas simuladas de hebra positiva: el constructor
-actual no integra explícitamente ambas orientaciones. `--cobertura` corresponde
-a las lecturas simuladas **antes** del filtro; el manifiesto indica la cobertura
-nominal posterior. Las lecturas tienen sustituciones, no un modelo completo
-de errores de cada tecnología. Los recuentos de bifurcaciones del manifiesto
-son topológicos, no etiquetas biológicas. El flujo no garantiza que aparezcan
-bifurcaciones. Si no quedan k-mers, el comando informa el error y deja la salida
-parcial para su inspección. No entrena el modelo automáticamente.
-
-Para adaptar **un caso** generado, elige una cobertura única de referencia
-justificada y un directorio de salida nuevo. El valor 4 siguiente es solo un
-ejemplo, no una estimación automática:
+### 2. Inventariar y comprobar bifurcaciones
 
 ```bash
-python scripts/adaptar_evidencia_sintetica.py \
-  --caso data/synthetic/experimento-01/train/caso-0000 \
-  --salida data/synthetic/evidence-01 --cobertura-unica 4
-python scripts/train.py --scenario evidence \
-  --case-config data/synthetic/evidence-01/case.json \
-  --timesteps 5000 --device cpu --output checkpoints/evidence-sintetico.zip
-python scripts/evaluate.py checkpoints/evidence-sintetico.zip --scenario evidence \
-  --case-config data/synthetic/evidence-01/case.json --device cpu
+python scripts/inventariar_bifurcaciones.py \
+  data/processed/ejemplo-712/grafo_4000.gfa \
+  --salida data/processed/ejemplo-712/inventario.json
+python scripts/evaluar_inventario_bifurcaciones.py \
+  data/processed/ejemplo-712/grafo_4000.gfa \
+  --salida data/processed/ejemplo-712/evaluacion_topologica.json
 ```
 
-El adaptador no modifica los archivos del caso. Identifica bifurcaciones
-salientes, calcula una señal de k-mers y alinea lecturas exactas con una
-regla limitada; no usa Hi-C. La referencia solo aporta ubicaciones para
-evaluación. Sus limitaciones, incluido el nuevo modo optativo de soporte
-parcial y la falta de generalización al entrenar un caso fijo, se detallan en
-[integración de evidencias](docs/integracion-evidencias.md#adaptador-sintético-local).
+El segundo comando contrasta las bifurcaciones con NetworkX. Ambos cálculos
+comparten lector GFA y definición topológica. Para agrupar por producto de
+entradas y salidas, consulta también `python scripts/medir_simplicidad.py --help`.
 
-### Entrenar con varios casos sintéticos
-
-Ejemplo inicial en CPU, desde la raíz y con el entorno activado. Elige nombres
-de directorio nuevos; `4` es una cobertura única de ejemplo, no calibrada:
+### 3. Entrenar y evaluar
 
 ```bash
-python scripts/preparar_grafos_sinteticos.py --salida data/synthetic/lote-01 \
-  --semilla 1 --train 3 --validacion 1 --prueba 1
-python scripts/adaptar_conjunto_sintetico.py --conjunto data/synthetic/lote-01 \
-  --salida data/synthetic/evidence-lote-01 --cobertura-unica 4
-python scripts/train.py --scenario evidence \
-  --case-list data/synthetic/evidence-lote-01/train.json \
-  --timesteps 5000 --seed 42 --device cpu --output checkpoints/evidence-multicaso.zip
-python scripts/comparar_politicas.py checkpoints/evidence-multicaso.zip \
-  --scenario evidence --case-list data/synthetic/evidence-lote-01/validacion.json \
-  --seed 42 --random-repeats 20 --device cpu
+python scripts/train_branch_ranking.py \
+  --grafos data/processed/ejemplo-711/grafo_4000.gfa \
+  --salida checkpoints/ejemplo-modelo --capacidad 512 --timesteps 400 --seed 42
+python scripts/evaluate_branch_ranking.py \
+  --entrenamiento checkpoints/ejemplo-modelo \
+  --grafos data/processed/ejemplo-712/grafo_4000.gfa \
+  --salida outputs/ejemplo-ranking.json --presupuesto 20 \
+  --repeticiones-azar 2 --seed 42
 ```
 
-Consulta la salida de adaptación: indica soporte por caso y falla
-explícitamente ante casos no adaptables, dejando la salida parcial para
-inspección. El entrenamiento selecciona casos aleatoriamente por episodio.
-Usa validación para elegir ajustes y reserva `prueba.json` para la evaluación
-final, sin usarla para decidir hiperparámetros. Son solo cinco genomas de
-ejemplo: aumenta la cantidad y diversidad para investigar generalización.
-En `evidence` no se actualiza la evidencia vecina tras una decisión; si solo
-hay una zona no existe una decisión de orden. Por tanto, este flujo todavía
-no demuestra que el DQN aprenda a priorizar ni valida resultados biológicos.
+El entrenamiento crea `modelo.zip` y `entrenamiento.json`. El comando de
+evaluación guarda los órdenes completos, el producto medio de las primeras
+20 candidatas y las inversiones para DQN, regla y azar.
 
-#### Explorar casos con varias familias de repeticiones
-
-El siguiente experimento crea más bifurcaciones potenciales por genoma. Usa
-directorios nuevos y revisa los avisos; no se garantiza que cada familia
-produzca una zona detectable o con soporte:
+### 4. Comparar con lecturas largas
 
 ```bash
-python scripts/preparar_grafos_sinteticos.py --salida data/synthetic/lote-familias-01 \
-  --semilla 21 --train 6 --validacion 2 --prueba 2 \
-  --genoma 4000 --familias 3 --copias 3 --cobertura 12
-python scripts/adaptar_conjunto_sintetico.py \
-  --conjunto data/synthetic/lote-familias-01 \
-  --salida data/synthetic/evidence-familias-01 --cobertura-unica 6
-python scripts/analizar_orden_evidence.py \
-  --case-list data/synthetic/evidence-familias-01/train.json --gamma 0.99 --resumen
-python scripts/analizar_orden_evidence.py \
-  --case-list data/synthetic/evidence-familias-01/validacion.json --gamma 0.99 --resumen
+python scripts/alinear_longs.py \
+  --gfa data/processed/ejemplo-712/grafo_4000.gfa \
+  --largas data/synthetic/ejemplo-712/largas.fasta.gz \
+  --salida data/processed/ejemplo-712/largas.gaf
+python scripts/comprobar_puentes_largas.py \
+  --gfa data/processed/ejemplo-712/grafo_4000.gfa \
+  --gaf data/processed/ejemplo-712/largas.gaf \
+  --largas data/synthetic/ejemplo-712/largas.fasta.gz \
+  --verdad data/synthetic/ejemplo-712/largas_verdad.tsv \
+  --genoma data/synthetic/ejemplo-712/genoma.fa \
+  --ranking outputs/ejemplo-ranking.json \
+  --salida outputs/ejemplo-puentes.json --flanco 20 --presupuesto 20
 ```
 
-El último comando imprime JSON con soporte y estados de unión; para casos de
-hasta seis zonas enumera todos los órdenes y compara sus sumas de recompensa
-y retornos descontados. Quita `--resumen` para ver cada recorrido completo.
-Casos mayores quedan explícitamente sin enumerar.
-El límite evita el crecimiento factorial. `gamma=0.99` coincide con el
-descuento predeterminado del DQN nuevo; para un checkpoint con otro gamma,
-usa su valor. Diferencias minúsculas pueden ser redondeo numérico.
-Reserva `prueba.json`: no la uses para seleccionar parámetros.
+El alineador experimental usa anclas de k-mers y coordenadas aproximadas, no
+alineación base a base. Puede incorporar segmentos sin anclas si encuentra un
+único camino dentro de sus límites de búsqueda. La auditoría comprueba una
+ventana construida a partir del segmento central y sus flancos en el grafo,
+buscando coincidencias exactas en el genoma simulado. Una propuesta es
+consistente si hay exactamente una coincidencia en el intervalo y la
+orientación esperados de la lectura. Esta comprobación local no demuestra
+mapeo único ni resolución de la repetición.
 
-El retorno descontado puede variar aunque la suma no cambie, simplemente
-porque una recompensa llega antes. La continuidad también puede cambiar con
-el orden y volverse indeterminada si los enlaces entran en conflicto; esto no
-demuestra una dependencia biológica ni que aumentar esa recompensa mejore un
-ensamblaje. No se recomienda entrenar un modelo largo sin revisar primero la
-calidad y utilidad de las señales.
+## Modelos preentrenados y entrenamiento
 
-#### Examinar enlaces repetitivos con la referencia sintética
+Cada directorio de modelo contiene `modelo.zip` y `entrenamiento.json`.
+No cargues modelos de fuentes no confiables.
+
+| Modelo | Entrenamiento | Evaluador |
+|---|---|---|
+| [`prioridad-topologica-01`](checkpoints/prioridad-topologica-01/) | Seis grafos sintéticos con k=31, capacidad 512 y 5.000 pasos. Escenario de grafo completo. | `scripts/evaluate_branch_ranking.py` |
+| [`prioridad-ventanas-k5-9-11-2500-01`](checkpoints/prioridad-ventanas-k5-9-11-2500-01/) | 18 grafos con k=5, 9 y 11, capacidad 512 y 18.432 pasos. Escenario por ventanas. | `scripts/evaluate_branch_ranking_windows.py` |
+
+Estos dos modelos y sus resúmenes están versionados en el repositorio.
+
+Para evaluar el primer modelo en un grafo de validación existente:
 
 ```bash
-python scripts/evaluar_contexto_sintetico.py \
-  --case-list data/synthetic/evidence-familias-01/train.json
-python scripts/evaluar_contexto_sintetico.py \
-  --case-list data/synthetic/evidence-familias-01/validacion.json
+python scripts/evaluate_branch_ranking.py \
+  --entrenamiento checkpoints/prioridad-topologica-01 \
+  --grafos data/processed/extension-200k/validacion/semilla-305/grafo_30000.gfa \
+  --salida outputs/mi-evaluacion-preentrenado.json \
+  --presupuesto 20 --repeticiones-azar 10 --seed 42
 ```
 
-El informe busca cada enlace completo de dos segmentos en la referencia,
-en ambas hebras, e incluye posiciones y flancos de ejemplo. Puede encontrar
-el enlace aunque el verificador habitual lo marque indeterminado por múltiples
-ubicaciones de segmentos. **Encontrarlo no identifica cuál copia se debe usar**:
-varias alternativas pueden aparecer en el mismo genoma. No encontrar una
-coincidencia exacta tampoco demuestra que el enlace sea falso. Este diagnóstico
-no cambia la recompensa, el entrenamiento ni la selección de candidatos.
-
-Se puede agregar el mismo diagnóstico para los enlaces seleccionados por las
-políticas con `--contexto-exacto` en `comparar_politicas.py`. Su alcance y
-restricciones están en [integración de evidencias](docs/integracion-evidencias.md#diagnóstico-de-contexto-exacto-sintético).
-
-#### Recorridos, verdad de lecturas y presupuesto
-
-Para un caso sintético generado y adaptado como arriba:
+Para usar ventanas con los grafos del ejemplo anterior:
 
 ```bash
-python scripts/analizar_recorridos_sinteticos.py \
-  --case-config data/synthetic/evidence-familias-01/train/caso-0000/case.json \
-  --caso data/synthetic/lote-familias-01/train/caso-0000
-
-python scripts/analizar_recorridos_sinteticos.py \
-  --case-config data/synthetic/evidence-familias-01/train/caso-0000/case.json \
-  --caso data/synthetic/lote-familias-01/train/caso-0000 \
-  --modelo checkpoints/evidence-multicaso.zip --presupuesto 2 \
-  --semilla 42 --repeticiones-azar 20
+python scripts/train_branch_ranking.py --ventanas \
+  --grafos data/processed/ejemplo-711/grafo_4000.gfa \
+  --salida checkpoints/ejemplo-ventanas --capacidad 32 --timesteps 400 --seed 42
+python scripts/evaluate_branch_ranking_windows.py \
+  --entrenamiento checkpoints/ejemplo-ventanas \
+  --grafos data/processed/ejemplo-712/grafo_4000.gfa \
+  --salida outputs/ejemplo-ventanas.json --ventanas 2 \
+  --repeticiones-azar 2 --presupuesto 20 --seed 42
 ```
 
-El primer comando enumera recorridos de tres segmentos, sus ocurrencias
-exactas, intervalos sintéticos solapados y lecturas que cruzan los dos
-flancos; audita también los alineamientos GAF contra el origen simulado.
-El segundo compara las primeras dos zonas de cada política usando un
-**indicador experimental de potencial**, no una tasa de resolución correcta.
-La verdad no entra en las observaciones, decisiones ni recompensa.
-Solo examina un caso por ejecución y está limitado a grafos sintéticos
-pequeños con enlaces `+/+`. Se detallan supuestos, límites y significado del
-indicador en [integración de evidencias](docs/integracion-evidencias.md#recorridos-y-presupuesto-sintéticos).
+Para evaluar el modelo preentrenado de ventanas, usa su directorio como
+`--entrenamiento` en el segundo comando. El JSON registra candidatas y
+fracción muestreada. El campo `recorrido_completo` indica si se procesó toda
+la ventana. El registro de entrenamiento cuenta ventanas iniciadas y
+candidatas distintas muestreadas.
+Usa `--help` en cada script para ver sus opciones.
 
-Para auditar todos los casos de entrenamiento y validación del lote:
+## Inspección de grafos con Bandage
+
+Los GFA se conservan en `data/processed/` para abrirlos con Bandage. El
+lanzador incluido está preparado para **Bandage 0.9.0 en Linux x86-64**.
+
+Si no está instalado, descarga `Bandage_Ubuntu-x86-64_v0.9.0_AppDir.zip`
+desde la [versión oficial](https://github.com/rrwick/Bandage/releases/tag/v0.9.0)
+y descomprímelo dentro de `tools/bandage/`, de manera que exista
+`tools/bandage/Bandage_Ubuntu-x86-64_v0.9.0/usr/bin/bandage`. Luego:
 
 ```bash
-python scripts/resumir_conjunto_sintetico.py \
-  --conjunto data/synthetic/lote-familias-01 \
-  --case-list data/synthetic/evidence-familias-01/train.json
-python scripts/resumir_conjunto_sintetico.py \
-  --conjunto data/synthetic/lote-familias-01 \
-  --case-list data/synthetic/evidence-familias-01/validacion.json
+bash tools/bandage/bandage.sh --version
+bash tools/bandage/bandage.sh info \
+  data/processed/extension-200k/validacion/semilla-305/grafo_30000.gfa
+bash tools/bandage/bandage.sh load \
+  data/processed/extension-200k/validacion/semilla-305/grafo_30000.gfa --draw
 ```
 
-El resumen incluye casos, zonas, estados y motivos de recorridos no
-evaluables, lecturas puente y auditoría GAF. `--detalle` añade los recorridos
-completos por caso. El indicador de potencial es experimental y las zonas
-sin potencial demostrado no son necesariamente errores o irresolubles.
+`info` imprime estadísticas. `load --draw` necesita escritorio gráfico.
+Para una vista local en la interfaz, elige **Scope → Around nodes**, escribe
+`u0`, distancia `2` y pulsa **Draw graph**. Para representar las orientaciones
+por separado utiliza **Double**. `u0` no identifica necesariamente la misma
+secuencia en grafos diferentes.
 
-Para comparar seis políticas al priorizar las primeras dos zonas (DQN,
-azar, ambigüedad, margen, soporte, y soporte con desempate por margen):
+Para generar una imagen sin ventana, elige una salida nueva:
 
 ```bash
-python scripts/train.py --scenario evidence \
-  --case-list data/synthetic/evidence-familias-01/train.json \
-  --timesteps 5000 --seed 42 --device cpu \
-  --output checkpoints/evidence-multizona-5000.zip
-python scripts/resumir_conjunto_sintetico.py \
-  --conjunto data/synthetic/lote-familias-01 \
-  --case-list data/synthetic/evidence-familias-01/train.json \
-  --modelo checkpoints/evidence-multizona-5000.zip --presupuesto 2 \
-  --semilla 42 --repeticiones-azar 100
-python scripts/resumir_conjunto_sintetico.py \
-  --conjunto data/synthetic/lote-familias-01 \
-  --case-list data/synthetic/evidence-familias-01/validacion.json \
-  --modelo checkpoints/evidence-multizona-5000.zip --presupuesto 2 \
-  --semilla 42 --repeticiones-azar 100
+QT_QPA_PLATFORM=minimal bash tools/bandage/bandage.sh image \
+  data/processed/extension-200k/validacion/semilla-305/grafo_30000.gfa \
+  outputs/ejemplo-bandage.png --scope aroundnodes --nodes u0 --distance 2 \
+  --names --height 1000
 ```
 
-El resumen agregado promedia primero dentro de cada caso y luego da el mismo
-peso a cada caso. Interpreta el indicador como potencial oracular experimental,
-no como resolución validada. Mantén `prueba.json` reservada.
+Si las letras aparecen como cuadrados con `minimal` y hay escritorio,
+prueba `QT_QPA_PLATFORM=xcb`. Las vistas locales muestran una región del
+grafo. Los colores y la disposición son visuales.
 
-## Escenarios y uso
+## Experimentos y resultados
 
-El entorno entrega hasta ocho zonas como una matriz `(8, 8)`, con la primera
-columna indicando acciones válidas. El DQN utiliza esa máscara al explorar,
-predecir y calcular objetivos de entrenamiento. El agente elige una zona,
-no directamente un camino; no hay acción STOP.
+Los genomas sintéticos principales tienen 200.000 pb. Las particiones son:
 
-### Sintéticos
+| Uso | Semillas |
+|---|---|
+| Entrenamiento | 101, 202, 301, 302, 303, 304 |
+| Validación y ajustes exploratorios | 305, 306 |
+| Prueba final reservada | 307, 308 |
 
-`independent` genera zonas independientes; `coupled` es un caso fijo donde
-el orden de dos decisiones cambia la evidencia. Ambos sirven para probar el
-entorno, no para demostrar generalización biológica.
+Los pilotos 101 y 202 contienen 20.000 pares de lecturas cortas de 150 pb.
+La extensión contiene 15.000 pares por genoma. Los volúmenes del mismo
+genoma son subconjuntos anidados.
 
-```bash
-python scripts/train.py --scenario independent --timesteps 5000 --output checkpoints/independent.zip
-python scripts/evaluate.py checkpoints/independent.zip --scenario independent
+- **Piloto de volúmenes:** k=31 y 10.000, 20.000 y 30.000 lecturas en las
+  semillas 101 y 202. Los grafos e informes están en
+  [`piloto-200k-semilla-101/`](data/processed/piloto-200k-semilla-101/) y
+  [`piloto-200k-semilla-202/`](data/processed/piloto-200k-semilla-202/).
+- **k intermedios:** k=21, 25 y 31 con 30.000 lecturas. En las seis
+  evaluaciones de las semillas 305 y 306, el DQN y la regla obtuvieron
+  producto medio 2 en las primeras 20 y 0 % de inversiones. El azar obtuvo
+  productos entre 3,000 y 3,205. Los informes detallados están en
+  [`sensibilidad-k-intermedio-evaluacion-dqn.json`](data/processed/sensibilidad-k-intermedio-evaluacion-dqn.json).
+- **Ventanas con k pequeños:** k=5, 9 y 11 con 2.500 lecturas. Con k=5 todas
+  las candidatas evaluadas empataron. Con k=9 y k=11, DQN y regla priorizaron
+  productos mínimos en las ventanas evaluadas. Con k=9 la cobertura evaluada
+  fue aproximadamente 1,8 %.
+  Los resultados detallados están en
+  [`preparacion-k-bajo-evaluacion-ventanas.json`](data/processed/preparacion-k-bajo-evaluacion-ventanas.json).
+- [`resultados/experimento-200k/`](resultados/experimento-200k/): instantánea
+  de CSV e informes. `manifiesto.json`
+  registra los orígenes y SHA-256. Los CSV incluyen volúmenes del piloto,
+  detector topológico, episodios de ranking y resultados de puentes.
+  `python scripts/exportar_resultados_200k.py --salida resultados/OTRO-NOMBRE`
+  crea otra instantánea a partir de los informes en sus rutas originales.
+  Algunos se esperan en `outputs/`. Las copias disponibles están en
+  `originales/outputs/` y deben situarse en sus rutas originales para exportar.
+- [`resultados/grafos/`](resultados/grafos/): nueve imágenes seleccionadas,
+  copias estáticas de los originales:
 
-python scripts/train.py --scenario coupled --timesteps 5000 --output checkpoints/coupled.zip
-python scripts/evaluate.py checkpoints/coupled.zip --scenario coupled
-```
+  | Carpeta | Qué muestra |
+  |---|---|
+  | [`piloto-200k-semilla-101/`](resultados/grafos/piloto-200k-semilla-101/) | Grafo completo para tres volúmenes, k=31. |
+  | [`sensibilidad-k-intermedio-semilla-305/`](resultados/grafos/sensibilidad-k-intermedio-semilla-305/) | Grafo completo para k=21, 25 y 31. |
+  | [`preparacion-k-bajo-semilla-305/`](resultados/grafos/preparacion-k-bajo-semilla-305/) | Vistas locales de `u0` para k=5, 9 y 11, no regiones biológicamente equivalentes. |
 
-Los detalles del caso acoplado y las columnas están en
-[escenario acoplado](docs/escenario-acoplado.md).
+La comprobación topológica del detector en los seis grafos de entrenamiento
+con 30.000 lecturas coincidió con NetworkX: 380, 406, 436, 383, 420 y 415
+bifurcaciones orientadas para las semillas 101, 202 y 301--304,
+respectivamente, sin faltantes ni discrepancias de vecindad.
 
-### Comparar políticas
+La auditoría exploratoria posterior con largas produjo:
 
-Para comparar el modelo con azar y reglas sencillas sobre los mismos casos:
+| Semilla | Lecturas alineadas | Zonas orientadas | Con propuesta | Con propuesta consistente con origen |
+|---:|---:|---:|---:|---:|
+| 305 | 273/273 | 427 | 205 | 159 |
+| 306 | 265/265 | 412 | 178 | 151 |
 
-```bash
-python scripts/comparar_politicas.py checkpoints/coupled.zip \
-  --scenario coupled --seed 42 --random-repeats 100
-python scripts/comparar_politicas.py checkpoints/independent.zip \
-  --scenario independent --seed 42 --random-repeats 20
-python scripts/comparar_politicas.py checkpoints/evidence-sintetico.zip \
-  --scenario evidence --case-config /ruta/case.json --seed 42 --random-repeats 20
-```
+En las primeras 20 zonas de cada orden, las cantidades con al menos una
+propuesta consistente fueron 2 para DQN, 2 para la regla y 7,1 para azar
+(media de diez) en la semilla 305. En la 306 fueron 5, 5 y 7,8,
+respectivamente. Son conteos de zonas, **no tasas de resolución**. Una lectura
+puede aportar registros a varias zonas. La comparación es exploratoria y utiliza
+los casos de validación.
 
-La última línea de salida es JSON; se puede guardar en un archivo nuevo sin
-sobrescribir entradas. Las políticas reciben la misma observación y máscara:
+La prueba técnica con semillas 711 y 712 se guardó en
+[`data/processed/verificacion-flujo-limpieza-01/`](data/processed/verificacion-flujo-limpieza-01/).
+En ella se entrenaron ambos modos durante 400 pasos.
 
-- `dqn`: acción válida con mayor Q, sin exploración.
-- `azar`: elige uniformemente entre zonas visibles válidas; la semilla y las
-  repeticiones son configurables.
-- `mayor_ambiguedad`: elige la primera fila, ordenada por ambigüedad
-  descendente por el entorno.
-- `mayor_margen_lecturas`: elige la fila con mayor margen de soporte de
-  lecturas (columna 4); los empates se resuelven por orden de fila.
-- `mayor_soporte_lecturas`: elige la fila con mayor soporte (columna 3).
-- `soporte_y_margen`: maximiza primero el soporte de lecturas (columna 3) y
-  desempata con el margen (columna 4).
-
-El informe incluye número de casos distintos y episodios, recompensa media
-**sin descuento**, resultados, primera decisión y detalle de cada transición.
-En `evidence` se reportan estados de unión y continuidad, sin convertir
-`indeterminada` en acierto o error. La recompensa no es calidad biológica ni
-equivale necesariamente al objetivo descontado del DQN. Los conteos de azar
-acumulan todas sus repeticiones: comparar tasas o medias, no conteos brutos con
-los de políticas deterministas. `coupled` es un único caso fijo; `evidence`
-puede comparar una lista de casos mediante `--case-list`. Repetir azar no crea
-casos independientes. `independent` evalúa 100 semillas,
-pero al procesar todas las zonas su conteo total no mide calidad del orden.
-En ese escenario las características son simuladas: la columna de margen no
-proviene de lecturas reales. La comparación de `evidence` informa zonas con
-soporte de lecturas y los estados de unión por transición.
-
-### Evidencias GFA/GAF/Hi-C
-
-`evidence` recibe un **caso explícito**, sus zonas y candidatos, cobertura,
-ubicaciones de referencia y parámetros de normalización mediante un JSON.
-El formato completo y los subconjuntos de GFA/GAF admitidos están en
-[integración de evidencias](docs/integracion-evidencias.md).
-
-```bash
-python scripts/train.py --scenario evidence --case-config /ruta/case.json \
-  --timesteps 5000 --device cpu --output checkpoints/evidence.zip
-python scripts/evaluate.py checkpoints/evidence.zip --scenario evidence \
-  --case-config /ruta/case.json --device cpu
-python scripts/train.py --scenario evidence --case-config /ruta/case_cluster.json \
-  --pretrained checkpoints/evidence.zip --timesteps 5000 --device cpu \
-  --output checkpoints/evidence_continuado.zip
-```
-
-El último comando muestra cómo continuar con un caso diferente; úsalo en el
-destino con rutas y recursos disponibles allí. Para GPU, `--device cuda`
-requiere una instalación y dispositivo compatibles. La evaluación `evidence`
-procesa el caso una vez y reporta `join_status` y continuidad en JSON.
-Las comparaciones de uniones son geométricas y dependen de la referencia y
-mapeos proporcionados: no prueban por sí solas un *misassembly* biológico.
-
-El checkpoint puede cargarse en otro entorno si coinciden el código,
-dependencias compatibles y la **semántica y normalización** de las columnas,
-además de la forma `(8, 8)` y la máscara. El CLI no guarda ni carga el replay
-buffer o el estado aleatorio; la continuación no es idéntica a una ejecución
-ininterrumpida. Consulta las condiciones y limitaciones en
-[guardado y continuación](docs/integracion-evidencias.md#guardado-evaluación-y-continuación).
-
-## Organización
+## Organización del proyecto
 
 ```text
-configs/              Plantillas para local y clúster, no conectadas al CLI
-data/synthetic/       Espacio para datos sintéticos locales
-data/subgraphs/       Espacio para subgrafos; no se versionan
-native/               Reserva histórica para C; no usada por el flujo actual
-src/genrl/bruijn/     Conteo de k-mers y construcción de grafos en Python
-src/genrl/graph/      Lectores, evidencias y características
-src/genrl/reference/  Referencia y verificación de uniones y continuidad
-src/genrl/env/        Entorno Gymnasium y recompensa
-src/genrl/agent/      Red y DQN con máscaras
-src/genrl/prototypes/ Prototipos anteriores
-scripts/              Entrenamiento y evaluación
-checkpoints/          Modelos locales, ignorados por Git
-tests/                Pruebas sintéticas y de integración
-docs/                 Diseño y límites de las interfaces
+configs/                  Plantillas de configuración
+data/raw/                 Datos originales locales
+data/synthetic/           Genomas, lecturas y verdad sintética
+data/processed/           GFA y productos de cada experimento
+data/subgraphs/           Reserva local para subgrafos
+src/genrl/bruijn/         k-mers, construcción GFA y alineador aproximado
+src/genrl/graph/          Lectores y detección de bifurcaciones
+src/genrl/env/            Entornos Gymnasium, incluido el modo ventanas
+src/genrl/agent/          Red y DQN con máscaras
+src/genrl/reference/      Auditoría con referencia sintética
+src/genrl/prototypes/synthetic/  Simulación usada por el flujo actual
+scripts/                  Comandos de simulación, entrenamiento y evaluación
+checkpoints/              Modelos y resúmenes de entrenamiento
+outputs/                  Informes locales
+resultados/               Tablas e imágenes seleccionadas
+tests/                    Pruebas automáticas con datos sintéticos
+tools/bandage/            Lanzador e instalación local opcional de Bandage
 ```
 
-Los experimentos previos se describen en
-[prototipos](src/genrl/prototypes/README.md).
+## Pruebas y solución de problemas
 
-## Limitaciones y trabajo pendiente
+- **Pruebas:** `python -m unittest discover -s tests`. Para un área concreta,
+  por ejemplo: `python -m unittest discover -s tests -p 'test_branch_ranking*.py'`.
+- **Salida ya existente:** los comandos de entrenamiento y varios informes
+  exigen una ruta nueva. El constructor GFA general es una
+  excepción y puede sobrescribir: comprueba siempre su ruta.
+- **Demasiadas candidatas:** sube `--capacidad` si hay memoria suficiente o
+  utiliza `--ventanas`.
+- **Bandage no abre:** comprueba la instalación y la sesión gráfica. `minimal`
+  sirve para generar imágenes sin ventana, no sustituye un escritorio.
+- **Seguridad de datos:** verifica qué archivos compartes y evita incluir
+  secuencias reales en `tests/fixtures/`.
 
-- Los lectores soportan subconjuntos restringidos; no extraen zonas ni alinean
-  lecturas por sí solos. El adaptador sintético usa reglas limitadas y no
-  comprueba la calidad biológica del mapeo.
-- Hi-C mide proximidad y no implica adyacencia directa; la normalización es
-  experimental y no corrige sesgos.
-- Faltan integración automática de grafos y evidencias, validación con datos
-  reales, métricas biológicas, checkpoints periódicos y ejecución en clúster.
-- Entrenar repetidamente sobre un solo caso fijo no evalúa generalización.
-  Los casos de evaluación deben separarse de los de entrenamiento.
+Referencias útiles: [Gymnasium](https://gymnasium.farama.org/),
+[DQN en Stable-Baselines3](https://stable-baselines3.readthedocs.io/en/master/modules/dqn.html),
+[especificación GFA1](https://gfa-spec.github.io/GFA-spec/GFA1.html) y
+[documentación de Bandage](https://github.com/rrwick/Bandage/wiki).
 
-## Recursos externos
+---
 
-### Bibliotecas y aprendizaje por refuerzo
+### Autores:
 
-- [Gymnasium](https://gymnasium.farama.org/)
-- [DQN en Stable-Baselines3](https://stable-baselines3.readthedocs.io/en/master/modules/dqn.html)
-- [PyTorch](https://docs.pytorch.org/docs/stable/),
-  [NumPy](https://numpy.org/doc/stable/),
-  [NetworkX](https://networkx.org/documentation/stable/) y
-  [Matplotlib](https://matplotlib.org/stable/contents.html): cálculo, redes,
-  grafos y visualización.
-
-### Formatos y ensamblaje
-
-- [Especificación GFA1](https://gfa-spec.github.io/GFA-spec/GFA1.html):
-  segmentos `S`, enlaces `L` y otros registros de grafos de secuencias.
-- [Descripción de GAF](https://github.com/lh3/gfatools/blob/master/doc/rGFA.md):
-  representación de alineamientos a recorridos de un grafo.
-- [Bankevich et al., SPAdes (2012)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3342519/):
-  ensamblaje con grafos de De Bruijn de distintos tamaños de k-mer.
-- [Ghurye et al., SALSA2 (2019)](https://doi.org/10.1371/journal.pcbi.1007273):
-  integración de enlaces Hi-C y grafos de ensamblaje.
-- [Cheng et al., hifiasm (2021)](https://doi.org/10.1038/s41592-020-01056-5):
-  ensamblaje con lecturas HiFi y grafos que preservan información de haplotipos;
-  contexto para pensar en alternativas biológicas, no una descripción de
-  nuestro constructor.
-- [Padovani et al., análisis de un ensamblador con Q-learning (2025)](https://doi.org/10.3389/fbinf.2025.1633623):
-  examina recompensas, exploración y límites de calidad y escalabilidad de los
-  enfoques estudiados. Sus resultados no prueban que todo DQN falle en esta
-  tarea, pero justifican compararlo con métodos más simples.
-
-Nuestros lectores implementan solo subconjuntos de GFA y GAF; consulta
-[interfaces de datos](docs/interfaces-datos.md) antes de usar archivos de
-otras herramientas. Estos recursos proporcionan contexto, no validan por sí
-solos el prototipo.
+* Enzo Vásquez C.
+* Catalina Lillo C.

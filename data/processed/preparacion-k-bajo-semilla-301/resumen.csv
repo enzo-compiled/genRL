@@ -1,0 +1,4 @@
+k,lecturas,cobertura,kmers_distintos,kmers_validos,recuperacion,kmers_falsos,unitigs,enlaces,bifurcaciones,largo_total,n50_unitigs,unitig_mayor,unitigs_falsos,enlaces_falsos,tiempo_s,memoria_mb,largas_alineadas,largas_cruzan,largas_cubiertas
+5,2500,1.9,1024,1024,1.0,0.0,512,2080,1024,2560,5,5,0,0,0.5,,,,
+9,2500,1.9,183536,110430,0.5566,0.0,48406,109821,82276,442507,9,15,113,1,2.7,,,,
+11,2500,1.9,305366,100576,0.2831,0.0,6221,7629,6257,112558,19,98,28,0,2.0,,,,

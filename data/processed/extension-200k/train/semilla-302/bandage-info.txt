@@ -1,0 +1,19 @@
+Node count:                       539
+Edge count:                       731
+Smallest edge overlap (bp):       30
+Largest edge overlap (bp):        30
+Total length (bp):                206304
+Total length no overlaps (bp):    190134
+Dead ends:                        4
+Percentage dead ends:             0.371058%
+Connected components:             1
+Largest component (bp):           206304
+Total length orphaned nodes (bp): 0
+N50 (bp):                         20388
+Shortest node (bp):               31
+Lower quartile node (bp):         37
+Median node (bp):                 49
+Upper quartile node (bp):         61
+Longest node (bp):                27387
+Median depth:                     1
+Estimated sequence length (bp):   190194

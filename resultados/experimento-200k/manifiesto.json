@@ -1,0 +1,194 @@
+{
+  "archivos_originales": [
+    {
+      "origen": "checkpoints/prioridad-topologica-01/entrenamiento.json",
+      "copia": "originales/checkpoints/prioridad-topologica-01/entrenamiento.json",
+      "sha256": "95af55358f5416b06a72b2e47709d58122a967a4f12cf79f9b41f6f2f59992f2"
+    },
+    {
+      "origen": "outputs/prioridad-topologica-validacion-01.json",
+      "copia": "originales/outputs/prioridad-topologica-validacion-01.json",
+      "sha256": "19fbc901f0f22391800a6a4cf2bab777adc82670ef65933c910e17311bb2fe2b"
+    },
+    {
+      "origen": "outputs/puentes-largas-validacion-305-v2.json",
+      "copia": "originales/outputs/puentes-largas-validacion-305-v2.json",
+      "sha256": "9e932a4da0c29b0ec87ab8b7d6c821e8bb3eb6c6e529379531c967603ae7ddca"
+    },
+    {
+      "origen": "outputs/puentes-largas-validacion-306-v2.json",
+      "copia": "originales/outputs/puentes-largas-validacion-306-v2.json",
+      "sha256": "4edf4356ad7eaf0a58332c6f69897a8a7d4ce6a2f941ecae56dd262b42723c5b"
+    },
+    {
+      "origen": "data/processed/piloto-200k-semilla-101/evaluacion_topologica_30000.json",
+      "copia": "originales/data/processed/piloto-200k-semilla-101/evaluacion_topologica_30000.json",
+      "sha256": "9b7815b2d3c95a70e8fa196ede862ad79a9d96c91dbee2aa952fd89f60924987"
+    },
+    {
+      "origen": "data/processed/piloto-200k-semilla-101/inventario_30000.json",
+      "copia": "originales/data/processed/piloto-200k-semilla-101/inventario_30000.json",
+      "sha256": "1dec3a3d88540080b23a824262b9d2840af3b7e4623955e336bb599718fcd425"
+    },
+    {
+      "origen": "data/processed/piloto-200k-semilla-101/simplicidad_30000.json",
+      "copia": "originales/data/processed/piloto-200k-semilla-101/simplicidad_30000.json",
+      "sha256": "a27dae3d4a473c5b7696152d3b932e5fb9a43a2aaea22902238675e07ee612ad"
+    },
+    {
+      "origen": "data/processed/piloto-200k-semilla-101/simplicidad_vecindad_30000.json",
+      "copia": "originales/data/processed/piloto-200k-semilla-101/simplicidad_vecindad_30000.json",
+      "sha256": "ac184c02b221755ba902cd0abfc48402c3f74209e536d48aba7f5c09269194a6"
+    },
+    {
+      "origen": "data/processed/piloto-200k-semilla-101/validacion_lecturas.json",
+      "copia": "originales/data/processed/piloto-200k-semilla-101/validacion_lecturas.json",
+      "sha256": "145af89ec830721c52ff75bf7efb0ddf581b0f2e8fa25159ee897c238b11d3bb"
+    },
+    {
+      "origen": "data/processed/piloto-200k-semilla-101/resumen.csv",
+      "copia": "originales/data/processed/piloto-200k-semilla-101/resumen.csv",
+      "sha256": "6678c99b7daf1bc86f731b92308c6eb1de0acd625e19ce377ee8d91510b115f8"
+    },
+    {
+      "origen": "data/processed/piloto-200k-semilla-202/evaluacion_topologica_30000.json",
+      "copia": "originales/data/processed/piloto-200k-semilla-202/evaluacion_topologica_30000.json",
+      "sha256": "084cf217d47d62a18e4ddb53e2e5e0f40858200d90c5a2c3b9ed77adf894fa35"
+    },
+    {
+      "origen": "data/processed/piloto-200k-semilla-202/inventario_30000.json",
+      "copia": "originales/data/processed/piloto-200k-semilla-202/inventario_30000.json",
+      "sha256": "d9d85069c13eef27f4cb3af46875d6d6cf904bc966e46a4111828436752fbb8b"
+    },
+    {
+      "origen": "data/processed/piloto-200k-semilla-202/simplicidad_30000.json",
+      "copia": "originales/data/processed/piloto-200k-semilla-202/simplicidad_30000.json",
+      "sha256": "6e0b8638fbbe1a1718e5eec6dde6a7e5d9c9d3c09b8f28ecf757ab567c23f754"
+    },
+    {
+      "origen": "data/processed/piloto-200k-semilla-202/simplicidad_vecindad_30000.json",
+      "copia": "originales/data/processed/piloto-200k-semilla-202/simplicidad_vecindad_30000.json",
+      "sha256": "3bb656bf8621627d6c0fe7c33cbec0a3219d772b21519a78d2152d28299451a4"
+    },
+    {
+      "origen": "data/processed/piloto-200k-semilla-202/validacion_lecturas.json",
+      "copia": "originales/data/processed/piloto-200k-semilla-202/validacion_lecturas.json",
+      "sha256": "b03901a66527a88bd367a586a2441ff943c025b90bb0ece176f62b2ebdafc232"
+    },
+    {
+      "origen": "data/processed/piloto-200k-semilla-202/resumen.csv",
+      "copia": "originales/data/processed/piloto-200k-semilla-202/resumen.csv",
+      "sha256": "82d58115e233180b066babc7e7467be483128c88201f53e3dbeb735ee5b63135"
+    },
+    {
+      "origen": "data/processed/extension-200k/train/semilla-301/evaluacion_topologica_30000.json",
+      "copia": "originales/data/processed/extension-200k/train/semilla-301/evaluacion_topologica_30000.json",
+      "sha256": "f359dec6a80e8aecd217643d6df0b690056ac0f376db3a2303df6294bc727eb6"
+    },
+    {
+      "origen": "data/processed/extension-200k/train/semilla-301/inventario_30000.json",
+      "copia": "originales/data/processed/extension-200k/train/semilla-301/inventario_30000.json",
+      "sha256": "f97218185bee794c9cbf9909a8cd6a2f0d8b1526368b855f3680f383bec68dc6"
+    },
+    {
+      "origen": "data/processed/extension-200k/train/semilla-301/simplicidad_30000.json",
+      "copia": "originales/data/processed/extension-200k/train/semilla-301/simplicidad_30000.json",
+      "sha256": "a1c31a8007ff1eebfa23ada2c9090207774040271460c47f06756eadedabf681"
+    },
+    {
+      "origen": "data/processed/extension-200k/train/semilla-301/simplicidad_vecindad_30000.json",
+      "copia": "originales/data/processed/extension-200k/train/semilla-301/simplicidad_vecindad_30000.json",
+      "sha256": "05c2c8ef8005d650ec56e95b2e384b3f94289bde3d79d4cab5c381b0260b6599"
+    },
+    {
+      "origen": "data/processed/extension-200k/train/semilla-301/validacion_lecturas.json",
+      "copia": "originales/data/processed/extension-200k/train/semilla-301/validacion_lecturas.json",
+      "sha256": "7749c24ca97cdf030e0948f9fb190c5f7a523dbcd08c4447dd91ab5d731ff667"
+    },
+    {
+      "origen": "data/processed/extension-200k/train/semilla-302/evaluacion_topologica_30000.json",
+      "copia": "originales/data/processed/extension-200k/train/semilla-302/evaluacion_topologica_30000.json",
+      "sha256": "e55480a124698e483933a031d0e831f626e9e745f69e0410333097fec1102c7d"
+    },
+    {
+      "origen": "data/processed/extension-200k/train/semilla-302/inventario_30000.json",
+      "copia": "originales/data/processed/extension-200k/train/semilla-302/inventario_30000.json",
+      "sha256": "5fdee291a14098dc2bc80b133c1c1b493f1418e5664ce465462e22df930271f3"
+    },
+    {
+      "origen": "data/processed/extension-200k/train/semilla-302/simplicidad_30000.json",
+      "copia": "originales/data/processed/extension-200k/train/semilla-302/simplicidad_30000.json",
+      "sha256": "20ae920e484b6976bea3d16b59d45098e1928c0797987e8067cdea0397ac5c11"
+    },
+    {
+      "origen": "data/processed/extension-200k/train/semilla-302/simplicidad_vecindad_30000.json",
+      "copia": "originales/data/processed/extension-200k/train/semilla-302/simplicidad_vecindad_30000.json",
+      "sha256": "11e09e9454904ad9aeeece885255fcb3a76fd7ad4715bd71336eb96470b6982f"
+    },
+    {
+      "origen": "data/processed/extension-200k/train/semilla-302/validacion_lecturas.json",
+      "copia": "originales/data/processed/extension-200k/train/semilla-302/validacion_lecturas.json",
+      "sha256": "24e0f12dd6d27b9261f033cefb7b3d1c7fcd1b94025ed9cf79a592fb1df738ea"
+    },
+    {
+      "origen": "data/processed/extension-200k/train/semilla-303/evaluacion_topologica_30000.json",
+      "copia": "originales/data/processed/extension-200k/train/semilla-303/evaluacion_topologica_30000.json",
+      "sha256": "3974ef2053a681024f90ab17477faae8175c6c6c72b040a99b1654bd2a9cc6b7"
+    },
+    {
+      "origen": "data/processed/extension-200k/train/semilla-303/inventario_30000.json",
+      "copia": "originales/data/processed/extension-200k/train/semilla-303/inventario_30000.json",
+      "sha256": "b1ad30df0c82573181d7f4b2fa447327c15761cc2d8f9653318fdea6c89ebd27"
+    },
+    {
+      "origen": "data/processed/extension-200k/train/semilla-303/simplicidad_30000.json",
+      "copia": "originales/data/processed/extension-200k/train/semilla-303/simplicidad_30000.json",
+      "sha256": "76afd3d7effc87c04b9ded8a7cda1d5862b597bec8b2119fa808d5aea0426c14"
+    },
+    {
+      "origen": "data/processed/extension-200k/train/semilla-303/simplicidad_vecindad_30000.json",
+      "copia": "originales/data/processed/extension-200k/train/semilla-303/simplicidad_vecindad_30000.json",
+      "sha256": "6c64681c6e02f089db0ba5aae5b6696704ee0acd938e36fa93831d8329acae00"
+    },
+    {
+      "origen": "data/processed/extension-200k/train/semilla-303/validacion_lecturas.json",
+      "copia": "originales/data/processed/extension-200k/train/semilla-303/validacion_lecturas.json",
+      "sha256": "8ce86068dcbf713e4e8e390f895664ff0bda2a14ecb3290120a71fc0498e6032"
+    },
+    {
+      "origen": "data/processed/extension-200k/train/semilla-304/evaluacion_topologica_30000.json",
+      "copia": "originales/data/processed/extension-200k/train/semilla-304/evaluacion_topologica_30000.json",
+      "sha256": "076f4928a704d095c5a2f4f228366d9c25b192de622cae5ff85e904d0bd464fa"
+    },
+    {
+      "origen": "data/processed/extension-200k/train/semilla-304/inventario_30000.json",
+      "copia": "originales/data/processed/extension-200k/train/semilla-304/inventario_30000.json",
+      "sha256": "ec94ec54fa142df937a2d4afa7d7e001a621a4eda12a43a91f6535a1cc68dd94"
+    },
+    {
+      "origen": "data/processed/extension-200k/train/semilla-304/simplicidad_30000.json",
+      "copia": "originales/data/processed/extension-200k/train/semilla-304/simplicidad_30000.json",
+      "sha256": "9f35f84a8e3c22991521934cc4a5aa7fa3bee1ace8885619bdf0560b88e4d8d6"
+    },
+    {
+      "origen": "data/processed/extension-200k/train/semilla-304/simplicidad_vecindad_30000.json",
+      "copia": "originales/data/processed/extension-200k/train/semilla-304/simplicidad_vecindad_30000.json",
+      "sha256": "4f1b82412a69272e660f13f702662a2295833f93fab87bdbfceeb92416ec6cf3"
+    },
+    {
+      "origen": "data/processed/extension-200k/train/semilla-304/validacion_lecturas.json",
+      "copia": "originales/data/processed/extension-200k/train/semilla-304/validacion_lecturas.json",
+      "sha256": "0cfd4ede753d951e45945ad18688e83b9a72bc19eeab729a8b84820f9ab9cee0"
+    },
+    {
+      "origen": "data/processed/extension-200k/validacion/semilla-305/validacion_lecturas.json",
+      "copia": "originales/data/processed/extension-200k/validacion/semilla-305/validacion_lecturas.json",
+      "sha256": "60349c408cf1d25b8f7afa99604d117e77c20c4cebce2658f1dcd2809446af72"
+    },
+    {
+      "origen": "data/processed/extension-200k/validacion/semilla-306/validacion_lecturas.json",
+      "copia": "originales/data/processed/extension-200k/validacion/semilla-306/validacion_lecturas.json",
+      "sha256": "add149a6744c354fb06f9df326373b3668692ec5f33f782edfbf37493bb2ae48"
+    }
+  ]
+}

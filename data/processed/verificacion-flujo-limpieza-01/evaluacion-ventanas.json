@@ -1,0 +1,1489 @@
+{
+  "modelo": "data/processed/verificacion-flujo-limpieza-01/modelo-ventanas/modelo.zip",
+  "seed": 42,
+  "repeticiones_azar": 2,
+  "advertencia": "Comparación por ventanas de una regla topológica; no es un ranking completo del grafo ni mide resolución biológica.",
+  "casos": [
+    {
+      "grafo": "data/processed/verificacion-flujo-limpieza-01/grafo-712/grafo_4000.gfa",
+      "puntuables": 54,
+      "sin_puntuacion": 0,
+      "candidatas_distintas_muestreadas": 45,
+      "fraccion_puntuables_muestreada": 0.8333333333333334,
+      "ventanas": [
+        {
+          "candidatas": [
+            "u47+",
+            "u4+",
+            "u42+",
+            "u43-",
+            "u64+",
+            "u36-",
+            "u63-",
+            "u10+",
+            "u1+",
+            "u57-",
+            "u41+",
+            "u42-",
+            "u25+",
+            "u6+",
+            "u55-",
+            "u30-",
+            "u68-",
+            "u14+",
+            "u56-",
+            "u85-",
+            "u48-",
+            "u84-",
+            "u9-",
+            "u24-",
+            "u48+",
+            "u36+",
+            "u21+",
+            "u71+",
+            "u34+",
+            "u35+",
+            "u11+",
+            "u29-"
+          ],
+          "politicas": {
+            "dqn": {
+              "producto_medio_prefijo": 2.2,
+              "fraccion_inversiones_media": 0.0,
+              "episodios": [
+                {
+                  "recorrido_completo": true,
+                  "orden": [
+                    {
+                      "zona": "u9-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u11+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u64+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u85-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u71+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u56-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u34+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u41+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u24-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u68-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u43-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u47+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u30-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u14+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u55-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u35+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u4+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u1+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u29-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u10+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u21+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u36-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u48+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u48-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u57-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u63-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u36+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u25+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u84-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u42-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u42+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u6+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    }
+                  ],
+                  "presupuesto": 20,
+                  "producto_medio_prefijo": 2.2,
+                  "inversiones": 0,
+                  "pares_comparables": 252,
+                  "fraccion_inversiones": 0.0
+                }
+              ]
+            },
+            "producto": {
+              "producto_medio_prefijo": 2.2,
+              "fraccion_inversiones_media": 0.0,
+              "episodios": [
+                {
+                  "recorrido_completo": true,
+                  "orden": [
+                    {
+                      "zona": "u85-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u71+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u56-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u9-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u34+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u41+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u24-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u68-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u43-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u47+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u30-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u14+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u55-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u11+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u64+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u35+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u4+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u1+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u29-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u10+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u21+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u36-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u48+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u48-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u57-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u63-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u36+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u25+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u84-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u42-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u42+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u6+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    }
+                  ],
+                  "presupuesto": 20,
+                  "producto_medio_prefijo": 2.2,
+                  "inversiones": 0,
+                  "pares_comparables": 252,
+                  "fraccion_inversiones": 0.0
+                }
+              ]
+            },
+            "azar": {
+              "producto_medio_prefijo": 3.1500000000000004,
+              "fraccion_inversiones_media": 0.6944444444444444,
+              "episodios": [
+                {
+                  "recorrido_completo": true,
+                  "orden": [
+                    {
+                      "zona": "u10+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u55-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u36+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u57-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u63-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u35+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u71+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u84-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u36-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u21+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u47+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u1+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u42-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u11+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u14+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u42+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u48-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u85-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u64+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u48+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u68-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u41+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u56-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u6+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u25+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u43-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u34+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u4+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u24-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u9-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u29-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u30-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    }
+                  ],
+                  "presupuesto": 20,
+                  "producto_medio_prefijo": 3.1,
+                  "inversiones": 171,
+                  "pares_comparables": 252,
+                  "fraccion_inversiones": 0.6785714285714286
+                },
+                {
+                  "recorrido_completo": true,
+                  "orden": [
+                    {
+                      "zona": "u42-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u57-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u35+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u48+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u34+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u6+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u68-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u48-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u1+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u71+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u43-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u56-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u36+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u84-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u29-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u63-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u10+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u21+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u55-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u42+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u36-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u47+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u25+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u9-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u41+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u4+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u64+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u11+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u30-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u85-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u24-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u14+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    }
+                  ],
+                  "presupuesto": 20,
+                  "producto_medio_prefijo": 3.2,
+                  "inversiones": 179,
+                  "pares_comparables": 252,
+                  "fraccion_inversiones": 0.7103174603174603
+                }
+              ]
+            }
+          }
+        },
+        {
+          "candidatas": [
+            "u36+",
+            "u75+",
+            "u57-",
+            "u84+",
+            "u55-",
+            "u71+",
+            "u84-",
+            "u10-",
+            "u21+",
+            "u21-",
+            "u69-",
+            "u36-",
+            "u14+",
+            "u25-",
+            "u63+",
+            "u43-",
+            "u23+",
+            "u29-",
+            "u11+",
+            "u24-",
+            "u42-",
+            "u58+",
+            "u63-",
+            "u37-",
+            "u68-",
+            "u1+",
+            "u49-",
+            "u4+",
+            "u30-",
+            "u57+",
+            "u48+",
+            "u28-"
+          ],
+          "politicas": {
+            "dqn": {
+              "producto_medio_prefijo": 2.4,
+              "fraccion_inversiones_media": 0.0,
+              "episodios": [
+                {
+                  "recorrido_completo": true,
+                  "orden": [
+                    {
+                      "zona": "u58+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u55-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u1+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u43-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u11+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u68-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u37-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u71+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u75+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u23+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u28-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u14+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u4+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u49-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u24-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u30-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u25-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u69-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u84-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u10-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u57+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u57-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u21+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u36-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u48+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u21-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u63+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u29-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u42-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u63-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u36+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u84+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    }
+                  ],
+                  "presupuesto": 20,
+                  "producto_medio_prefijo": 2.4,
+                  "inversiones": 0,
+                  "pares_comparables": 256,
+                  "fraccion_inversiones": 0.0
+                }
+              ]
+            },
+            "producto": {
+              "producto_medio_prefijo": 2.4,
+              "fraccion_inversiones_media": 0.0,
+              "episodios": [
+                {
+                  "recorrido_completo": true,
+                  "orden": [
+                    {
+                      "zona": "u68-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u37-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u71+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u75+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u11+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u23+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u28-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u14+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u49-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u24-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u30-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u4+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u58+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u55-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u1+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u43-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u25-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u69-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u84-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u10-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u57+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u57-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u21+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u36-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u48+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u21-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u63+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u29-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u42-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u63-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u36+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u84+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    }
+                  ],
+                  "presupuesto": 20,
+                  "producto_medio_prefijo": 2.4,
+                  "inversiones": 0,
+                  "pares_comparables": 256,
+                  "fraccion_inversiones": 0.0
+                }
+              ]
+            },
+            "azar": {
+              "producto_medio_prefijo": 2.9,
+              "fraccion_inversiones_media": 0.4453125,
+              "episodios": [
+                {
+                  "recorrido_completo": true,
+                  "orden": [
+                    {
+                      "zona": "u57-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u49-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u71+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u36+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u28-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u25-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u23+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u37-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u84+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u68-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u10-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u75+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u21+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u1+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u43-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u4+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u58+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u63-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u11+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u48+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u55-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u84-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u21-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u57+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u69-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u63+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u29-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u24-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u30-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u36-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u14+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u42-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    }
+                  ],
+                  "presupuesto": 20,
+                  "producto_medio_prefijo": 2.8,
+                  "inversiones": 101,
+                  "pares_comparables": 256,
+                  "fraccion_inversiones": 0.39453125
+                },
+                {
+                  "recorrido_completo": true,
+                  "orden": [
+                    {
+                      "zona": "u29-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u14+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u63-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u21+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u58+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u36+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u84+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u71+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u43-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u75+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u69-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u1+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u4+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u42-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u49-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u28-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u84-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u36-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u63+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u11+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u55-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u21-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u24-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u68-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u57+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u10-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u30-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u23+",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u48+",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u37-",
+                      "producto": 2,
+                      "recompensa": 1.0
+                    },
+                    {
+                      "zona": "u57-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    },
+                    {
+                      "zona": "u25-",
+                      "producto": 4,
+                      "recompensa": 0.5
+                    }
+                  ],
+                  "presupuesto": 20,
+                  "producto_medio_prefijo": 3.0,
+                  "inversiones": 127,
+                  "pares_comparables": 256,
+                  "fraccion_inversiones": 0.49609375
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

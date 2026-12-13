@@ -1,15 +1,15 @@
 """Lector de referencia FASTA para archivos pequeños."""
 
-from pathlib import Path
 import re
 from types import MappingProxyType
 
+from genrl.bruijn.kmers import abrir_archivo
 
 def load_fasta(path):
     """Devuelve secuencias por primer token del encabezado, en mayúsculas."""
     sequences = {}
     name = None
-    with Path(path).open(encoding="ascii") as handle:
+    with abrir_archivo(path) as handle:
         for line_number, raw in enumerate(handle, 1):
             line = raw.strip()
             if line.startswith(">"):

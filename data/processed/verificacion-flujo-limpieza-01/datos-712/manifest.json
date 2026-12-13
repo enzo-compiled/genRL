@@ -1,0 +1,21 @@
+{
+  "parametros": {
+    "semilla": 712,
+    "genoma": 50000,
+    "repeticion": 300,
+    "copias": 3,
+    "familias": 2,
+    "divergencia": 0.02,
+    "largo_corta": 150,
+    "cobertura_corta": 20.0,
+    "error_corta": 0.002,
+    "inserto": 400,
+    "largo_minimo_larga": 1200,
+    "largo_medio_larga": 2500,
+    "cobertura_larga": 4.0,
+    "error_larga": 0.03
+  },
+  "pares_cortos": 3333,
+  "lecturas_largas": 80,
+  "bases_largas": 200715
+}

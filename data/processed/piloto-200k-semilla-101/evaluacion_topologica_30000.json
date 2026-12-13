@@ -1,0 +1,13 @@
+{
+  "grafo": "data/processed/piloto-200k-semilla-101/grafo_30000.gfa",
+  "metodo_referencia": "NetworkX: grado saliente orientado con enlaces inversos",
+  "esperadas": 380,
+  "detectadas": 380,
+  "coincidentes": 380,
+  "faltantes": [],
+  "adicionales": [],
+  "registros_duplicados": 0,
+  "vecindades_discrepantes": [],
+  "precision_topologica": 1.0,
+  "exhaustividad_topologica": 1.0
+}

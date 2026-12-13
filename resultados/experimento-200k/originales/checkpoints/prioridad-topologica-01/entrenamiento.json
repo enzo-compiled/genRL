@@ -1,0 +1,45 @@
+{
+  "objetivo": "priorizar menor producto de entradas y salidas",
+  "recompensa": "2 / (entradas * salidas)",
+  "escenario": "branch_ranking_v1",
+  "timesteps_solicitados": 5000,
+  "timesteps_ejecutados": 5000,
+  "seed": 42,
+  "capacidad": 512,
+  "device": "cpu",
+  "duracion_segundos": 80.263,
+  "modelo": "modelo.zip",
+  "grafos": [
+    {
+      "ruta": "data/processed/piloto-200k-semilla-101/grafo_30000.gfa",
+      "puntuables": 380,
+      "sin_puntuacion": 0
+    },
+    {
+      "ruta": "data/processed/piloto-200k-semilla-202/grafo_30000.gfa",
+      "puntuables": 406,
+      "sin_puntuacion": 0
+    },
+    {
+      "ruta": "data/processed/extension-200k/train/semilla-301/grafo_30000.gfa",
+      "puntuables": 436,
+      "sin_puntuacion": 0
+    },
+    {
+      "ruta": "data/processed/extension-200k/train/semilla-302/grafo_30000.gfa",
+      "puntuables": 383,
+      "sin_puntuacion": 0
+    },
+    {
+      "ruta": "data/processed/extension-200k/train/semilla-303/grafo_30000.gfa",
+      "puntuables": 420,
+      "sin_puntuacion": 0
+    },
+    {
+      "ruta": "data/processed/extension-200k/train/semilla-304/grafo_30000.gfa",
+      "puntuables": 415,
+      "sin_puntuacion": 0
+    }
+  ],
+  "aviso": "El entrenamiento no es una evaluación; se imita una regla topológica."
+}

@@ -31,6 +31,8 @@ class CompararVolumenesTest(unittest.TestCase):
             with open(base / "volumenes" / "resumen.csv", encoding="utf-8") as archivo:
                 filas = list(csv.DictReader(archivo))
             self.assertEqual([int(f["lecturas"]) for f in filas], [6000, 3000, 1500])
+            self.assertEqual({int(f["k"]) for f in filas}, {31})
+            self.assertTrue(all(int(f["unitigs"]) >= 0 and int(f["largo_total"]) >= 0 for f in filas))
             recuperacion = [float(f["recuperacion"]) for f in filas]
             self.assertGreater(recuperacion[0], 0.99)
             self.assertEqual(recuperacion, sorted(recuperacion, reverse=True))
@@ -46,6 +48,21 @@ class CompararVolumenesTest(unittest.TestCase):
                                  "--volumenes", 10 ** 6)
             self.assertNotEqual(demasiado.returncode, 0)
             self.assertIn("genera más datos", demasiado.stderr)
+
+            barrido = ejecutar("comparar_volumenes.py", "--datos", base / "datos",
+                               "--salida", base / "k-bajo", "--volumenes", 6000, 3000, 1500,
+                               "--k-valores", 5, 9, 11)
+            self.assertEqual(barrido.returncode, 0, barrido.stderr)
+            with open(base / "k-bajo" / "resumen.csv", encoding="utf-8") as archivo:
+                filas_barrido = list(csv.DictReader(archivo))
+            self.assertEqual(len(filas_barrido), 9)
+            self.assertEqual({int(f["k"]) for f in filas_barrido}, {5, 9, 11})
+            self.assertEqual({int(f["lecturas"]) for f in filas_barrido}, {1500, 3000, 6000})
+            self.assertTrue(all(int(f["unitigs"]) >= 0 and int(f["largo_total"]) >= 0
+                                and int(f["n50_unitigs"]) >= 0 for f in filas_barrido))
+            for k in (5, 9, 11):
+                self.assertTrue((base / "k-bajo" / f"grafo_3000_k{k}.gfa").is_file())
+            self.assertTrue((base / "k-bajo" / "comparacion_volumenes.png").is_file())
 
 
 if __name__ == "__main__":

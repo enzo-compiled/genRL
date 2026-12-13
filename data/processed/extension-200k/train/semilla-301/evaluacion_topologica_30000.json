@@ -1,0 +1,13 @@
+{
+  "grafo": "data/processed/extension-200k/train/semilla-301/grafo_30000.gfa",
+  "metodo_referencia": "NetworkX: grado saliente orientado con enlaces inversos",
+  "esperadas": 436,
+  "detectadas": 436,
+  "coincidentes": 436,
+  "faltantes": [],
+  "adicionales": [],
+  "registros_duplicados": 0,
+  "vecindades_discrepantes": [],
+  "precision_topologica": 1.0,
+  "exhaustividad_topologica": 1.0
+}
