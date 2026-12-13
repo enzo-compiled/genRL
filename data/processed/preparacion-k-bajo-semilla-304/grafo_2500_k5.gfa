@@ -1,0 +1,2593 @@
+H	VN:Z:1.0
+S	u0	GGCGA
+S	u1	GGCGG
+S	u2	GGCGC
+S	u3	GGCGT
+S	u4	GCGAT
+S	u5	GCGAC
+S	u6	GCGAA
+S	u7	GCGAG
+S	u8	AATCG
+S	u9	GATCG
+S	u10	CATCG
+S	u11	TATCG
+S	u12	AAATC
+S	u13	CAATC
+S	u14	GATTC
+S	u15	TAATC
+S	u16	TAAAT
+S	u17	ATTTT
+S	u18	ATTTG
+S	u19	ATTTC
+S	u20	CTAAA
+S	u21	TTTAT
+S	u22	TTAAA
+S	u23	GTAAA
+S	u24	TTAGA
+S	u25	TTAGT
+S	u26	GCTAA
+S	u27	CCTAA
+S	u28	TAGAT
+S	u29	TAGAC
+S	u30	TAGAG
+S	u31	TAGAA
+S	u32	AGATA
+S	u33	AGATT
+S	u34	GATCT
+S	u35	AGATG
+S	u36	TTATC
+S	u37	GTATC
+S	u38	GATAG
+S	u39	ATATC
+S	u40	ATTAT
+S	u41	GTTAT
+S	u42	CTTAT
+S	u43	TAATT
+S	u44	TAATG
+S	u45	TAATA
+S	u46	AATTC
+S	u47	CAATT
+S	u48	AAATT
+S	u49	ATTCG
+S	u50	AGAAT
+S	u51	GGAAT
+S	u52	ATTCA
+S	u53	TTCGT
+S	u54	TTCGA
+S	u55	TTCGG
+S	u56	TCGCT
+S	u57	CGCGA
+S	u58	TGCGA
+S	u59	AGGCG
+S	u60	CGGCG
+S	u61	GGGCG
+S	u62	TGGCG
+S	u63	GCCTC
+S	u64	GCCTT
+S	u65	GCCTG
+S	u66	GCCTA
+S	u67	CCTCC
+S	u68	TGAGG
+S	u69	AGAGG
+S	u70	CCTCG
+S	u71	CTCCG
+S	u72	GGGAG
+S	u73	TGGAG
+S	u74	AGGAG
+S	u75	TCCGG
+S	u76	TCCGT
+S	u77	TCGGA
+S	u78	TCCGC
+S	u79	CCGGT
+S	u80	GCCGG
+S	u81	CCGGG
+S	u82	CGGTA
+S	u83	CGGTG
+S	u84	GACCG
+S	u85	CGGTT
+S	u86	GGTAG
+S	u87	GGTAT
+S	u88	GGTAA
+S	u89	GGTAC
+S	u90	GTAGC
+S	u91	GTAGA
+S	u92	GTAGT
+S	u93	GTAGG
+S	u94	TAGCT
+S	u95	CGCTA
+S	u96	TAGCC
+S	u97	TAGCA
+S	u98	AGCTG
+S	u99	AGCTT
+S	u100	GAGCT
+S	u101	ATAGC
+S	u102	CTAGC
+S	u103	GTTAG
+S	u104	CTAAG
+S	u105	CTAAT
+S	u106	AGTTA
+S	u107	CGTTA
+S	u108	TGTTA
+S	u109	GGTTA
+S	u110	CAGTT
+S	u111	AAGTT
+S	u112	TAGTT
+S	u113	GAGTT
+S	u114	ACTGG
+S	u115	ACTGT
+S	u116	ACTGC
+S	u117	ACTGA
+S	u118	CTGGC
+S	u119	CTGGG
+S	u120	CTGGT
+S	u121	CTGGA
+S	u122	TGGCA
+S	u123	TGGCC
+S	u124	TGGCT
+S	u125	ACCGC
+S	u126	GCGGG
+S	u127	GCCGC
+S	u128	GCGCT
+S	u129	ACGCT
+S	u130	CCGCT
+S	u131	TGCGC
+S	u132	CGCGC
+S	u133	TCGGC
+S	u134	GCCGT
+S	u135	CGGAC
+S	u136	CGGAA
+S	u137	CGGAT
+S	u138	GGACT
+S	u139	GGACA
+S	u140	GGACC
+S	u141	GGACG
+S	u142	GACTC
+S	u143	GACTG
+S	u144	GACTA
+S	u145	GACTT
+S	u146	AGAGT
+S	u147	ACTCG
+S	u148	GGAGT
+S	u149	TGAGT
+S	u150	CAGAG
+S	u151	GAGAG
+S	u152	AAGAG
+S	u153	ATAGA
+S	u154	CTAGA
+S	u155	TGTAG
+S	u156	AGTAG
+S	u157	CGTAG
+S	u158	CTGTA
+S	u159	TTGTA
+S	u160	GTGTA
+S	u161	ATGTA
+S	u162	GCTGT
+S	u163	CCTGT
+S	u164	ACAGA
+S	u165	CAGTG
+S	u166	CAGTA
+S	u167	AGTGT
+S	u168	AGTGA
+S	u169	AGTGG
+S	u170	AGTGC
+S	u171	GTGTC
+S	u172	GTGTG
+S	u173	GTGTT
+S	u174	AGACA
+S	u175	CGACA
+S	u176	TGACA
+S	u177	GAGAC
+S	u178	CAGAC
+S	u179	AAGAC
+S	u180	TCTCC
+S	u181	TCTCG
+S	u182	AGAGA
+S	u183	TGAGA
+S	u184	GGGGA
+S	u185	TGGGA
+S	u186	AGGGA
+S	u187	CGGGA
+S	u188	TGGGG
+S	u189	CGGGG
+S	u190	GGGGG
+S	u191	AGGGG
+S	u192	ATGGG
+S	u193	TTGGG
+S	u194	GTGGG
+S	u195	AATGG
+S	u196	TATGG
+S	u197	CCATC
+S	u198	CCATG
+S	u199	CATTC
+S	u200	CAATG
+S	u201	AAATG
+S	u202	TTAAT
+S	u203	GTAAT
+S	u204	TTATT
+S	u205	TTATG
+S	u206	TTATA
+S	u207	AAATA
+S	u208	CAATA
+S	u209	TATTC
+S	u210	TTTTA
+S	u211	TTTTC
+S	u212	TTTTG
+S	u213	TTTTT
+S	u214	AGTAT
+S	u215	TGTAT
+S	u216	CGTAT
+S	u217	AAGTA
+S	u218	TAGTA
+S	u219	GAGTA
+S	u220	TAAGT
+S	u221	GAAGT
+S	u222	CAAGT
+S	u223	ACTTT
+S	u224	CTTAA
+S	u225	GTAAG
+S	u226	TAGTG
+S	u227	TGTAC
+S	u228	TGTAA
+S	u229	GTATG
+S	u230	GTATA
+S	u231	GTATT
+S	u232	TATGA
+S	u233	TATGC
+S	u234	TATGT
+S	u235	ATGGA
+S	u236	ATGGT
+S	u237	ATGGC
+S	u238	TGGGC
+S	u239	ACCCA
+S	u240	GGGAA
+S	u241	GGGAT
+S	u242	GGGAC
+S	u243	GGAAC
+S	u244	GGAAA
+S	u245	GGAAG
+S	u246	GGTTC
+S	u247	TGTTC
+S	u248	CGTTC
+S	u249	AGTTC
+S	u250	TGGTT
+S	u251	GGGTT
+S	u252	AGGTT
+S	u253	TTGGT
+S	u254	GTGGT
+S	u255	TTTGG
+S	u256	CTTGG
+S	u257	ATTGG
+S	u258	GTTGG
+S	u259	CTTTG
+S	u260	GTTTG
+S	u261	AAAGA
+S	u262	GCTTT
+S	u263	AAAGG
+S	u264	AAGAT
+S	u265	AAGAA
+S	u266	ATAGT
+S	u267	ATAGG
+S	u268	ATTGT
+S	u269	GCAAT
+S	u270	ATTGA
+S	u271	TTGTC
+S	u272	TTGTT
+S	u273	TTGTG
+S	u274	TCGAC
+S	u275	GTCGG
+S	u276	GTCGT
+S	u277	CGCTT
+S	u278	CGCTG
+S	u279	CGCTC
+S	u280	GCTTC
+S	u281	GCTTG
+S	u282	GCTTA
+S	u283	CTTCG
+S	u284	AGAAG
+S	u285	CTTCA
+S	u286	TCGTG
+S	u287	TCGTC
+S	u288	TCGTT
+S	u289	TCGTA
+S	u290	CGTGA
+S	u291	CGTGG
+S	u292	CGTGT
+S	u293	CGTGC
+S	u294	GTGAA
+S	u295	GTGAG
+S	u296	GTGAC
+S	u297	GTGAT
+S	u298	TTTCA
+S	u299	GTTCA
+S	u300	GTTTC
+S	u301	CTTTC
+S	u302	AGTTT
+S	u303	CGTTT
+S	u304	GGTTT
+S	u305	TGTTT
+S	u306	TGACG
+S	u307	AGACG
+S	u308	CGACG
+S	u309	CTGAC
+S	u310	TTGAC
+S	u311	ATGAC
+S	u312	TCAGC
+S	u313	TCAGA
+S	u314	TCAGG
+S	u315	GGCTG
+S	u316	TGCTG
+S	u317	GCTGC
+S	u318	GCTGG
+S	u319	GACAG
+S	u320	AACAG
+S	u321	CACAG
+S	u322	CTTGT
+S	u323	TTTGT
+S	u324	GTTGT
+S	u325	CGCAA
+S	u326	TGCAA
+S	u327	AGCAA
+S	u328	GGCAA
+S	u329	CCGCA
+S	u330	TGCGT
+S	u331	AGGGC
+S	u332	CGGGC
+S	u333	GGGGC
+S	u334	GGGCT
+S	u335	GGGCA
+S	u336	GGGCC
+S	u337	GTGCG
+S	u338	ATGCG
+S	u339	CTGCG
+S	u340	TTTGC
+S	u341	GCAAG
+S	u342	GTTGC
+S	u343	AGACC
+S	u344	AGACT
+S	u345	ATGTC
+S	u346	ATCAG
+S	u347	CTGAG
+S	u348	TTCAG
+S	u349	TGACC
+S	u350	TGACT
+S	u351	GACGC
+S	u352	GACGT
+S	u353	GACGG
+S	u354	CTCGT
+S	u355	ATCGT
+S	u356	TTTCG
+S	u357	GTTCG
+S	u358	GAAGA
+S	u359	GAAGG
+S	u360	AAGTG
+S	u361	AGTTG
+S	u362	GTTTA
+S	u363	GTTTT
+S	u364	TTTCT
+S	u365	TTCAT
+S	u366	TTCAA
+S	u367	TGTGA
+S	u368	GGTGA
+S	u369	ACGTG
+S	u370	CCGTG
+S	u371	GCGTG
+S	u372	GGCTT
+S	u373	TGCTT
+S	u374	CGACT
+S	u375	CGACC
+S	u376	TGATT
+S	u377	GGATT
+S	u378	ATCTC
+S	u379	CAGAT
+S	u380	TATAG
+S	u381	CTATG
+S	u382	AATAG
+S	u383	GGATA
+S	u384	TGATA
+S	u385	CAAGA
+S	u386	TAAGA
+S	u387	CTTTA
+S	u388	CTTTT
+S	u389	TTTGA
+S	u390	TTGGA
+S	u391	TTGGC
+S	u392	GACCA
+S	u393	TGGTA
+S	u394	TGGTG
+S	u395	GGTTG
+S	u396	GTTCT
+S	u397	TGGAA
+S	u398	AGGAA
+S	u399	ATATG
+S	u400	GGTGT
+S	u401	TGTGT
+S	u402	GAGTG
+S	u403	CTAGT
+S	u404	TAAGG
+S	u405	AGTAC
+S	u406	AGTAA
+S	u407	AATAT
+S	u408	AATGA
+S	u409	AATGC
+S	u410	AATGT
+S	u411	ACCCC
+S	u412	GGAGC
+S	u413	GAGAA
+S	u414	AGAGC
+S	u415	AGGAC
+S	u416	TGGAC
+S	u417	AGCCG
+S	u418	GGCCG
+S	u419	TGCCG
+S	u420	GGGTA
+S	u421	AGGTA
+S	u422	TCGGT
+S	u423	ACCGT
+S	u424	CCGCG
+S	u425	GTGGC
+S	u426	CCTGG
+S	u427	CCAGA
+S	u428	GTAAC
+S	u429	GTTAA
+S	u430	ACCTC
+S	u431	CCCTC
+S	u432	TCCTC
+S	u433	AGCCT
+S	u434	TGCCT
+S	u435	GGCCT
+S	u436	ATCGG
+S	u437	TCGAT
+S	u438	CAGGG
+S	u439	CAGGA
+S	u440	CAGGT
+S	u441	ACCCT
+S	u442	GAGCC
+S	u443	CTGCT
+S	u444	CTGCA
+S	u445	CTGCC
+S	u446	GAGCA
+S	u447	CTTGA
+S	u448	ATGCA
+S	u449	GTGCA
+S	u450	ATCAT
+S	u451	TTGAT
+S	u452	CAGAA
+S	u453	ATGAG
+S	u454	GCGTT
+S	u455	CCGTT
+S	u456	ACGTT
+S	u457	CGCGT
+S	u458	CCGTA
+S	u459	CGTAA
+S	u460	CGTAC
+S	u461	ATGCC
+S	u462	ATGCT
+S	u463	GGTGG
+S	u464	TGTGG
+S	u465	ACGTA
+S	u466	GTGGA
+S	u467	GCGTA
+S	u468	GGATC
+S	u469	GATCA
+S	u470	TGGAT
+S	u471	AGGAT
+S	u472	ACGGG
+S	u473	ATATA
+S	u474	CGGGT
+S	u475	TCGGG
+S	u476	GGTGC
+S	u477	TGTGC
+S	u478	AGGTG
+S	u479	GGGTG
+S	u480	GACCC
+S	u481	GTTGA
+S	u482	TTGAG
+S	u483	CTCGG
+S	u484	CTCGA
+S	u485	ATGTT
+S	u486	CAAGG
+S	u487	TAGGA
+S	u488	AAGGA
+S	u489	CCTGC
+S	u490	TGTTG
+S	u491	GCTCG
+S	u492	CGTTG
+S	u493	GTGCC
+S	u494	AGCAC
+S	u495	GGATG
+S	u496	GCATG
+S	u497	GCATC
+S	u498	TCATC
+S	u499	TCATG
+S	u500	GCAGA
+S	u501	TGATG
+S	u502	AAGGG
+S	u503	TAGGG
+S	u504	CATGT
+S	u505	GACCT
+S	u506	ATGTG
+S	u507	AAGGT
+S	u508	TAGGT
+S	u509	CCTAG
+S	u510	GATGT
+S	u511	TGAGC
+L	u0	+	u4	+	4M
+L	u0	+	u5	+	4M
+L	u0	+	u6	+	4M
+L	u0	+	u7	+	4M
+L	u1	+	u78	-	4M
+L	u1	+	u125	-	4M
+L	u1	+	u126	+	4M
+L	u1	+	u127	-	4M
+L	u2	+	u2	-	4M
+L	u2	+	u128	+	4M
+L	u2	+	u131	-	4M
+L	u2	+	u132	-	4M
+L	u3	+	u351	-	4M
+L	u3	+	u371	+	4M
+L	u3	+	u454	+	4M
+L	u3	+	u467	+	4M
+L	u4	+	u8	-	4M
+L	u4	+	u9	-	4M
+L	u4	+	u10	-	4M
+L	u4	+	u11	-	4M
+L	u4	-	u56	+	4M
+L	u5	+	u175	+	4M
+L	u5	+	u308	+	4M
+L	u5	+	u374	+	4M
+L	u5	+	u375	+	4M
+L	u5	-	u56	+	4M
+L	u6	+	u49	-	4M
+L	u6	+	u283	-	4M
+L	u6	+	u356	-	4M
+L	u6	+	u357	-	4M
+L	u6	-	u56	+	4M
+L	u7	+	u70	-	4M
+L	u7	+	u147	-	4M
+L	u7	+	u181	-	4M
+L	u7	+	u491	-	4M
+L	u7	-	u56	+	4M
+L	u8	+	u355	+	4M
+L	u8	+	u436	+	4M
+L	u8	+	u437	-	4M
+L	u8	-	u14	+	4M
+L	u9	+	u355	+	4M
+L	u9	+	u436	+	4M
+L	u9	+	u437	-	4M
+L	u9	-	u9	+	4M
+L	u9	-	u34	+	4M
+L	u9	-	u469	+	4M
+L	u10	+	u355	+	4M
+L	u10	+	u436	+	4M
+L	u10	+	u437	-	4M
+L	u10	-	u510	+	4M
+L	u11	+	u355	+	4M
+L	u11	+	u436	+	4M
+L	u11	+	u437	-	4M
+L	u11	-	u38	+	4M
+L	u12	+	u8	+	4M
+L	u12	+	u33	-	4M
+L	u12	+	u376	-	4M
+L	u12	+	u377	-	4M
+L	u12	-	u17	+	4M
+L	u12	-	u18	+	4M
+L	u12	-	u19	+	4M
+L	u13	+	u8	+	4M
+L	u13	+	u33	-	4M
+L	u13	+	u376	-	4M
+L	u13	+	u377	-	4M
+L	u13	-	u257	+	4M
+L	u13	-	u268	+	4M
+L	u13	-	u270	+	4M
+L	u14	+	u49	+	4M
+L	u14	+	u50	-	4M
+L	u14	+	u51	-	4M
+L	u14	+	u52	+	4M
+L	u15	+	u8	+	4M
+L	u15	+	u33	-	4M
+L	u15	+	u376	-	4M
+L	u15	+	u377	-	4M
+L	u15	-	u40	+	4M
+L	u16	+	u12	+	4M
+L	u16	+	u48	+	4M
+L	u16	+	u201	+	4M
+L	u16	+	u207	+	4M
+L	u16	-	u21	+	4M
+L	u17	+	u210	+	4M
+L	u17	+	u211	+	4M
+L	u17	+	u212	+	4M
+L	u17	+	u213	+	4M
+L	u17	-	u48	+	4M
+L	u17	-	u201	+	4M
+L	u17	-	u207	+	4M
+L	u18	+	u255	+	4M
+L	u18	+	u323	+	4M
+L	u18	+	u340	+	4M
+L	u18	+	u389	+	4M
+L	u18	-	u48	+	4M
+L	u18	-	u201	+	4M
+L	u18	-	u207	+	4M
+L	u19	+	u244	-	4M
+L	u19	+	u298	+	4M
+L	u19	+	u356	+	4M
+L	u19	+	u364	+	4M
+L	u19	-	u48	+	4M
+L	u19	-	u201	+	4M
+L	u19	-	u207	+	4M
+L	u20	+	u16	+	4M
+L	u20	+	u210	-	4M
+L	u20	+	u362	-	4M
+L	u20	+	u387	-	4M
+L	u20	-	u24	+	4M
+L	u20	-	u25	+	4M
+L	u21	+	u36	+	4M
+L	u21	+	u204	+	4M
+L	u21	+	u205	+	4M
+L	u21	+	u206	+	4M
+L	u22	+	u16	+	4M
+L	u22	+	u210	-	4M
+L	u22	+	u362	-	4M
+L	u22	+	u387	-	4M
+L	u22	-	u22	+	4M
+L	u22	-	u202	+	4M
+L	u23	+	u16	+	4M
+L	u23	+	u210	-	4M
+L	u23	+	u362	-	4M
+L	u23	+	u387	-	4M
+L	u24	+	u28	+	4M
+L	u24	+	u29	+	4M
+L	u24	+	u30	+	4M
+L	u24	+	u31	+	4M
+L	u24	-	u104	+	4M
+L	u24	-	u105	+	4M
+L	u25	+	u112	+	4M
+L	u25	+	u144	-	4M
+L	u25	+	u218	+	4M
+L	u25	+	u226	+	4M
+L	u25	-	u104	+	4M
+L	u25	-	u105	+	4M
+L	u26	+	u20	+	4M
+L	u26	+	u103	-	4M
+L	u26	+	u104	+	4M
+L	u26	+	u105	+	4M
+L	u26	-	u94	+	4M
+L	u26	-	u96	+	4M
+L	u26	-	u97	+	4M
+L	u27	+	u20	+	4M
+L	u27	+	u103	-	4M
+L	u27	+	u104	+	4M
+L	u27	+	u105	+	4M
+L	u27	-	u487	+	4M
+L	u27	-	u503	+	4M
+L	u27	-	u508	+	4M
+L	u28	+	u32	+	4M
+L	u28	+	u33	+	4M
+L	u28	+	u34	-	4M
+L	u28	+	u35	+	4M
+L	u29	+	u174	+	4M
+L	u29	+	u307	+	4M
+L	u29	+	u343	+	4M
+L	u29	+	u344	+	4M
+L	u30	+	u69	+	4M
+L	u30	+	u146	+	4M
+L	u30	+	u182	+	4M
+L	u30	+	u414	+	4M
+L	u31	+	u50	+	4M
+L	u31	+	u284	+	4M
+L	u31	+	u364	-	4M
+L	u31	+	u396	-	4M
+L	u32	+	u36	-	4M
+L	u32	+	u37	-	4M
+L	u32	+	u38	+	4M
+L	u32	+	u39	-	4M
+L	u32	-	u378	+	4M
+L	u33	+	u14	+	4M
+L	u33	-	u378	+	4M
+L	u34	+	u264	-	4M
+L	u34	+	u378	+	4M
+L	u34	+	u379	-	4M
+L	u34	-	u34	+	4M
+L	u34	-	u469	+	4M
+L	u35	+	u197	-	4M
+L	u35	+	u497	-	4M
+L	u35	+	u498	-	4M
+L	u35	+	u510	+	4M
+L	u35	-	u378	+	4M
+L	u36	+	u11	+	4M
+L	u36	+	u383	-	4M
+L	u36	+	u384	-	4M
+L	u37	+	u11	+	4M
+L	u37	+	u383	-	4M
+L	u37	+	u384	-	4M
+L	u38	+	u101	+	4M
+L	u38	+	u153	+	4M
+L	u38	+	u266	+	4M
+L	u38	+	u267	+	4M
+L	u39	+	u11	+	4M
+L	u39	+	u383	-	4M
+L	u39	+	u384	-	4M
+L	u39	-	u39	+	4M
+L	u39	-	u399	+	4M
+L	u39	-	u473	+	4M
+L	u40	+	u36	+	4M
+L	u40	+	u204	+	4M
+L	u40	+	u205	+	4M
+L	u40	+	u206	+	4M
+L	u40	-	u43	+	4M
+L	u40	-	u44	+	4M
+L	u40	-	u45	+	4M
+L	u41	+	u36	+	4M
+L	u41	+	u204	+	4M
+L	u41	+	u205	+	4M
+L	u41	+	u206	+	4M
+L	u42	+	u36	+	4M
+L	u42	+	u204	+	4M
+L	u42	+	u205	+	4M
+L	u42	+	u206	+	4M
+L	u42	-	u220	+	4M
+L	u42	-	u386	+	4M
+L	u42	-	u404	+	4M
+L	u43	+	u43	-	4M
+L	u43	+	u46	+	4M
+L	u43	+	u47	-	4M
+L	u43	+	u48	-	4M
+L	u44	+	u195	+	4M
+L	u44	+	u408	+	4M
+L	u44	+	u409	+	4M
+L	u44	+	u410	+	4M
+L	u45	+	u204	-	4M
+L	u45	+	u231	-	4M
+L	u45	+	u382	+	4M
+L	u45	+	u407	+	4M
+L	u46	+	u49	+	4M
+L	u46	+	u50	-	4M
+L	u46	+	u51	-	4M
+L	u46	+	u52	+	4M
+L	u46	-	u46	+	4M
+L	u47	+	u46	+	4M
+L	u47	+	u47	-	4M
+L	u47	+	u48	-	4M
+L	u47	-	u257	+	4M
+L	u47	-	u268	+	4M
+L	u47	-	u270	+	4M
+L	u48	+	u46	+	4M
+L	u48	+	u48	-	4M
+L	u49	+	u53	+	4M
+L	u49	+	u54	+	4M
+L	u49	+	u55	+	4M
+L	u50	+	u199	-	4M
+L	u50	+	u209	-	4M
+L	u51	+	u199	-	4M
+L	u51	+	u209	-	4M
+L	u52	+	u294	-	4M
+L	u52	+	u348	+	4M
+L	u52	+	u365	+	4M
+L	u52	+	u366	+	4M
+L	u53	+	u286	+	4M
+L	u53	+	u287	+	4M
+L	u53	+	u288	+	4M
+L	u53	+	u289	+	4M
+L	u54	+	u54	-	4M
+L	u54	+	u274	+	4M
+L	u54	+	u437	+	4M
+L	u54	+	u484	-	4M
+L	u55	+	u77	+	4M
+L	u55	+	u133	+	4M
+L	u55	+	u422	+	4M
+L	u55	+	u475	+	4M
+L	u56	+	u95	+	4M
+L	u56	+	u277	+	4M
+L	u56	+	u278	+	4M
+L	u56	+	u279	+	4M
+L	u57	+	u4	+	4M
+L	u57	+	u5	+	4M
+L	u57	+	u6	+	4M
+L	u57	+	u7	+	4M
+L	u57	-	u57	+	4M
+L	u57	-	u132	+	4M
+L	u57	-	u457	+	4M
+L	u58	+	u4	+	4M
+L	u58	+	u5	+	4M
+L	u58	+	u6	+	4M
+L	u58	+	u7	+	4M
+L	u58	-	u325	+	4M
+L	u59	+	u0	+	4M
+L	u59	+	u1	+	4M
+L	u59	+	u2	+	4M
+L	u59	+	u3	+	4M
+L	u59	-	u63	+	4M
+L	u59	-	u64	+	4M
+L	u59	-	u65	+	4M
+L	u59	-	u66	+	4M
+L	u60	+	u0	+	4M
+L	u60	+	u1	+	4M
+L	u60	+	u2	+	4M
+L	u60	+	u3	+	4M
+L	u60	-	u80	+	4M
+L	u60	-	u127	+	4M
+L	u60	-	u134	+	4M
+L	u61	+	u0	+	4M
+L	u61	+	u1	+	4M
+L	u61	+	u2	+	4M
+L	u61	+	u3	+	4M
+L	u62	+	u0	+	4M
+L	u62	+	u1	+	4M
+L	u62	+	u2	+	4M
+L	u62	+	u3	+	4M
+L	u63	+	u67	+	4M
+L	u63	+	u68	-	4M
+L	u63	+	u69	-	4M
+L	u63	+	u70	+	4M
+L	u64	+	u263	-	4M
+L	u64	+	u359	-	4M
+L	u64	+	u404	-	4M
+L	u64	+	u486	-	4M
+L	u65	+	u163	+	4M
+L	u65	+	u314	-	4M
+L	u65	+	u426	+	4M
+L	u65	+	u489	+	4M
+L	u66	+	u27	+	4M
+L	u66	+	u93	-	4M
+L	u66	+	u267	-	4M
+L	u66	+	u509	+	4M
+L	u67	+	u71	+	4M
+L	u67	+	u72	-	4M
+L	u67	+	u73	-	4M
+L	u67	+	u74	-	4M
+L	u68	+	u430	-	4M
+L	u68	+	u431	-	4M
+L	u68	+	u432	-	4M
+L	u69	+	u430	-	4M
+L	u69	+	u431	-	4M
+L	u69	+	u432	-	4M
+L	u70	+	u354	+	4M
+L	u70	+	u483	+	4M
+L	u70	+	u484	+	4M
+L	u71	+	u75	+	4M
+L	u71	+	u76	+	4M
+L	u71	+	u77	-	4M
+L	u71	+	u78	+	4M
+L	u71	-	u148	+	4M
+L	u71	-	u412	+	4M
+L	u72	+	u148	+	4M
+L	u72	+	u180	-	4M
+L	u72	+	u412	+	4M
+L	u73	+	u148	+	4M
+L	u73	+	u180	-	4M
+L	u73	+	u412	+	4M
+L	u74	+	u148	+	4M
+L	u74	+	u180	-	4M
+L	u74	+	u412	+	4M
+L	u74	-	u432	+	4M
+L	u75	+	u75	-	4M
+L	u75	+	u79	+	4M
+L	u75	+	u80	-	4M
+L	u75	+	u81	+	4M
+L	u75	-	u135	+	4M
+L	u75	-	u136	+	4M
+L	u75	-	u137	+	4M
+L	u76	+	u353	-	4M
+L	u76	+	u370	+	4M
+L	u76	+	u455	+	4M
+L	u76	+	u458	+	4M
+L	u76	-	u135	+	4M
+L	u76	-	u136	+	4M
+L	u76	-	u137	+	4M
+L	u77	+	u135	+	4M
+L	u77	+	u136	+	4M
+L	u77	+	u137	+	4M
+L	u78	+	u130	+	4M
+L	u78	+	u329	+	4M
+L	u78	+	u424	+	4M
+L	u78	-	u135	+	4M
+L	u78	-	u136	+	4M
+L	u78	-	u137	+	4M
+L	u79	+	u82	+	4M
+L	u79	+	u83	+	4M
+L	u79	+	u84	-	4M
+L	u79	+	u85	+	4M
+L	u79	-	u79	+	4M
+L	u79	-	u81	+	4M
+L	u80	+	u79	+	4M
+L	u80	+	u80	-	4M
+L	u80	+	u81	+	4M
+L	u81	+	u187	+	4M
+L	u81	+	u189	+	4M
+L	u81	+	u332	+	4M
+L	u81	+	u474	+	4M
+L	u81	-	u81	+	4M
+L	u82	+	u86	+	4M
+L	u82	+	u87	+	4M
+L	u82	+	u88	+	4M
+L	u82	+	u89	+	4M
+L	u82	-	u125	+	4M
+L	u82	-	u423	+	4M
+L	u83	+	u368	+	4M
+L	u83	+	u400	+	4M
+L	u83	+	u463	+	4M
+L	u83	+	u476	+	4M
+L	u83	-	u125	+	4M
+L	u83	-	u423	+	4M
+L	u84	+	u125	+	4M
+L	u84	+	u422	-	4M
+L	u84	+	u423	+	4M
+L	u85	+	u109	+	4M
+L	u85	+	u246	+	4M
+L	u85	+	u304	+	4M
+L	u85	+	u395	+	4M
+L	u85	-	u125	+	4M
+L	u85	-	u423	+	4M
+L	u86	+	u90	+	4M
+L	u86	+	u91	+	4M
+L	u86	+	u92	+	4M
+L	u86	+	u93	+	4M
+L	u87	+	u37	+	4M
+L	u87	+	u229	+	4M
+L	u87	+	u230	+	4M
+L	u87	+	u231	+	4M
+L	u88	+	u23	+	4M
+L	u88	+	u203	+	4M
+L	u88	+	u225	+	4M
+L	u88	+	u428	+	4M
+L	u89	+	u89	-	4M
+L	u89	+	u227	-	4M
+L	u89	+	u405	-	4M
+L	u89	+	u460	-	4M
+L	u90	+	u94	+	4M
+L	u90	+	u95	-	4M
+L	u90	+	u96	+	4M
+L	u90	+	u97	+	4M
+L	u91	+	u28	+	4M
+L	u91	+	u29	+	4M
+L	u91	+	u30	+	4M
+L	u91	+	u31	+	4M
+L	u92	+	u112	+	4M
+L	u92	+	u144	-	4M
+L	u92	+	u218	+	4M
+L	u92	+	u226	+	4M
+L	u93	+	u487	+	4M
+L	u93	+	u503	+	4M
+L	u93	+	u508	+	4M
+L	u94	+	u94	-	4M
+L	u94	+	u98	+	4M
+L	u94	+	u99	+	4M
+L	u94	+	u100	-	4M
+L	u95	+	u26	+	4M
+L	u95	+	u101	-	4M
+L	u95	+	u102	-	4M
+L	u96	+	u124	-	4M
+L	u96	+	u334	-	4M
+L	u96	+	u417	+	4M
+L	u96	+	u433	+	4M
+L	u97	+	u327	+	4M
+L	u97	+	u443	-	4M
+L	u97	+	u462	-	4M
+L	u97	+	u494	+	4M
+L	u98	+	u162	+	4M
+L	u98	+	u312	-	4M
+L	u98	+	u317	+	4M
+L	u98	+	u318	+	4M
+L	u98	-	u98	+	4M
+L	u98	-	u99	+	4M
+L	u99	+	u262	+	4M
+L	u99	+	u280	+	4M
+L	u99	+	u281	+	4M
+L	u99	+	u282	+	4M
+L	u99	-	u99	+	4M
+L	u100	+	u98	+	4M
+L	u100	+	u99	+	4M
+L	u100	+	u100	-	4M
+L	u100	-	u491	+	4M
+L	u101	+	u94	+	4M
+L	u101	+	u96	+	4M
+L	u101	+	u97	+	4M
+L	u101	-	u381	+	4M
+L	u102	+	u94	+	4M
+L	u102	+	u96	+	4M
+L	u102	+	u97	+	4M
+L	u102	-	u102	+	4M
+L	u102	-	u154	+	4M
+L	u102	-	u403	+	4M
+L	u103	+	u24	+	4M
+L	u103	+	u25	+	4M
+L	u104	+	u220	+	4M
+L	u104	+	u282	-	4M
+L	u104	+	u386	+	4M
+L	u104	+	u404	+	4M
+L	u105	+	u15	+	4M
+L	u105	+	u43	+	4M
+L	u105	+	u44	+	4M
+L	u105	+	u45	+	4M
+L	u106	+	u41	+	4M
+L	u106	+	u103	+	4M
+L	u106	+	u428	-	4M
+L	u106	+	u429	+	4M
+L	u107	+	u41	+	4M
+L	u107	+	u103	+	4M
+L	u107	+	u428	-	4M
+L	u107	+	u429	+	4M
+L	u108	+	u41	+	4M
+L	u108	+	u103	+	4M
+L	u108	+	u428	-	4M
+L	u108	+	u429	+	4M
+L	u108	-	u320	+	4M
+L	u109	+	u41	+	4M
+L	u109	+	u103	+	4M
+L	u109	+	u428	-	4M
+L	u109	+	u429	+	4M
+L	u110	+	u106	+	4M
+L	u110	+	u249	+	4M
+L	u110	+	u302	+	4M
+L	u110	+	u361	+	4M
+L	u110	-	u114	+	4M
+L	u110	-	u115	+	4M
+L	u110	-	u116	+	4M
+L	u110	-	u117	+	4M
+L	u111	+	u106	+	4M
+L	u111	+	u249	+	4M
+L	u111	+	u302	+	4M
+L	u111	+	u361	+	4M
+L	u111	-	u223	+	4M
+L	u112	+	u106	+	4M
+L	u112	+	u249	+	4M
+L	u112	+	u302	+	4M
+L	u112	+	u361	+	4M
+L	u113	+	u106	+	4M
+L	u113	+	u249	+	4M
+L	u113	+	u302	+	4M
+L	u113	+	u361	+	4M
+L	u113	-	u147	+	4M
+L	u114	+	u118	+	4M
+L	u114	+	u119	+	4M
+L	u114	+	u120	+	4M
+L	u114	+	u121	+	4M
+L	u114	-	u165	+	4M
+L	u114	-	u166	+	4M
+L	u115	+	u158	+	4M
+L	u115	+	u319	-	4M
+L	u115	+	u320	-	4M
+L	u115	+	u321	-	4M
+L	u115	-	u165	+	4M
+L	u115	-	u166	+	4M
+L	u116	+	u339	+	4M
+L	u116	+	u443	+	4M
+L	u116	+	u444	+	4M
+L	u116	+	u445	+	4M
+L	u116	-	u165	+	4M
+L	u116	-	u166	+	4M
+L	u117	+	u309	+	4M
+L	u117	+	u346	-	4M
+L	u117	+	u347	+	4M
+L	u117	+	u348	-	4M
+L	u117	-	u165	+	4M
+L	u117	-	u166	+	4M
+L	u118	+	u62	+	4M
+L	u118	+	u122	+	4M
+L	u118	+	u123	+	4M
+L	u118	+	u124	+	4M
+L	u118	-	u427	+	4M
+L	u119	+	u185	+	4M
+L	u119	+	u188	+	4M
+L	u119	+	u238	+	4M
+L	u119	+	u239	-	4M
+L	u119	-	u427	+	4M
+L	u120	+	u250	+	4M
+L	u120	+	u392	-	4M
+L	u120	+	u393	+	4M
+L	u120	+	u394	+	4M
+L	u120	-	u427	+	4M
+L	u121	+	u73	+	4M
+L	u121	+	u397	+	4M
+L	u121	+	u416	+	4M
+L	u121	+	u470	+	4M
+L	u121	-	u427	+	4M
+L	u122	+	u328	+	4M
+L	u122	+	u445	-	4M
+L	u122	+	u461	-	4M
+L	u122	+	u493	-	4M
+L	u123	+	u123	-	4M
+L	u123	+	u336	-	4M
+L	u123	+	u418	+	4M
+L	u123	+	u435	+	4M
+L	u124	+	u315	+	4M
+L	u124	+	u372	+	4M
+L	u124	+	u442	-	4M
+L	u125	+	u130	+	4M
+L	u125	+	u329	+	4M
+L	u125	+	u424	+	4M
+L	u126	+	u187	+	4M
+L	u126	+	u189	+	4M
+L	u126	+	u332	+	4M
+L	u126	+	u474	+	4M
+L	u126	-	u130	+	4M
+L	u126	-	u329	+	4M
+L	u126	-	u424	+	4M
+L	u127	+	u130	+	4M
+L	u127	+	u329	+	4M
+L	u127	+	u424	+	4M
+L	u128	+	u95	+	4M
+L	u128	+	u277	+	4M
+L	u128	+	u278	+	4M
+L	u128	+	u279	+	4M
+L	u128	-	u128	+	4M
+L	u129	+	u95	+	4M
+L	u129	+	u277	+	4M
+L	u129	+	u278	+	4M
+L	u129	+	u279	+	4M
+L	u129	-	u371	+	4M
+L	u129	-	u454	+	4M
+L	u129	-	u467	+	4M
+L	u130	+	u95	+	4M
+L	u130	+	u277	+	4M
+L	u130	+	u278	+	4M
+L	u130	+	u279	+	4M
+L	u131	+	u128	+	4M
+L	u131	+	u131	-	4M
+L	u131	+	u132	-	4M
+L	u131	-	u325	+	4M
+L	u132	+	u128	+	4M
+L	u132	+	u132	-	4M
+L	u132	-	u132	+	4M
+L	u132	-	u457	+	4M
+L	u133	+	u60	+	4M
+L	u133	+	u417	-	4M
+L	u133	+	u418	-	4M
+L	u133	+	u419	-	4M
+L	u134	+	u353	-	4M
+L	u134	+	u370	+	4M
+L	u134	+	u455	+	4M
+L	u134	+	u458	+	4M
+L	u135	+	u138	+	4M
+L	u135	+	u139	+	4M
+L	u135	+	u140	+	4M
+L	u135	+	u141	+	4M
+L	u136	+	u51	+	4M
+L	u136	+	u243	+	4M
+L	u136	+	u244	+	4M
+L	u136	+	u245	+	4M
+L	u137	+	u377	+	4M
+L	u137	+	u383	+	4M
+L	u137	+	u468	+	4M
+L	u137	+	u495	+	4M
+L	u138	+	u142	+	4M
+L	u138	+	u143	+	4M
+L	u138	+	u144	+	4M
+L	u138	+	u145	+	4M
+L	u139	+	u171	-	4M
+L	u139	+	u271	-	4M
+L	u139	+	u319	+	4M
+L	u139	+	u345	-	4M
+L	u140	+	u84	+	4M
+L	u140	+	u392	+	4M
+L	u140	+	u480	+	4M
+L	u140	+	u505	+	4M
+L	u141	+	u287	-	4M
+L	u141	+	u351	+	4M
+L	u141	+	u352	+	4M
+L	u141	+	u353	+	4M
+L	u142	+	u146	-	4M
+L	u142	+	u147	+	4M
+L	u142	+	u148	-	4M
+L	u142	+	u149	-	4M
+L	u143	+	u114	+	4M
+L	u143	+	u115	+	4M
+L	u143	+	u116	+	4M
+L	u143	+	u117	+	4M
+L	u144	+	u266	-	4M
+L	u144	+	u403	-	4M
+L	u145	+	u220	-	4M
+L	u145	+	u221	-	4M
+L	u145	+	u222	-	4M
+L	u145	+	u223	+	4M
+L	u146	+	u113	+	4M
+L	u146	+	u219	+	4M
+L	u146	+	u402	+	4M
+L	u147	+	u354	+	4M
+L	u147	+	u483	+	4M
+L	u147	+	u484	+	4M
+L	u147	-	u219	+	4M
+L	u147	-	u402	+	4M
+L	u148	+	u113	+	4M
+L	u148	+	u219	+	4M
+L	u148	+	u402	+	4M
+L	u149	+	u113	+	4M
+L	u149	+	u219	+	4M
+L	u149	+	u402	+	4M
+L	u150	+	u69	+	4M
+L	u150	+	u146	+	4M
+L	u150	+	u182	+	4M
+L	u150	+	u414	+	4M
+L	u151	+	u69	+	4M
+L	u151	+	u146	+	4M
+L	u151	+	u182	+	4M
+L	u151	+	u414	+	4M
+L	u151	-	u180	+	4M
+L	u151	-	u181	+	4M
+L	u152	+	u69	+	4M
+L	u152	+	u146	+	4M
+L	u152	+	u182	+	4M
+L	u152	+	u414	+	4M
+L	u153	+	u28	+	4M
+L	u153	+	u29	+	4M
+L	u153	+	u30	+	4M
+L	u153	+	u31	+	4M
+L	u153	-	u381	+	4M
+L	u154	+	u28	+	4M
+L	u154	+	u29	+	4M
+L	u154	+	u30	+	4M
+L	u154	+	u31	+	4M
+L	u154	-	u154	+	4M
+L	u154	-	u403	+	4M
+L	u155	+	u90	+	4M
+L	u155	+	u91	+	4M
+L	u155	+	u92	+	4M
+L	u155	+	u93	+	4M
+L	u156	+	u90	+	4M
+L	u156	+	u91	+	4M
+L	u156	+	u92	+	4M
+L	u156	+	u93	+	4M
+L	u157	+	u90	+	4M
+L	u157	+	u91	+	4M
+L	u157	+	u92	+	4M
+L	u157	+	u93	+	4M
+L	u158	+	u155	+	4M
+L	u158	+	u215	+	4M
+L	u158	+	u227	+	4M
+L	u158	+	u228	+	4M
+L	u158	-	u164	+	4M
+L	u159	+	u155	+	4M
+L	u159	+	u215	+	4M
+L	u159	+	u227	+	4M
+L	u159	+	u228	+	4M
+L	u160	+	u155	+	4M
+L	u160	+	u215	+	4M
+L	u160	+	u227	+	4M
+L	u160	+	u228	+	4M
+L	u161	+	u155	+	4M
+L	u161	+	u215	+	4M
+L	u161	+	u227	+	4M
+L	u161	+	u228	+	4M
+L	u162	+	u158	+	4M
+L	u162	+	u319	-	4M
+L	u162	+	u320	-	4M
+L	u162	+	u321	-	4M
+L	u163	+	u158	+	4M
+L	u163	+	u319	-	4M
+L	u163	+	u320	-	4M
+L	u163	+	u321	-	4M
+L	u163	-	u438	+	4M
+L	u163	-	u439	+	4M
+L	u163	-	u440	+	4M
+L	u164	+	u150	+	4M
+L	u164	+	u178	+	4M
+L	u164	+	u379	+	4M
+L	u164	+	u452	+	4M
+L	u165	+	u167	+	4M
+L	u165	+	u168	+	4M
+L	u165	+	u169	+	4M
+L	u165	+	u170	+	4M
+L	u166	+	u156	+	4M
+L	u166	+	u214	+	4M
+L	u166	+	u405	+	4M
+L	u166	+	u406	+	4M
+L	u167	+	u160	+	4M
+L	u167	+	u171	+	4M
+L	u167	+	u172	+	4M
+L	u167	+	u173	+	4M
+L	u168	+	u294	+	4M
+L	u168	+	u295	+	4M
+L	u168	+	u296	+	4M
+L	u168	+	u297	+	4M
+L	u169	+	u194	+	4M
+L	u169	+	u254	+	4M
+L	u169	+	u425	+	4M
+L	u169	+	u466	+	4M
+L	u170	+	u337	+	4M
+L	u170	+	u449	+	4M
+L	u170	+	u493	+	4M
+L	u170	+	u494	-	4M
+L	u171	+	u174	-	4M
+L	u171	+	u175	-	4M
+L	u171	+	u176	-	4M
+L	u172	+	u367	+	4M
+L	u172	+	u401	+	4M
+L	u172	+	u464	+	4M
+L	u172	+	u477	+	4M
+L	u173	+	u108	+	4M
+L	u173	+	u247	+	4M
+L	u173	+	u305	+	4M
+L	u173	+	u490	+	4M
+L	u174	+	u271	-	4M
+L	u174	+	u319	+	4M
+L	u174	+	u345	-	4M
+L	u175	+	u271	-	4M
+L	u175	+	u319	+	4M
+L	u175	+	u345	-	4M
+L	u175	-	u275	+	4M
+L	u175	-	u276	+	4M
+L	u176	+	u271	-	4M
+L	u176	+	u319	+	4M
+L	u176	+	u345	-	4M
+L	u177	+	u174	+	4M
+L	u177	+	u307	+	4M
+L	u177	+	u343	+	4M
+L	u177	+	u344	+	4M
+L	u177	-	u180	+	4M
+L	u177	-	u181	+	4M
+L	u178	+	u174	+	4M
+L	u178	+	u307	+	4M
+L	u178	+	u343	+	4M
+L	u178	+	u344	+	4M
+L	u179	+	u174	+	4M
+L	u179	+	u307	+	4M
+L	u179	+	u343	+	4M
+L	u179	+	u344	+	4M
+L	u180	+	u71	+	4M
+L	u180	-	u413	+	4M
+L	u181	+	u354	+	4M
+L	u181	+	u483	+	4M
+L	u181	+	u484	+	4M
+L	u181	-	u413	+	4M
+L	u182	+	u151	+	4M
+L	u182	+	u177	+	4M
+L	u182	+	u378	-	4M
+L	u182	+	u413	+	4M
+L	u183	+	u151	+	4M
+L	u183	+	u177	+	4M
+L	u183	+	u378	-	4M
+L	u183	+	u413	+	4M
+L	u184	+	u72	+	4M
+L	u184	+	u240	+	4M
+L	u184	+	u241	+	4M
+L	u184	+	u242	+	4M
+L	u185	+	u72	+	4M
+L	u185	+	u240	+	4M
+L	u185	+	u241	+	4M
+L	u185	+	u242	+	4M
+L	u186	+	u72	+	4M
+L	u186	+	u240	+	4M
+L	u186	+	u241	+	4M
+L	u186	+	u242	+	4M
+L	u186	-	u431	+	4M
+L	u187	+	u72	+	4M
+L	u187	+	u240	+	4M
+L	u187	+	u241	+	4M
+L	u187	+	u242	+	4M
+L	u188	+	u184	+	4M
+L	u188	+	u190	+	4M
+L	u188	+	u333	+	4M
+L	u188	+	u411	-	4M
+L	u189	+	u184	+	4M
+L	u189	+	u190	+	4M
+L	u189	+	u333	+	4M
+L	u189	+	u411	-	4M
+L	u190	+	u184	+	4M
+L	u190	+	u190	+	4M
+L	u190	+	u333	+	4M
+L	u190	+	u411	-	4M
+L	u191	+	u184	+	4M
+L	u191	+	u190	+	4M
+L	u191	+	u333	+	4M
+L	u191	+	u411	-	4M
+L	u191	-	u431	+	4M
+L	u192	+	u185	+	4M
+L	u192	+	u188	+	4M
+L	u192	+	u238	+	4M
+L	u192	+	u239	-	4M
+L	u192	-	u197	+	4M
+L	u192	-	u198	+	4M
+L	u193	+	u185	+	4M
+L	u193	+	u188	+	4M
+L	u193	+	u238	+	4M
+L	u193	+	u239	-	4M
+L	u194	+	u185	+	4M
+L	u194	+	u188	+	4M
+L	u194	+	u238	+	4M
+L	u194	+	u239	-	4M
+L	u195	+	u192	+	4M
+L	u195	+	u235	+	4M
+L	u195	+	u236	+	4M
+L	u195	+	u237	+	4M
+L	u195	-	u199	+	4M
+L	u196	+	u192	+	4M
+L	u196	+	u235	+	4M
+L	u196	+	u236	+	4M
+L	u196	+	u237	+	4M
+L	u197	+	u10	+	4M
+L	u197	+	u495	-	4M
+L	u197	+	u501	-	4M
+L	u197	-	u235	+	4M
+L	u197	-	u236	+	4M
+L	u197	-	u237	+	4M
+L	u198	+	u198	-	4M
+L	u198	+	u496	-	4M
+L	u198	+	u499	-	4M
+L	u198	+	u504	+	4M
+L	u198	-	u235	+	4M
+L	u198	-	u236	+	4M
+L	u198	-	u237	+	4M
+L	u199	+	u49	+	4M
+L	u199	+	u52	+	4M
+L	u199	-	u408	+	4M
+L	u199	-	u409	+	4M
+L	u199	-	u410	+	4M
+L	u200	+	u195	+	4M
+L	u200	+	u408	+	4M
+L	u200	+	u409	+	4M
+L	u200	+	u410	+	4M
+L	u200	-	u257	+	4M
+L	u200	-	u268	+	4M
+L	u200	-	u270	+	4M
+L	u201	+	u195	+	4M
+L	u201	+	u408	+	4M
+L	u201	+	u409	+	4M
+L	u201	+	u410	+	4M
+L	u202	+	u15	+	4M
+L	u202	+	u43	+	4M
+L	u202	+	u44	+	4M
+L	u202	+	u45	+	4M
+L	u202	-	u202	+	4M
+L	u203	+	u15	+	4M
+L	u203	+	u43	+	4M
+L	u203	+	u44	+	4M
+L	u203	+	u45	+	4M
+L	u204	+	u207	-	4M
+L	u204	+	u208	-	4M
+L	u204	+	u209	+	4M
+L	u205	+	u196	+	4M
+L	u205	+	u232	+	4M
+L	u205	+	u233	+	4M
+L	u205	+	u234	+	4M
+L	u206	+	u206	-	4M
+L	u206	+	u230	-	4M
+L	u206	+	u380	+	4M
+L	u206	+	u473	-	4M
+L	u207	+	u231	-	4M
+L	u207	+	u382	+	4M
+L	u207	+	u407	+	4M
+L	u208	+	u231	-	4M
+L	u208	+	u382	+	4M
+L	u208	+	u407	+	4M
+L	u208	-	u257	+	4M
+L	u208	-	u268	+	4M
+L	u208	-	u270	+	4M
+L	u209	+	u49	+	4M
+L	u209	+	u52	+	4M
+L	u209	-	u382	+	4M
+L	u209	-	u407	+	4M
+L	u210	+	u21	+	4M
+L	u211	+	u244	-	4M
+L	u211	+	u298	+	4M
+L	u211	+	u356	+	4M
+L	u211	+	u364	+	4M
+L	u212	+	u255	+	4M
+L	u212	+	u323	+	4M
+L	u212	+	u340	+	4M
+L	u212	+	u389	+	4M
+L	u213	+	u210	+	4M
+L	u213	+	u211	+	4M
+L	u213	+	u212	+	4M
+L	u213	+	u213	+	4M
+L	u214	+	u37	+	4M
+L	u214	+	u229	+	4M
+L	u214	+	u230	+	4M
+L	u214	+	u231	+	4M
+L	u215	+	u37	+	4M
+L	u215	+	u229	+	4M
+L	u215	+	u230	+	4M
+L	u215	+	u231	+	4M
+L	u216	+	u37	+	4M
+L	u216	+	u229	+	4M
+L	u216	+	u230	+	4M
+L	u216	+	u231	+	4M
+L	u217	+	u156	+	4M
+L	u217	+	u214	+	4M
+L	u217	+	u405	+	4M
+L	u217	+	u406	+	4M
+L	u217	-	u223	+	4M
+L	u218	+	u156	+	4M
+L	u218	+	u214	+	4M
+L	u218	+	u405	+	4M
+L	u218	+	u406	+	4M
+L	u219	+	u156	+	4M
+L	u219	+	u214	+	4M
+L	u219	+	u405	+	4M
+L	u219	+	u406	+	4M
+L	u220	+	u111	+	4M
+L	u220	+	u217	+	4M
+L	u220	+	u360	+	4M
+L	u220	-	u224	+	4M
+L	u221	+	u111	+	4M
+L	u221	+	u217	+	4M
+L	u221	+	u360	+	4M
+L	u221	-	u283	+	4M
+L	u221	-	u285	+	4M
+L	u222	+	u111	+	4M
+L	u222	+	u217	+	4M
+L	u222	+	u360	+	4M
+L	u222	-	u256	+	4M
+L	u222	-	u322	+	4M
+L	u222	-	u447	+	4M
+L	u223	+	u259	+	4M
+L	u223	+	u301	+	4M
+L	u223	+	u387	+	4M
+L	u223	+	u388	+	4M
+L	u223	-	u360	+	4M
+L	u224	+	u22	+	4M
+L	u224	+	u202	+	4M
+L	u224	+	u224	-	4M
+L	u224	+	u429	-	4M
+L	u224	-	u386	+	4M
+L	u224	-	u404	+	4M
+L	u225	+	u220	+	4M
+L	u225	+	u282	-	4M
+L	u225	+	u386	+	4M
+L	u225	+	u404	+	4M
+L	u226	+	u167	+	4M
+L	u226	+	u168	+	4M
+L	u226	+	u169	+	4M
+L	u226	+	u170	+	4M
+L	u227	+	u227	-	4M
+L	u227	+	u405	-	4M
+L	u227	+	u460	-	4M
+L	u228	+	u23	+	4M
+L	u228	+	u203	+	4M
+L	u228	+	u225	+	4M
+L	u228	+	u428	+	4M
+L	u229	+	u196	+	4M
+L	u229	+	u232	+	4M
+L	u229	+	u233	+	4M
+L	u229	+	u234	+	4M
+L	u230	+	u230	-	4M
+L	u230	+	u380	+	4M
+L	u230	+	u473	-	4M
+L	u231	+	u209	+	4M
+L	u232	+	u311	+	4M
+L	u232	+	u365	-	4M
+L	u232	+	u450	-	4M
+L	u232	+	u453	+	4M
+L	u233	+	u338	+	4M
+L	u233	+	u448	+	4M
+L	u233	+	u461	+	4M
+L	u233	+	u462	+	4M
+L	u234	+	u161	+	4M
+L	u234	+	u345	+	4M
+L	u234	+	u485	+	4M
+L	u234	+	u506	+	4M
+L	u235	+	u73	+	4M
+L	u235	+	u397	+	4M
+L	u235	+	u416	+	4M
+L	u235	+	u470	+	4M
+L	u236	+	u250	+	4M
+L	u236	+	u392	-	4M
+L	u236	+	u393	+	4M
+L	u236	+	u394	+	4M
+L	u237	+	u62	+	4M
+L	u237	+	u122	+	4M
+L	u237	+	u123	+	4M
+L	u237	+	u124	+	4M
+L	u238	+	u61	+	4M
+L	u238	+	u334	+	4M
+L	u238	+	u335	+	4M
+L	u238	+	u336	+	4M
+L	u239	-	u251	+	4M
+L	u239	-	u420	+	4M
+L	u239	-	u479	+	4M
+L	u240	+	u51	+	4M
+L	u240	+	u243	+	4M
+L	u240	+	u244	+	4M
+L	u240	+	u245	+	4M
+L	u241	+	u377	+	4M
+L	u241	+	u383	+	4M
+L	u241	+	u468	+	4M
+L	u241	+	u495	+	4M
+L	u242	+	u138	+	4M
+L	u242	+	u139	+	4M
+L	u242	+	u140	+	4M
+L	u242	+	u141	+	4M
+L	u243	+	u246	-	4M
+L	u243	+	u247	-	4M
+L	u243	+	u248	-	4M
+L	u243	+	u249	-	4M
+L	u244	+	u300	-	4M
+L	u244	+	u301	-	4M
+L	u245	+	u221	+	4M
+L	u245	+	u280	-	4M
+L	u245	+	u358	+	4M
+L	u245	+	u359	+	4M
+L	u246	+	u299	+	4M
+L	u246	+	u357	+	4M
+L	u246	+	u396	+	4M
+L	u247	+	u299	+	4M
+L	u247	+	u357	+	4M
+L	u247	+	u396	+	4M
+L	u247	-	u320	+	4M
+L	u248	+	u299	+	4M
+L	u248	+	u357	+	4M
+L	u248	+	u396	+	4M
+L	u249	+	u299	+	4M
+L	u249	+	u357	+	4M
+L	u249	+	u396	+	4M
+L	u250	+	u109	+	4M
+L	u250	+	u246	+	4M
+L	u250	+	u304	+	4M
+L	u250	+	u395	+	4M
+L	u251	+	u109	+	4M
+L	u251	+	u246	+	4M
+L	u251	+	u304	+	4M
+L	u251	+	u395	+	4M
+L	u251	-	u411	+	4M
+L	u251	-	u441	+	4M
+L	u252	+	u109	+	4M
+L	u252	+	u246	+	4M
+L	u252	+	u304	+	4M
+L	u252	+	u395	+	4M
+L	u252	-	u430	+	4M
+L	u253	+	u250	+	4M
+L	u253	+	u392	-	4M
+L	u253	+	u393	+	4M
+L	u253	+	u394	+	4M
+L	u254	+	u250	+	4M
+L	u254	+	u392	-	4M
+L	u254	+	u393	+	4M
+L	u254	+	u394	+	4M
+L	u255	+	u193	+	4M
+L	u255	+	u253	+	4M
+L	u255	+	u390	+	4M
+L	u255	+	u391	+	4M
+L	u256	+	u193	+	4M
+L	u256	+	u253	+	4M
+L	u256	+	u390	+	4M
+L	u256	+	u391	+	4M
+L	u256	-	u385	+	4M
+L	u256	-	u486	+	4M
+L	u257	+	u193	+	4M
+L	u257	+	u253	+	4M
+L	u257	+	u390	+	4M
+L	u257	+	u391	+	4M
+L	u258	+	u193	+	4M
+L	u258	+	u253	+	4M
+L	u258	+	u390	+	4M
+L	u258	+	u391	+	4M
+L	u259	+	u255	+	4M
+L	u259	+	u323	+	4M
+L	u259	+	u340	+	4M
+L	u259	+	u389	+	4M
+L	u259	-	u261	+	4M
+L	u259	-	u263	+	4M
+L	u260	+	u255	+	4M
+L	u260	+	u323	+	4M
+L	u260	+	u340	+	4M
+L	u260	+	u389	+	4M
+L	u261	+	u152	+	4M
+L	u261	+	u179	+	4M
+L	u261	+	u264	+	4M
+L	u261	+	u265	+	4M
+L	u261	-	u301	+	4M
+L	u261	-	u387	+	4M
+L	u261	-	u388	+	4M
+L	u262	+	u259	+	4M
+L	u262	+	u301	+	4M
+L	u262	+	u387	+	4M
+L	u262	+	u388	+	4M
+L	u263	+	u488	+	4M
+L	u263	+	u502	+	4M
+L	u263	+	u507	+	4M
+L	u263	-	u301	+	4M
+L	u263	-	u387	+	4M
+L	u263	-	u388	+	4M
+L	u264	+	u32	+	4M
+L	u264	+	u33	+	4M
+L	u264	+	u35	+	4M
+L	u265	+	u50	+	4M
+L	u265	+	u284	+	4M
+L	u265	+	u364	-	4M
+L	u265	+	u396	-	4M
+L	u266	+	u112	+	4M
+L	u266	+	u218	+	4M
+L	u266	+	u226	+	4M
+L	u266	-	u381	+	4M
+L	u267	+	u487	+	4M
+L	u267	+	u503	+	4M
+L	u267	+	u508	+	4M
+L	u267	-	u381	+	4M
+L	u268	+	u159	+	4M
+L	u268	+	u271	+	4M
+L	u268	+	u272	+	4M
+L	u268	+	u273	+	4M
+L	u269	+	u13	+	4M
+L	u269	+	u47	+	4M
+L	u269	+	u200	+	4M
+L	u269	+	u208	+	4M
+L	u270	+	u310	+	4M
+L	u270	+	u366	-	4M
+L	u270	+	u451	+	4M
+L	u270	+	u482	+	4M
+L	u272	+	u108	+	4M
+L	u272	+	u247	+	4M
+L	u272	+	u305	+	4M
+L	u272	+	u490	+	4M
+L	u273	+	u367	+	4M
+L	u273	+	u401	+	4M
+L	u273	+	u464	+	4M
+L	u273	+	u477	+	4M
+L	u274	+	u175	+	4M
+L	u274	+	u308	+	4M
+L	u274	+	u374	+	4M
+L	u274	+	u375	+	4M
+L	u274	-	u274	+	4M
+L	u274	-	u437	+	4M
+L	u275	+	u77	+	4M
+L	u275	+	u133	+	4M
+L	u275	+	u422	+	4M
+L	u275	+	u475	+	4M
+L	u275	-	u308	+	4M
+L	u275	-	u374	+	4M
+L	u275	-	u375	+	4M
+L	u276	+	u286	+	4M
+L	u276	+	u287	+	4M
+L	u276	+	u288	+	4M
+L	u276	+	u289	+	4M
+L	u276	-	u308	+	4M
+L	u276	-	u374	+	4M
+L	u276	-	u375	+	4M
+L	u277	+	u262	+	4M
+L	u277	+	u280	+	4M
+L	u277	+	u281	+	4M
+L	u277	+	u282	+	4M
+L	u278	+	u162	+	4M
+L	u278	+	u312	-	4M
+L	u278	+	u317	+	4M
+L	u278	+	u318	+	4M
+L	u279	+	u412	-	4M
+L	u279	+	u414	-	4M
+L	u279	+	u491	+	4M
+L	u279	+	u511	-	4M
+L	u280	+	u283	+	4M
+L	u280	+	u284	-	4M
+L	u280	+	u285	+	4M
+L	u281	+	u256	+	4M
+L	u281	+	u322	+	4M
+L	u281	+	u341	-	4M
+L	u281	+	u447	+	4M
+L	u282	+	u42	+	4M
+L	u282	+	u224	+	4M
+L	u283	+	u53	+	4M
+L	u283	+	u54	+	4M
+L	u283	+	u55	+	4M
+L	u283	-	u358	+	4M
+L	u283	-	u359	+	4M
+L	u284	+	u221	+	4M
+L	u284	+	u358	+	4M
+L	u284	+	u359	+	4M
+L	u285	+	u294	-	4M
+L	u285	+	u348	+	4M
+L	u285	+	u365	+	4M
+L	u285	+	u366	+	4M
+L	u285	-	u358	+	4M
+L	u285	-	u359	+	4M
+L	u286	+	u290	+	4M
+L	u286	+	u291	+	4M
+L	u286	+	u292	+	4M
+L	u286	+	u293	+	4M
+L	u287	+	u306	-	4M
+L	u287	+	u307	-	4M
+L	u287	+	u308	-	4M
+L	u288	+	u107	+	4M
+L	u288	+	u248	+	4M
+L	u288	+	u303	+	4M
+L	u288	+	u492	+	4M
+L	u289	+	u157	+	4M
+L	u289	+	u216	+	4M
+L	u289	+	u459	+	4M
+L	u289	+	u460	+	4M
+L	u290	+	u294	+	4M
+L	u290	+	u295	+	4M
+L	u290	+	u296	+	4M
+L	u290	+	u297	+	4M
+L	u291	+	u194	+	4M
+L	u291	+	u254	+	4M
+L	u291	+	u425	+	4M
+L	u291	+	u466	+	4M
+L	u292	+	u160	+	4M
+L	u292	+	u171	+	4M
+L	u292	+	u172	+	4M
+L	u292	+	u173	+	4M
+L	u293	+	u337	+	4M
+L	u293	+	u449	+	4M
+L	u293	+	u493	+	4M
+L	u293	+	u494	-	4M
+L	u294	+	u298	-	4M
+L	u294	+	u299	-	4M
+L	u295	+	u68	+	4M
+L	u295	+	u149	+	4M
+L	u295	+	u183	+	4M
+L	u295	+	u511	+	4M
+L	u296	+	u176	+	4M
+L	u296	+	u306	+	4M
+L	u296	+	u349	+	4M
+L	u296	+	u350	+	4M
+L	u297	+	u376	+	4M
+L	u297	+	u384	+	4M
+L	u297	+	u469	-	4M
+L	u297	+	u501	+	4M
+L	u298	+	u348	+	4M
+L	u298	+	u365	+	4M
+L	u298	+	u366	+	4M
+L	u299	+	u348	+	4M
+L	u299	+	u365	+	4M
+L	u299	+	u366	+	4M
+L	u300	+	u298	+	4M
+L	u300	+	u356	+	4M
+L	u300	+	u364	+	4M
+L	u301	+	u298	+	4M
+L	u301	+	u356	+	4M
+L	u301	+	u364	+	4M
+L	u302	+	u260	+	4M
+L	u302	+	u300	+	4M
+L	u302	+	u362	+	4M
+L	u302	+	u363	+	4M
+L	u303	+	u260	+	4M
+L	u303	+	u300	+	4M
+L	u303	+	u362	+	4M
+L	u303	+	u363	+	4M
+L	u304	+	u260	+	4M
+L	u304	+	u300	+	4M
+L	u304	+	u362	+	4M
+L	u304	+	u363	+	4M
+L	u305	+	u260	+	4M
+L	u305	+	u300	+	4M
+L	u305	+	u362	+	4M
+L	u305	+	u363	+	4M
+L	u305	-	u320	+	4M
+L	u306	+	u351	+	4M
+L	u306	+	u352	+	4M
+L	u306	+	u353	+	4M
+L	u307	+	u351	+	4M
+L	u307	+	u352	+	4M
+L	u307	+	u353	+	4M
+L	u308	+	u351	+	4M
+L	u308	+	u352	+	4M
+L	u308	+	u353	+	4M
+L	u309	+	u176	+	4M
+L	u309	+	u306	+	4M
+L	u309	+	u349	+	4M
+L	u309	+	u350	+	4M
+L	u309	-	u312	+	4M
+L	u309	-	u313	+	4M
+L	u309	-	u314	+	4M
+L	u310	+	u176	+	4M
+L	u310	+	u306	+	4M
+L	u310	+	u349	+	4M
+L	u310	+	u350	+	4M
+L	u311	+	u176	+	4M
+L	u311	+	u306	+	4M
+L	u311	+	u349	+	4M
+L	u311	+	u350	+	4M
+L	u311	-	u498	+	4M
+L	u311	-	u499	+	4M
+L	u312	+	u315	-	4M
+L	u312	+	u316	-	4M
+L	u312	-	u347	+	4M
+L	u313	+	u150	+	4M
+L	u313	+	u178	+	4M
+L	u313	+	u379	+	4M
+L	u313	+	u452	+	4M
+L	u313	-	u347	+	4M
+L	u314	+	u438	+	4M
+L	u314	+	u439	+	4M
+L	u314	+	u440	+	4M
+L	u314	-	u347	+	4M
+L	u315	+	u162	+	4M
+L	u315	+	u317	+	4M
+L	u315	+	u318	+	4M
+L	u315	-	u417	+	4M
+L	u315	-	u433	+	4M
+L	u316	+	u162	+	4M
+L	u316	+	u317	+	4M
+L	u316	+	u318	+	4M
+L	u316	-	u327	+	4M
+L	u316	-	u494	+	4M
+L	u317	+	u339	+	4M
+L	u317	+	u443	+	4M
+L	u317	+	u444	+	4M
+L	u317	+	u445	+	4M
+L	u318	+	u118	+	4M
+L	u318	+	u119	+	4M
+L	u318	+	u120	+	4M
+L	u318	+	u121	+	4M
+L	u319	+	u164	+	4M
+L	u320	+	u164	+	4M
+L	u320	-	u490	+	4M
+L	u321	+	u164	+	4M
+L	u321	-	u367	+	4M
+L	u321	-	u401	+	4M
+L	u321	-	u464	+	4M
+L	u321	-	u477	+	4M
+L	u322	+	u159	+	4M
+L	u322	+	u271	+	4M
+L	u322	+	u272	+	4M
+L	u322	+	u273	+	4M
+L	u322	-	u385	+	4M
+L	u322	-	u486	+	4M
+L	u323	+	u159	+	4M
+L	u323	+	u271	+	4M
+L	u323	+	u272	+	4M
+L	u323	+	u273	+	4M
+L	u324	+	u159	+	4M
+L	u324	+	u271	+	4M
+L	u324	+	u272	+	4M
+L	u324	+	u273	+	4M
+L	u325	+	u269	+	4M
+L	u325	+	u340	-	4M
+L	u325	+	u341	+	4M
+L	u325	+	u342	-	4M
+L	u325	-	u330	+	4M
+L	u326	+	u269	+	4M
+L	u326	+	u340	-	4M
+L	u326	+	u341	+	4M
+L	u326	+	u342	-	4M
+L	u326	-	u326	+	4M
+L	u327	+	u269	+	4M
+L	u327	+	u340	-	4M
+L	u327	+	u341	+	4M
+L	u327	+	u342	-	4M
+L	u327	-	u373	+	4M
+L	u328	+	u269	+	4M
+L	u328	+	u340	-	4M
+L	u328	+	u341	+	4M
+L	u328	+	u342	-	4M
+L	u328	-	u419	+	4M
+L	u328	-	u434	+	4M
+L	u329	+	u325	+	4M
+L	u329	+	u337	-	4M
+L	u329	+	u338	-	4M
+L	u329	+	u339	-	4M
+L	u330	+	u351	-	4M
+L	u330	+	u371	+	4M
+L	u330	+	u454	+	4M
+L	u330	+	u467	+	4M
+L	u331	+	u61	+	4M
+L	u331	+	u334	+	4M
+L	u331	+	u335	+	4M
+L	u331	+	u336	+	4M
+L	u331	-	u431	+	4M
+L	u332	+	u61	+	4M
+L	u332	+	u334	+	4M
+L	u332	+	u335	+	4M
+L	u332	+	u336	+	4M
+L	u333	+	u61	+	4M
+L	u333	+	u334	+	4M
+L	u333	+	u335	+	4M
+L	u333	+	u336	+	4M
+L	u334	+	u315	+	4M
+L	u334	+	u372	+	4M
+L	u334	+	u442	-	4M
+L	u335	+	u328	+	4M
+L	u335	+	u445	-	4M
+L	u335	+	u461	-	4M
+L	u335	+	u493	-	4M
+L	u336	+	u336	-	4M
+L	u336	+	u418	+	4M
+L	u336	+	u435	+	4M
+L	u337	+	u58	+	4M
+L	u337	+	u131	+	4M
+L	u337	+	u330	+	4M
+L	u338	+	u58	+	4M
+L	u338	+	u131	+	4M
+L	u338	+	u330	+	4M
+L	u338	-	u496	+	4M
+L	u338	-	u497	+	4M
+L	u339	+	u58	+	4M
+L	u339	+	u131	+	4M
+L	u339	+	u330	+	4M
+L	u339	-	u500	+	4M
+L	u341	+	u222	+	4M
+L	u341	+	u385	+	4M
+L	u341	+	u486	+	4M
+L	u343	+	u84	+	4M
+L	u343	+	u392	+	4M
+L	u343	+	u480	+	4M
+L	u343	+	u505	+	4M
+L	u344	+	u142	+	4M
+L	u344	+	u143	+	4M
+L	u344	+	u144	+	4M
+L	u344	+	u145	+	4M
+L	u346	+	u312	+	4M
+L	u346	+	u313	+	4M
+L	u346	+	u314	+	4M
+L	u346	-	u376	+	4M
+L	u346	-	u384	+	4M
+L	u346	-	u501	+	4M
+L	u347	+	u68	+	4M
+L	u347	+	u149	+	4M
+L	u347	+	u183	+	4M
+L	u347	+	u511	+	4M
+L	u348	+	u312	+	4M
+L	u348	+	u313	+	4M
+L	u348	+	u314	+	4M
+L	u349	+	u84	+	4M
+L	u349	+	u392	+	4M
+L	u349	+	u480	+	4M
+L	u349	+	u505	+	4M
+L	u350	+	u142	+	4M
+L	u350	+	u143	+	4M
+L	u350	+	u144	+	4M
+L	u350	+	u145	+	4M
+L	u351	+	u129	+	4M
+L	u351	+	u457	-	4M
+L	u352	+	u352	-	4M
+L	u352	+	u369	+	4M
+L	u352	+	u456	+	4M
+L	u352	+	u465	+	4M
+L	u353	+	u423	-	4M
+L	u353	+	u472	+	4M
+L	u354	+	u286	+	4M
+L	u354	+	u287	+	4M
+L	u354	+	u288	+	4M
+L	u354	+	u289	+	4M
+L	u355	+	u286	+	4M
+L	u355	+	u287	+	4M
+L	u355	+	u288	+	4M
+L	u355	+	u289	+	4M
+L	u356	+	u53	+	4M
+L	u356	+	u54	+	4M
+L	u356	+	u55	+	4M
+L	u357	+	u53	+	4M
+L	u357	+	u54	+	4M
+L	u357	+	u55	+	4M
+L	u358	+	u152	+	4M
+L	u358	+	u179	+	4M
+L	u358	+	u264	+	4M
+L	u358	+	u265	+	4M
+L	u359	+	u488	+	4M
+L	u359	+	u502	+	4M
+L	u359	+	u507	+	4M
+L	u360	+	u167	+	4M
+L	u360	+	u168	+	4M
+L	u360	+	u169	+	4M
+L	u360	+	u170	+	4M
+L	u361	+	u258	+	4M
+L	u361	+	u324	+	4M
+L	u361	+	u342	+	4M
+L	u361	+	u481	+	4M
+L	u362	+	u21	+	4M
+L	u363	+	u210	+	4M
+L	u363	+	u211	+	4M
+L	u363	+	u212	+	4M
+L	u363	+	u213	+	4M
+L	u364	+	u413	-	4M
+L	u364	+	u452	-	4M
+L	u365	+	u408	-	4M
+L	u365	+	u498	+	4M
+L	u365	+	u499	+	4M
+L	u366	+	u389	-	4M
+L	u366	+	u447	-	4M
+L	u366	+	u481	-	4M
+L	u367	+	u294	+	4M
+L	u367	+	u295	+	4M
+L	u367	+	u296	+	4M
+L	u367	+	u297	+	4M
+L	u368	+	u294	+	4M
+L	u368	+	u295	+	4M
+L	u368	+	u296	+	4M
+L	u368	+	u297	+	4M
+L	u369	+	u290	+	4M
+L	u369	+	u291	+	4M
+L	u369	+	u292	+	4M
+L	u369	+	u293	+	4M
+L	u369	-	u369	+	4M
+L	u369	-	u456	+	4M
+L	u369	-	u465	+	4M
+L	u370	+	u290	+	4M
+L	u370	+	u291	+	4M
+L	u370	+	u292	+	4M
+L	u370	+	u293	+	4M
+L	u370	-	u472	+	4M
+L	u371	+	u290	+	4M
+L	u371	+	u291	+	4M
+L	u371	+	u292	+	4M
+L	u371	+	u293	+	4M
+L	u372	+	u262	+	4M
+L	u372	+	u280	+	4M
+L	u372	+	u281	+	4M
+L	u372	+	u282	+	4M
+L	u372	-	u417	+	4M
+L	u372	-	u433	+	4M
+L	u373	+	u262	+	4M
+L	u373	+	u280	+	4M
+L	u373	+	u281	+	4M
+L	u373	+	u282	+	4M
+L	u373	-	u494	+	4M
+L	u374	+	u142	+	4M
+L	u374	+	u143	+	4M
+L	u374	+	u144	+	4M
+L	u374	+	u145	+	4M
+L	u375	+	u84	+	4M
+L	u375	+	u392	+	4M
+L	u375	+	u480	+	4M
+L	u375	+	u505	+	4M
+L	u376	+	u14	+	4M
+L	u376	-	u450	+	4M
+L	u377	+	u14	+	4M
+L	u378	+	u180	+	4M
+L	u378	+	u181	+	4M
+L	u379	+	u32	+	4M
+L	u379	+	u33	+	4M
+L	u379	+	u35	+	4M
+L	u380	+	u101	+	4M
+L	u380	+	u153	+	4M
+L	u380	+	u266	+	4M
+L	u380	+	u267	+	4M
+L	u380	-	u380	+	4M
+L	u381	+	u196	+	4M
+L	u381	+	u232	+	4M
+L	u381	+	u233	+	4M
+L	u381	+	u234	+	4M
+L	u382	+	u101	+	4M
+L	u382	+	u153	+	4M
+L	u382	+	u266	+	4M
+L	u382	+	u267	+	4M
+L	u383	+	u38	+	4M
+L	u384	+	u38	+	4M
+L	u384	-	u450	+	4M
+L	u385	+	u152	+	4M
+L	u385	+	u179	+	4M
+L	u385	+	u264	+	4M
+L	u385	+	u265	+	4M
+L	u385	-	u447	+	4M
+L	u386	+	u152	+	4M
+L	u386	+	u179	+	4M
+L	u386	+	u264	+	4M
+L	u386	+	u265	+	4M
+L	u387	+	u21	+	4M
+L	u388	+	u210	+	4M
+L	u388	+	u211	+	4M
+L	u388	+	u212	+	4M
+L	u388	+	u213	+	4M
+L	u389	+	u310	+	4M
+L	u389	+	u451	+	4M
+L	u389	+	u482	+	4M
+L	u390	+	u73	+	4M
+L	u390	+	u397	+	4M
+L	u390	+	u416	+	4M
+L	u390	+	u470	+	4M
+L	u391	+	u62	+	4M
+L	u391	+	u122	+	4M
+L	u391	+	u123	+	4M
+L	u391	+	u124	+	4M
+L	u393	+	u86	+	4M
+L	u393	+	u87	+	4M
+L	u393	+	u88	+	4M
+L	u393	+	u89	+	4M
+L	u394	+	u368	+	4M
+L	u394	+	u400	+	4M
+L	u394	+	u463	+	4M
+L	u394	+	u476	+	4M
+L	u395	+	u258	+	4M
+L	u395	+	u324	+	4M
+L	u395	+	u342	+	4M
+L	u395	+	u481	+	4M
+L	u396	+	u413	-	4M
+L	u396	+	u452	-	4M
+L	u397	+	u51	+	4M
+L	u397	+	u243	+	4M
+L	u397	+	u244	+	4M
+L	u397	+	u245	+	4M
+L	u398	+	u51	+	4M
+L	u398	+	u243	+	4M
+L	u398	+	u244	+	4M
+L	u398	+	u245	+	4M
+L	u398	-	u432	+	4M
+L	u399	+	u196	+	4M
+L	u399	+	u232	+	4M
+L	u399	+	u233	+	4M
+L	u399	+	u234	+	4M
+L	u399	-	u399	+	4M
+L	u399	-	u473	+	4M
+L	u400	+	u160	+	4M
+L	u400	+	u171	+	4M
+L	u400	+	u172	+	4M
+L	u400	+	u173	+	4M
+L	u401	+	u160	+	4M
+L	u401	+	u171	+	4M
+L	u401	+	u172	+	4M
+L	u401	+	u173	+	4M
+L	u402	+	u167	+	4M
+L	u402	+	u168	+	4M
+L	u402	+	u169	+	4M
+L	u402	+	u170	+	4M
+L	u403	+	u112	+	4M
+L	u403	+	u218	+	4M
+L	u403	+	u226	+	4M
+L	u403	-	u403	+	4M
+L	u404	+	u488	+	4M
+L	u404	+	u502	+	4M
+L	u404	+	u507	+	4M
+L	u405	+	u405	-	4M
+L	u405	+	u460	-	4M
+L	u406	+	u23	+	4M
+L	u406	+	u203	+	4M
+L	u406	+	u225	+	4M
+L	u406	+	u428	+	4M
+L	u407	+	u39	+	4M
+L	u407	+	u399	+	4M
+L	u407	+	u407	-	4M
+L	u407	+	u473	+	4M
+L	u408	+	u311	+	4M
+L	u408	+	u450	-	4M
+L	u408	+	u453	+	4M
+L	u409	+	u338	+	4M
+L	u409	+	u448	+	4M
+L	u409	+	u461	+	4M
+L	u409	+	u462	+	4M
+L	u410	+	u161	+	4M
+L	u410	+	u345	+	4M
+L	u410	+	u485	+	4M
+L	u410	+	u506	+	4M
+L	u411	-	u420	+	4M
+L	u411	-	u479	+	4M
+L	u412	+	u100	+	4M
+L	u412	+	u442	+	4M
+L	u412	+	u446	+	4M
+L	u413	+	u50	+	4M
+L	u413	+	u284	+	4M
+L	u414	+	u100	+	4M
+L	u414	+	u442	+	4M
+L	u414	+	u446	+	4M
+L	u415	+	u138	+	4M
+L	u415	+	u139	+	4M
+L	u415	+	u140	+	4M
+L	u415	+	u141	+	4M
+L	u415	-	u432	+	4M
+L	u416	+	u138	+	4M
+L	u416	+	u139	+	4M
+L	u416	+	u140	+	4M
+L	u416	+	u141	+	4M
+L	u417	+	u80	+	4M
+L	u417	+	u127	+	4M
+L	u417	+	u134	+	4M
+L	u418	+	u80	+	4M
+L	u418	+	u127	+	4M
+L	u418	+	u134	+	4M
+L	u418	-	u418	+	4M
+L	u418	-	u435	+	4M
+L	u419	+	u80	+	4M
+L	u419	+	u127	+	4M
+L	u419	+	u134	+	4M
+L	u420	+	u86	+	4M
+L	u420	+	u87	+	4M
+L	u420	+	u88	+	4M
+L	u420	+	u89	+	4M
+L	u420	-	u441	+	4M
+L	u421	+	u86	+	4M
+L	u421	+	u87	+	4M
+L	u421	+	u88	+	4M
+L	u421	+	u89	+	4M
+L	u421	-	u430	+	4M
+L	u422	+	u82	+	4M
+L	u422	+	u83	+	4M
+L	u422	+	u85	+	4M
+L	u423	+	u370	+	4M
+L	u423	+	u455	+	4M
+L	u423	+	u458	+	4M
+L	u424	+	u57	+	4M
+L	u424	+	u132	+	4M
+L	u424	+	u424	-	4M
+L	u424	+	u457	+	4M
+L	u425	+	u62	+	4M
+L	u425	+	u122	+	4M
+L	u425	+	u123	+	4M
+L	u425	+	u124	+	4M
+L	u426	+	u118	+	4M
+L	u426	+	u119	+	4M
+L	u426	+	u120	+	4M
+L	u426	+	u121	+	4M
+L	u426	-	u438	+	4M
+L	u426	-	u439	+	4M
+L	u426	-	u440	+	4M
+L	u427	+	u150	+	4M
+L	u427	+	u178	+	4M
+L	u427	+	u379	+	4M
+L	u427	+	u452	+	4M
+L	u429	+	u22	+	4M
+L	u429	+	u202	+	4M
+L	u429	+	u429	-	4M
+L	u430	+	u67	+	4M
+L	u430	+	u70	+	4M
+L	u430	-	u478	+	4M
+L	u431	+	u67	+	4M
+L	u431	+	u70	+	4M
+L	u432	+	u67	+	4M
+L	u432	+	u70	+	4M
+L	u432	-	u471	+	4M
+L	u433	+	u63	+	4M
+L	u433	+	u64	+	4M
+L	u433	+	u65	+	4M
+L	u433	+	u66	+	4M
+L	u434	+	u63	+	4M
+L	u434	+	u64	+	4M
+L	u434	+	u65	+	4M
+L	u434	+	u66	+	4M
+L	u435	+	u63	+	4M
+L	u435	+	u64	+	4M
+L	u435	+	u65	+	4M
+L	u435	+	u66	+	4M
+L	u435	-	u435	+	4M
+L	u436	+	u77	+	4M
+L	u436	+	u133	+	4M
+L	u436	+	u422	+	4M
+L	u436	+	u475	+	4M
+L	u437	-	u437	+	4M
+L	u438	+	u186	+	4M
+L	u438	+	u191	+	4M
+L	u438	+	u331	+	4M
+L	u438	+	u441	-	4M
+L	u438	-	u489	+	4M
+L	u439	+	u74	+	4M
+L	u439	+	u398	+	4M
+L	u439	+	u415	+	4M
+L	u439	+	u471	+	4M
+L	u439	-	u489	+	4M
+L	u440	+	u252	+	4M
+L	u440	+	u421	+	4M
+L	u440	+	u478	+	4M
+L	u440	+	u505	-	4M
+L	u440	-	u489	+	4M
+L	u441	+	u431	+	4M
+L	u441	+	u502	-	4M
+L	u441	+	u503	-	4M
+L	u441	-	u479	+	4M
+L	u442	+	u417	+	4M
+L	u442	+	u433	+	4M
+L	u442	-	u491	+	4M
+L	u443	+	u316	+	4M
+L	u443	+	u373	+	4M
+L	u443	+	u446	-	4M
+L	u443	-	u500	+	4M
+L	u444	+	u326	+	4M
+L	u444	+	u444	-	4M
+L	u444	+	u448	-	4M
+L	u444	+	u449	-	4M
+L	u444	-	u500	+	4M
+L	u445	+	u419	+	4M
+L	u445	+	u434	+	4M
+L	u445	-	u500	+	4M
+L	u446	+	u327	+	4M
+L	u446	+	u462	-	4M
+L	u446	+	u494	+	4M
+L	u446	-	u491	+	4M
+L	u447	+	u310	+	4M
+L	u447	+	u451	+	4M
+L	u447	+	u482	+	4M
+L	u447	-	u486	+	4M
+L	u448	+	u326	+	4M
+L	u448	+	u448	-	4M
+L	u448	+	u449	-	4M
+L	u448	-	u496	+	4M
+L	u448	-	u497	+	4M
+L	u449	+	u326	+	4M
+L	u449	+	u449	-	4M
+L	u450	+	u498	+	4M
+L	u450	+	u499	+	4M
+L	u450	-	u501	+	4M
+L	u451	+	u376	+	4M
+L	u451	+	u384	+	4M
+L	u451	+	u469	-	4M
+L	u451	+	u501	+	4M
+L	u452	+	u50	+	4M
+L	u452	+	u284	+	4M
+L	u453	+	u68	+	4M
+L	u453	+	u149	+	4M
+L	u453	+	u183	+	4M
+L	u453	+	u511	+	4M
+L	u453	-	u498	+	4M
+L	u453	-	u499	+	4M
+L	u454	+	u107	+	4M
+L	u454	+	u248	+	4M
+L	u454	+	u303	+	4M
+L	u454	+	u492	+	4M
+L	u455	+	u107	+	4M
+L	u455	+	u248	+	4M
+L	u455	+	u303	+	4M
+L	u455	+	u492	+	4M
+L	u455	-	u472	+	4M
+L	u456	+	u107	+	4M
+L	u456	+	u248	+	4M
+L	u456	+	u303	+	4M
+L	u456	+	u492	+	4M
+L	u456	-	u456	+	4M
+L	u456	-	u465	+	4M
+L	u457	+	u371	+	4M
+L	u457	+	u454	+	4M
+L	u457	+	u467	+	4M
+L	u457	-	u457	+	4M
+L	u458	+	u157	+	4M
+L	u458	+	u216	+	4M
+L	u458	+	u459	+	4M
+L	u458	+	u460	+	4M
+L	u458	-	u472	+	4M
+L	u459	+	u23	+	4M
+L	u459	+	u203	+	4M
+L	u459	+	u225	+	4M
+L	u459	+	u428	+	4M
+L	u460	+	u460	-	4M
+L	u461	+	u419	+	4M
+L	u461	+	u434	+	4M
+L	u461	-	u496	+	4M
+L	u461	-	u497	+	4M
+L	u462	+	u316	+	4M
+L	u462	+	u373	+	4M
+L	u462	-	u496	+	4M
+L	u462	-	u497	+	4M
+L	u463	+	u194	+	4M
+L	u463	+	u254	+	4M
+L	u463	+	u425	+	4M
+L	u463	+	u466	+	4M
+L	u464	+	u194	+	4M
+L	u464	+	u254	+	4M
+L	u464	+	u425	+	4M
+L	u464	+	u466	+	4M
+L	u465	+	u157	+	4M
+L	u465	+	u216	+	4M
+L	u465	+	u459	+	4M
+L	u465	+	u460	+	4M
+L	u465	-	u465	+	4M
+L	u466	+	u73	+	4M
+L	u466	+	u397	+	4M
+L	u466	+	u416	+	4M
+L	u466	+	u470	+	4M
+L	u467	+	u157	+	4M
+L	u467	+	u216	+	4M
+L	u467	+	u459	+	4M
+L	u467	+	u460	+	4M
+L	u468	+	u9	+	4M
+L	u468	+	u34	+	4M
+L	u468	+	u468	-	4M
+L	u468	+	u469	+	4M
+L	u469	+	u346	+	4M
+L	u469	+	u450	+	4M
+L	u469	-	u469	+	4M
+L	u470	+	u377	+	4M
+L	u470	+	u383	+	4M
+L	u470	+	u468	+	4M
+L	u470	+	u495	+	4M
+L	u471	+	u377	+	4M
+L	u471	+	u383	+	4M
+L	u471	+	u468	+	4M
+L	u471	+	u495	+	4M
+L	u472	+	u187	+	4M
+L	u472	+	u189	+	4M
+L	u472	+	u332	+	4M
+L	u472	+	u474	+	4M
+L	u473	+	u380	+	4M
+L	u473	+	u473	-	4M
+L	u473	-	u473	+	4M
+L	u474	+	u251	+	4M
+L	u474	+	u420	+	4M
+L	u474	+	u479	+	4M
+L	u474	+	u480	-	4M
+L	u475	+	u187	+	4M
+L	u475	+	u189	+	4M
+L	u475	+	u332	+	4M
+L	u475	+	u474	+	4M
+L	u476	+	u337	+	4M
+L	u476	+	u449	+	4M
+L	u476	+	u493	+	4M
+L	u476	+	u494	-	4M
+L	u477	+	u337	+	4M
+L	u477	+	u449	+	4M
+L	u477	+	u493	+	4M
+L	u477	+	u494	-	4M
+L	u478	+	u368	+	4M
+L	u478	+	u400	+	4M
+L	u478	+	u463	+	4M
+L	u478	+	u476	+	4M
+L	u479	+	u368	+	4M
+L	u479	+	u400	+	4M
+L	u479	+	u463	+	4M
+L	u479	+	u476	+	4M
+L	u480	+	u239	+	4M
+L	u480	+	u411	+	4M
+L	u480	+	u441	+	4M
+L	u481	+	u310	+	4M
+L	u481	+	u451	+	4M
+L	u481	+	u482	+	4M
+L	u482	+	u68	+	4M
+L	u482	+	u149	+	4M
+L	u482	+	u183	+	4M
+L	u482	+	u511	+	4M
+L	u483	+	u77	+	4M
+L	u483	+	u133	+	4M
+L	u483	+	u422	+	4M
+L	u483	+	u475	+	4M
+L	u484	+	u274	+	4M
+L	u484	+	u437	+	4M
+L	u484	+	u484	-	4M
+L	u485	+	u108	+	4M
+L	u485	+	u247	+	4M
+L	u485	+	u305	+	4M
+L	u485	+	u490	+	4M
+L	u486	+	u488	+	4M
+L	u486	+	u502	+	4M
+L	u486	+	u507	+	4M
+L	u487	+	u74	+	4M
+L	u487	+	u398	+	4M
+L	u487	+	u415	+	4M
+L	u487	+	u471	+	4M
+L	u487	-	u509	+	4M
+L	u488	+	u74	+	4M
+L	u488	+	u398	+	4M
+L	u488	+	u415	+	4M
+L	u488	+	u471	+	4M
+L	u489	+	u339	+	4M
+L	u489	+	u443	+	4M
+L	u489	+	u444	+	4M
+L	u489	+	u445	+	4M
+L	u490	+	u258	+	4M
+L	u490	+	u324	+	4M
+L	u490	+	u342	+	4M
+L	u490	+	u481	+	4M
+L	u491	+	u354	+	4M
+L	u491	+	u483	+	4M
+L	u491	+	u484	+	4M
+L	u492	+	u258	+	4M
+L	u492	+	u324	+	4M
+L	u492	+	u342	+	4M
+L	u492	+	u481	+	4M
+L	u493	+	u419	+	4M
+L	u493	+	u434	+	4M
+L	u495	+	u497	-	4M
+L	u495	+	u498	-	4M
+L	u495	+	u510	+	4M
+L	u496	+	u496	-	4M
+L	u496	+	u499	-	4M
+L	u496	+	u504	+	4M
+L	u497	+	u10	+	4M
+L	u497	+	u501	-	4M
+L	u498	+	u10	+	4M
+L	u498	+	u501	-	4M
+L	u499	+	u499	-	4M
+L	u499	+	u504	+	4M
+L	u500	+	u150	+	4M
+L	u500	+	u178	+	4M
+L	u500	+	u379	+	4M
+L	u500	+	u452	+	4M
+L	u501	+	u510	+	4M
+L	u502	+	u186	+	4M
+L	u502	+	u191	+	4M
+L	u502	+	u331	+	4M
+L	u503	+	u186	+	4M
+L	u503	+	u191	+	4M
+L	u503	+	u331	+	4M
+L	u503	-	u509	+	4M
+L	u504	+	u161	+	4M
+L	u504	+	u345	+	4M
+L	u504	+	u485	+	4M
+L	u504	+	u506	+	4M
+L	u504	-	u504	+	4M
+L	u505	+	u430	+	4M
+L	u505	+	u507	-	4M
+L	u505	+	u508	-	4M
+L	u506	+	u367	+	4M
+L	u506	+	u401	+	4M
+L	u506	+	u464	+	4M
+L	u506	+	u477	+	4M
+L	u507	+	u252	+	4M
+L	u507	+	u421	+	4M
+L	u507	+	u478	+	4M
+L	u508	+	u252	+	4M
+L	u508	+	u421	+	4M
+L	u508	+	u478	+	4M
+L	u508	-	u509	+	4M
+L	u509	+	u102	+	4M
+L	u509	+	u154	+	4M
+L	u509	+	u403	+	4M
+L	u509	+	u509	-	4M
+L	u510	+	u161	+	4M
+L	u510	+	u345	+	4M
+L	u510	+	u485	+	4M
+L	u510	+	u506	+	4M
+L	u511	+	u100	+	4M
+L	u511	+	u442	+	4M
+L	u511	+	u446	+	4M

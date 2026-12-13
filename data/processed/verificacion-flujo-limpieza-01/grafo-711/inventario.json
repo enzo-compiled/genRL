@@ -1,0 +1,1768 @@
+{
+  "grafo": "data/processed/verificacion-flujo-limpieza-01/grafo-711/grafo_4000.gfa",
+  "criterio": "segmento orientado con al menos dos destinos orientados distintos",
+  "radio_vecindad": 1,
+  "segmentos": 87,
+  "enlaces_gfa": 110,
+  "bifurcaciones_orientadas": 56,
+  "bifurcaciones": [
+    {
+      "segmento": "u0",
+      "orientacion": "-",
+      "longitud_pb": 23,
+      "numero_entradas": 1,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u1",
+          "orientacion": "-",
+          "longitud_pb": 21
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u16",
+          "orientacion": "-",
+          "longitud_pb": 4287
+        },
+        {
+          "segmento": "u17",
+          "orientacion": "-",
+          "longitud_pb": 37
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u1",
+      "orientacion": "+",
+      "longitud_pb": 21,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u0",
+          "orientacion": "+",
+          "longitud_pb": 23
+        },
+        {
+          "segmento": "u15",
+          "orientacion": "+",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u2",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u3",
+          "orientacion": "+",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u1",
+      "orientacion": "-",
+      "longitud_pb": 21,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u2",
+          "orientacion": "-",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u3",
+          "orientacion": "-",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u0",
+          "orientacion": "-",
+          "longitud_pb": 23
+        },
+        {
+          "segmento": "u15",
+          "orientacion": "-",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 1,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u10",
+      "orientacion": "+",
+      "longitud_pb": 27,
+      "numero_entradas": 1,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u8",
+          "orientacion": "+",
+          "longitud_pb": 29
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u12",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u13",
+          "orientacion": "+",
+          "longitud_pb": 25
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u14",
+      "orientacion": "+",
+      "longitud_pb": 41,
+      "numero_entradas": 1,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u23",
+          "orientacion": "+",
+          "longitud_pb": 21
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u2",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u3",
+          "orientacion": "+",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u18",
+      "orientacion": "+",
+      "longitud_pb": 45,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u19",
+          "orientacion": "+",
+          "longitud_pb": 21
+        },
+        {
+          "segmento": "u20",
+          "orientacion": "+",
+          "longitud_pb": 2917
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u15",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u23",
+          "orientacion": "+",
+          "longitud_pb": 21
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 1,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u18",
+      "orientacion": "-",
+      "longitud_pb": 45,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u15",
+          "orientacion": "-",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u23",
+          "orientacion": "-",
+          "longitud_pb": 21
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u19",
+          "orientacion": "-",
+          "longitud_pb": 21
+        },
+        {
+          "segmento": "u20",
+          "orientacion": "-",
+          "longitud_pb": 2917
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 1,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u19",
+      "orientacion": "-",
+      "longitud_pb": 21,
+      "numero_entradas": 1,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u18",
+          "orientacion": "-",
+          "longitud_pb": 45
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u21",
+          "orientacion": "-",
+          "longitud_pb": 3612
+        },
+        {
+          "segmento": "u22",
+          "orientacion": "-",
+          "longitud_pb": 2562
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u2",
+      "orientacion": "-",
+      "longitud_pb": 41,
+      "numero_entradas": 1,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u4",
+          "orientacion": "-",
+          "longitud_pb": 33
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u1",
+          "orientacion": "-",
+          "longitud_pb": 21
+        },
+        {
+          "segmento": "u14",
+          "orientacion": "-",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 1,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u23",
+      "orientacion": "+",
+      "longitud_pb": 21,
+      "numero_entradas": 1,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u18",
+          "orientacion": "+",
+          "longitud_pb": 45
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u14",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u17",
+          "orientacion": "+",
+          "longitud_pb": 37
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 1,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u24",
+      "orientacion": "+",
+      "longitud_pb": 26,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u41",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u42",
+          "orientacion": "+",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u25",
+          "orientacion": "+",
+          "longitud_pb": 23
+        },
+        {
+          "segmento": "u26",
+          "orientacion": "+",
+          "longitud_pb": 44
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 1,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u24",
+      "orientacion": "-",
+      "longitud_pb": 26,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u25",
+          "orientacion": "-",
+          "longitud_pb": 23
+        },
+        {
+          "segmento": "u26",
+          "orientacion": "-",
+          "longitud_pb": 44
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u41",
+          "orientacion": "-",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u42",
+          "orientacion": "-",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u25",
+      "orientacion": "+",
+      "longitud_pb": 23,
+      "numero_entradas": 1,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u24",
+          "orientacion": "+",
+          "longitud_pb": 26
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u27",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u28",
+          "orientacion": "+",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u29",
+      "orientacion": "+",
+      "longitud_pb": 28,
+      "numero_entradas": 3,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u26",
+          "orientacion": "+",
+          "longitud_pb": 44
+        },
+        {
+          "segmento": "u27",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u28",
+          "orientacion": "+",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u30",
+          "orientacion": "+",
+          "longitud_pb": 24
+        },
+        {
+          "segmento": "u31",
+          "orientacion": "+",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 1,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u29",
+      "orientacion": "-",
+      "longitud_pb": 28,
+      "numero_entradas": 2,
+      "numero_salidas": 3,
+      "entradas": [
+        {
+          "segmento": "u30",
+          "orientacion": "-",
+          "longitud_pb": 24
+        },
+        {
+          "segmento": "u31",
+          "orientacion": "-",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u26",
+          "orientacion": "-",
+          "longitud_pb": 44
+        },
+        {
+          "segmento": "u27",
+          "orientacion": "-",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u28",
+          "orientacion": "-",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u3",
+      "orientacion": "-",
+      "longitud_pb": 41,
+      "numero_entradas": 1,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u4",
+          "orientacion": "-",
+          "longitud_pb": 33
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u1",
+          "orientacion": "-",
+          "longitud_pb": 21
+        },
+        {
+          "segmento": "u14",
+          "orientacion": "-",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 1,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u30",
+      "orientacion": "+",
+      "longitud_pb": 24,
+      "numero_entradas": 1,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u29",
+          "orientacion": "+",
+          "longitud_pb": 28
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u32",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u33",
+          "orientacion": "+",
+          "longitud_pb": 37
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u34",
+      "orientacion": "+",
+      "longitud_pb": 51,
+      "numero_entradas": 2,
+      "numero_salidas": 3,
+      "entradas": [
+        {
+          "segmento": "u32",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u40",
+          "orientacion": "+",
+          "longitud_pb": 24
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u35",
+          "orientacion": "+",
+          "longitud_pb": 22
+        },
+        {
+          "segmento": "u36",
+          "orientacion": "+",
+          "longitud_pb": 3150
+        },
+        {
+          "segmento": "u37",
+          "orientacion": "+",
+          "longitud_pb": 34
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 1,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u34",
+      "orientacion": "-",
+      "longitud_pb": 51,
+      "numero_entradas": 3,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u35",
+          "orientacion": "-",
+          "longitud_pb": 22
+        },
+        {
+          "segmento": "u36",
+          "orientacion": "-",
+          "longitud_pb": 3150
+        },
+        {
+          "segmento": "u37",
+          "orientacion": "-",
+          "longitud_pb": 34
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u32",
+          "orientacion": "-",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u40",
+          "orientacion": "-",
+          "longitud_pb": 24
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 1,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u35",
+      "orientacion": "+",
+      "longitud_pb": 22,
+      "numero_entradas": 1,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u34",
+          "orientacion": "+",
+          "longitud_pb": 51
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u38",
+          "orientacion": "+",
+          "longitud_pb": 7254
+        },
+        {
+          "segmento": "u39",
+          "orientacion": "+",
+          "longitud_pb": 1709
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u4",
+      "orientacion": "+",
+      "longitud_pb": 33,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u2",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u3",
+          "orientacion": "+",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u5",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u6",
+          "orientacion": "+",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u4",
+      "orientacion": "-",
+      "longitud_pb": 33,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u5",
+          "orientacion": "-",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u6",
+          "orientacion": "-",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u2",
+          "orientacion": "-",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u3",
+          "orientacion": "-",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 2,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u40",
+      "orientacion": "-",
+      "longitud_pb": 24,
+      "numero_entradas": 1,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u34",
+          "orientacion": "-",
+          "longitud_pb": 51
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u31",
+          "orientacion": "-",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u33",
+          "orientacion": "-",
+          "longitud_pb": 37
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u44",
+      "orientacion": "-",
+      "longitud_pb": 21,
+      "numero_entradas": 1,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u47",
+          "orientacion": "-",
+          "longitud_pb": 66
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u36",
+          "orientacion": "-",
+          "longitud_pb": 3150
+        },
+        {
+          "segmento": "u46",
+          "orientacion": "-",
+          "longitud_pb": 11938
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u47",
+      "orientacion": "+",
+      "longitud_pb": 66,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u44",
+          "orientacion": "+",
+          "longitud_pb": 21
+        },
+        {
+          "segmento": "u45",
+          "orientacion": "+",
+          "longitud_pb": 1300
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u53",
+          "orientacion": "+",
+          "longitud_pb": 37
+        },
+        {
+          "segmento": "u54",
+          "orientacion": "+",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 1,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u47",
+      "orientacion": "-",
+      "longitud_pb": 66,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u53",
+          "orientacion": "-",
+          "longitud_pb": 37
+        },
+        {
+          "segmento": "u54",
+          "orientacion": "-",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u44",
+          "orientacion": "-",
+          "longitud_pb": 21
+        },
+        {
+          "segmento": "u45",
+          "orientacion": "-",
+          "longitud_pb": 1300
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 1,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u48",
+      "orientacion": "+",
+      "longitud_pb": 22,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u13",
+          "orientacion": "+",
+          "longitud_pb": 25
+        },
+        {
+          "segmento": "u9",
+          "orientacion": "+",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u49",
+          "orientacion": "+",
+          "longitud_pb": 47
+        },
+        {
+          "segmento": "u50",
+          "orientacion": "+",
+          "longitud_pb": 34
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u48",
+      "orientacion": "-",
+      "longitud_pb": 22,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u49",
+          "orientacion": "-",
+          "longitud_pb": 47
+        },
+        {
+          "segmento": "u50",
+          "orientacion": "-",
+          "longitud_pb": 34
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u13",
+          "orientacion": "-",
+          "longitud_pb": 25
+        },
+        {
+          "segmento": "u9",
+          "orientacion": "-",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u51",
+      "orientacion": "+",
+      "longitud_pb": 26,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u49",
+          "orientacion": "+",
+          "longitud_pb": 47
+        },
+        {
+          "segmento": "u52",
+          "orientacion": "+",
+          "longitud_pb": 28
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u41",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u42",
+          "orientacion": "+",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u51",
+      "orientacion": "-",
+      "longitud_pb": 26,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u41",
+          "orientacion": "-",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u42",
+          "orientacion": "-",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u49",
+          "orientacion": "-",
+          "longitud_pb": 47
+        },
+        {
+          "segmento": "u52",
+          "orientacion": "-",
+          "longitud_pb": 28
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 1,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u52",
+      "orientacion": "-",
+      "longitud_pb": 28,
+      "numero_entradas": 1,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u51",
+          "orientacion": "-",
+          "longitud_pb": 26
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u11",
+          "orientacion": "-",
+          "longitud_pb": 53
+        },
+        {
+          "segmento": "u76",
+          "orientacion": "-",
+          "longitud_pb": 25
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 1,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u53",
+      "orientacion": "+",
+      "longitud_pb": 37,
+      "numero_entradas": 1,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u47",
+          "orientacion": "+",
+          "longitud_pb": 66
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u55",
+          "orientacion": "+",
+          "longitud_pb": 24
+        },
+        {
+          "segmento": "u56",
+          "orientacion": "+",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u57",
+      "orientacion": "-",
+      "longitud_pb": 37,
+      "numero_entradas": 1,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u58",
+          "orientacion": "-",
+          "longitud_pb": 28
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u54",
+          "orientacion": "-",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u55",
+          "orientacion": "-",
+          "longitud_pb": 24
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u58",
+      "orientacion": "+",
+      "longitud_pb": 28,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u56",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u57",
+          "orientacion": "+",
+          "longitud_pb": 37
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u59",
+          "orientacion": "+",
+          "longitud_pb": 40
+        },
+        {
+          "segmento": "u60",
+          "orientacion": "+",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 1,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u58",
+      "orientacion": "-",
+      "longitud_pb": 28,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u59",
+          "orientacion": "-",
+          "longitud_pb": 40
+        },
+        {
+          "segmento": "u60",
+          "orientacion": "-",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u56",
+          "orientacion": "-",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u57",
+          "orientacion": "-",
+          "longitud_pb": 37
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 1,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u59",
+      "orientacion": "+",
+      "longitud_pb": 40,
+      "numero_entradas": 1,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u58",
+          "orientacion": "+",
+          "longitud_pb": 28
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u61",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u62",
+          "orientacion": "+",
+          "longitud_pb": 21
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u65",
+      "orientacion": "+",
+      "longitud_pb": 42,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u66",
+          "orientacion": "+",
+          "longitud_pb": 49
+        },
+        {
+          "segmento": "u67",
+          "orientacion": "+",
+          "longitud_pb": 25
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u63",
+          "orientacion": "+",
+          "longitud_pb": 21
+        },
+        {
+          "segmento": "u74",
+          "orientacion": "+",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u65",
+      "orientacion": "-",
+      "longitud_pb": 42,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u63",
+          "orientacion": "-",
+          "longitud_pb": 21
+        },
+        {
+          "segmento": "u74",
+          "orientacion": "-",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u66",
+          "orientacion": "-",
+          "longitud_pb": 49
+        },
+        {
+          "segmento": "u67",
+          "orientacion": "-",
+          "longitud_pb": 25
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u68",
+      "orientacion": "+",
+      "longitud_pb": 37,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u69",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u70",
+          "orientacion": "+",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u66",
+          "orientacion": "+",
+          "longitud_pb": 49
+        },
+        {
+          "segmento": "u73",
+          "orientacion": "+",
+          "longitud_pb": 21
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 1,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u68",
+      "orientacion": "-",
+      "longitud_pb": 37,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u66",
+          "orientacion": "-",
+          "longitud_pb": 49
+        },
+        {
+          "segmento": "u73",
+          "orientacion": "-",
+          "longitud_pb": 21
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u69",
+          "orientacion": "-",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u70",
+          "orientacion": "-",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u7",
+      "orientacion": "+",
+      "longitud_pb": 27,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u5",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u6",
+          "orientacion": "+",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u8",
+          "orientacion": "+",
+          "longitud_pb": 29
+        },
+        {
+          "segmento": "u9",
+          "orientacion": "+",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 1,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u7",
+      "orientacion": "-",
+      "longitud_pb": 27,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u8",
+          "orientacion": "-",
+          "longitud_pb": 29
+        },
+        {
+          "segmento": "u9",
+          "orientacion": "-",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u5",
+          "orientacion": "-",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u6",
+          "orientacion": "-",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u71",
+      "orientacion": "+",
+      "longitud_pb": 24,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u61",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u72",
+          "orientacion": "+",
+          "longitud_pb": 40
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u69",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u70",
+          "orientacion": "+",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u71",
+      "orientacion": "-",
+      "longitud_pb": 24,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u69",
+          "orientacion": "-",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u70",
+          "orientacion": "-",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u61",
+          "orientacion": "-",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u72",
+          "orientacion": "-",
+          "longitud_pb": 40
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 1,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u72",
+      "orientacion": "-",
+      "longitud_pb": 40,
+      "numero_entradas": 1,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u71",
+          "orientacion": "-",
+          "longitud_pb": 24
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u60",
+          "orientacion": "-",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u62",
+          "orientacion": "-",
+          "longitud_pb": 21
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u73",
+      "orientacion": "+",
+      "longitud_pb": 21,
+      "numero_entradas": 1,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u68",
+          "orientacion": "+",
+          "longitud_pb": 37
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u82",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u83",
+          "orientacion": "+",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u75",
+      "orientacion": "-",
+      "longitud_pb": 40,
+      "numero_entradas": 1,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u79",
+          "orientacion": "-",
+          "longitud_pb": 23
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u63",
+          "orientacion": "-",
+          "longitud_pb": 21
+        },
+        {
+          "segmento": "u64",
+          "orientacion": "-",
+          "longitud_pb": 48
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u76",
+      "orientacion": "-",
+      "longitud_pb": 25,
+      "numero_entradas": 1,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u52",
+          "orientacion": "-",
+          "longitud_pb": 28
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u12",
+          "orientacion": "-",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u50",
+          "orientacion": "-",
+          "longitud_pb": 34
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u79",
+      "orientacion": "+",
+      "longitud_pb": 23,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u74",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u75",
+          "orientacion": "+",
+          "longitud_pb": 40
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u80",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u81",
+          "orientacion": "+",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u79",
+      "orientacion": "-",
+      "longitud_pb": 23,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u80",
+          "orientacion": "-",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u81",
+          "orientacion": "-",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u74",
+          "orientacion": "-",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u75",
+          "orientacion": "-",
+          "longitud_pb": 40
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 1,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u8",
+      "orientacion": "+",
+      "longitud_pb": 29,
+      "numero_entradas": 1,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u7",
+          "orientacion": "+",
+          "longitud_pb": 27
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u10",
+          "orientacion": "+",
+          "longitud_pb": 27
+        },
+        {
+          "segmento": "u11",
+          "orientacion": "+",
+          "longitud_pb": 53
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 1,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u84",
+      "orientacion": "+",
+      "longitud_pb": 22,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u82",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u83",
+          "orientacion": "+",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u64",
+          "orientacion": "+",
+          "longitud_pb": 48
+        },
+        {
+          "segmento": "u67",
+          "orientacion": "+",
+          "longitud_pb": 25
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u84",
+      "orientacion": "-",
+      "longitud_pb": 22,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u64",
+          "orientacion": "-",
+          "longitud_pb": 48
+        },
+        {
+          "segmento": "u67",
+          "orientacion": "-",
+          "longitud_pb": 25
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u82",
+          "orientacion": "-",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u83",
+          "orientacion": "-",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u85",
+      "orientacion": "+",
+      "longitud_pb": 23,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u80",
+          "orientacion": "+",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u81",
+          "orientacion": "+",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u20",
+          "orientacion": "+",
+          "longitud_pb": 2917
+        },
+        {
+          "segmento": "u86",
+          "orientacion": "+",
+          "longitud_pb": 26
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 1,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u85",
+      "orientacion": "-",
+      "longitud_pb": 23,
+      "numero_entradas": 2,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u20",
+          "orientacion": "-",
+          "longitud_pb": 2917
+        },
+        {
+          "segmento": "u86",
+          "orientacion": "-",
+          "longitud_pb": 26
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u80",
+          "orientacion": "-",
+          "longitud_pb": 41
+        },
+        {
+          "segmento": "u81",
+          "orientacion": "-",
+          "longitud_pb": 41
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    },
+    {
+      "segmento": "u86",
+      "orientacion": "+",
+      "longitud_pb": 26,
+      "numero_entradas": 1,
+      "numero_salidas": 2,
+      "entradas": [
+        {
+          "segmento": "u85",
+          "orientacion": "+",
+          "longitud_pb": 23
+        }
+      ],
+      "salidas": [
+        {
+          "segmento": "u46",
+          "orientacion": "+",
+          "longitud_pb": 11938
+        },
+        {
+          "segmento": "u78",
+          "orientacion": "+",
+          "longitud_pb": 2085
+        }
+      ],
+      "salidas_que_vuelven_a_bifurcarse": 0,
+      "clasificacion": "no_clasificada"
+    }
+  ]
+}

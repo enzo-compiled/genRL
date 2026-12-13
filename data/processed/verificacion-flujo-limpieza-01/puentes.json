@@ -1,0 +1,557 @@
+{
+  "entradas": {
+    "gfa": "data/processed/verificacion-flujo-limpieza-01/grafo-712/grafo_4000.gfa",
+    "gaf": "data/processed/verificacion-flujo-limpieza-01/lecturas.gaf",
+    "largas": "data/processed/verificacion-flujo-limpieza-01/datos-712/largas.fasta.gz",
+    "verdad": "data/processed/verificacion-flujo-limpieza-01/datos-712/largas_verdad.tsv",
+    "genoma": "data/processed/verificacion-flujo-limpieza-01/datos-712/genoma.fa",
+    "ranking": "data/processed/verificacion-flujo-limpieza-01/evaluacion.json"
+  },
+  "flanco_pb": 20,
+  "presupuesto": 20,
+  "lecturas_totales": 80,
+  "alineamientos": 80,
+  "lecturas_con_alineamiento": 80,
+  "bifurcaciones_orientadas": 54,
+  "zonas_con_puente_propuesto": 19,
+  "zonas_con_puente_consistente_origen": 19,
+  "estados_propuestas_zona_lectura": {
+    "consistente_origen": 23
+  },
+  "comparacion_prefijos": {
+    "dqn": {
+      "episodios": 1,
+      "zonas_por_prefijo": 20,
+      "media_zonas_puente_propuesto": 4.0,
+      "media_zonas_consistentes_origen": 4.0,
+      "episodios_detalle": [
+        {
+          "zonas": 20,
+          "con_puente_propuesto": 4,
+          "con_puente_consistente_origen": 4
+        }
+      ]
+    },
+    "producto": {
+      "episodios": 1,
+      "zonas_por_prefijo": 20,
+      "media_zonas_puente_propuesto": 4.0,
+      "media_zonas_consistentes_origen": 4.0,
+      "episodios_detalle": [
+        {
+          "zonas": 20,
+          "con_puente_propuesto": 4,
+          "con_puente_consistente_origen": 4
+        }
+      ]
+    },
+    "azar": {
+      "episodios": 2,
+      "zonas_por_prefijo": 20,
+      "media_zonas_puente_propuesto": 7.0,
+      "media_zonas_consistentes_origen": 7.0,
+      "episodios_detalle": [
+        {
+          "zonas": 20,
+          "con_puente_propuesto": 7,
+          "con_puente_consistente_origen": 7
+        },
+        {
+          "zonas": 20,
+          "con_puente_propuesto": 7,
+          "con_puente_consistente_origen": 7
+        }
+      ]
+    }
+  },
+  "zonas": {
+    "u57+": [
+      {
+        "lectura": "larga22",
+        "estado": "consistente_origen",
+        "entrada": [
+          "u12",
+          "+"
+        ],
+        "segmento": [
+          "u57",
+          "+"
+        ],
+        "salida": [
+          "u59",
+          "+"
+        ],
+        "hebra_esperada": "-",
+        "ocurrencias_en_origen": 1
+      }
+    ],
+    "u58+": [],
+    "u35+": [],
+    "u87-": [],
+    "u85-": [],
+    "u24-": [],
+    "u28-": [],
+    "u49-": [],
+    "u5-": [],
+    "u63-": [
+      {
+        "lectura": "larga25",
+        "estado": "consistente_origen",
+        "entrada": [
+          "u74",
+          "+"
+        ],
+        "segmento": [
+          "u63",
+          "+"
+        ],
+        "salida": [
+          "u65",
+          "+"
+        ],
+        "hebra_esperada": "-",
+        "ocurrencias_en_origen": 1
+      }
+    ],
+    "u10-": [
+      {
+        "lectura": "larga22",
+        "estado": "consistente_origen",
+        "entrada": [
+          "u8",
+          "+"
+        ],
+        "segmento": [
+          "u10",
+          "+"
+        ],
+        "salida": [
+          "u12",
+          "+"
+        ],
+        "hebra_esperada": "-",
+        "ocurrencias_en_origen": 1
+      }
+    ],
+    "u75+": [
+      {
+        "lectura": "larga17",
+        "estado": "consistente_origen",
+        "entrada": [
+          "u25",
+          "+"
+        ],
+        "segmento": [
+          "u75",
+          "+"
+        ],
+        "salida": [
+          "u32",
+          "+"
+        ],
+        "hebra_esperada": "-",
+        "ocurrencias_en_origen": 1
+      },
+      {
+        "lectura": "larga25",
+        "estado": "consistente_origen",
+        "entrada": [
+          "u25",
+          "+"
+        ],
+        "segmento": [
+          "u75",
+          "+"
+        ],
+        "salida": [
+          "u32",
+          "+"
+        ],
+        "hebra_esperada": "-",
+        "ocurrencias_en_origen": 1
+      },
+      {
+        "lectura": "larga59",
+        "estado": "consistente_origen",
+        "entrada": [
+          "u25",
+          "+"
+        ],
+        "segmento": [
+          "u75",
+          "+"
+        ],
+        "salida": [
+          "u77",
+          "+"
+        ],
+        "hebra_esperada": "-",
+        "ocurrencias_en_origen": 1
+      }
+    ],
+    "u43-": [
+      {
+        "lectura": "larga0",
+        "estado": "consistente_origen",
+        "entrada": [
+          "u46",
+          "+"
+        ],
+        "segmento": [
+          "u43",
+          "+"
+        ],
+        "salida": [
+          "u42",
+          "+"
+        ],
+        "hebra_esperada": "-",
+        "ocurrencias_en_origen": 1
+      },
+      {
+        "lectura": "larga62",
+        "estado": "consistente_origen",
+        "entrada": [
+          "u46",
+          "+"
+        ],
+        "segmento": [
+          "u43",
+          "+"
+        ],
+        "salida": [
+          "u42",
+          "+"
+        ],
+        "hebra_esperada": "-",
+        "ocurrencias_en_origen": 1
+      }
+    ],
+    "u9-": [
+      {
+        "lectura": "larga0",
+        "estado": "consistente_origen",
+        "entrada": [
+          "u15",
+          "+"
+        ],
+        "segmento": [
+          "u9",
+          "+"
+        ],
+        "salida": [
+          "u10",
+          "+"
+        ],
+        "hebra_esperada": "-",
+        "ocurrencias_en_origen": 1
+      },
+      {
+        "lectura": "larga62",
+        "estado": "consistente_origen",
+        "entrada": [
+          "u15",
+          "+"
+        ],
+        "segmento": [
+          "u9",
+          "+"
+        ],
+        "salida": [
+          "u10",
+          "+"
+        ],
+        "hebra_esperada": "-",
+        "ocurrencias_en_origen": 1
+      }
+    ],
+    "u64+": [],
+    "u0-": [],
+    "u25-": [
+      {
+        "lectura": "larga53",
+        "estado": "consistente_origen",
+        "entrada": [
+          "u26",
+          "+"
+        ],
+        "segmento": [
+          "u25",
+          "+"
+        ],
+        "salida": [
+          "u76",
+          "+"
+        ],
+        "hebra_esperada": "-",
+        "ocurrencias_en_origen": 1
+      }
+    ],
+    "u36-": [
+      {
+        "lectura": "larga26",
+        "estado": "consistente_origen",
+        "entrada": [
+          "u38",
+          "+"
+        ],
+        "segmento": [
+          "u36",
+          "+"
+        ],
+        "salida": [
+          "u51",
+          "+"
+        ],
+        "hebra_esperada": "-",
+        "ocurrencias_en_origen": 1
+      }
+    ],
+    "u63+": [
+      {
+        "lectura": "larga25",
+        "estado": "consistente_origen",
+        "entrada": [
+          "u74",
+          "+"
+        ],
+        "segmento": [
+          "u63",
+          "+"
+        ],
+        "salida": [
+          "u65",
+          "+"
+        ],
+        "hebra_esperada": "-",
+        "ocurrencias_en_origen": 1
+      }
+    ],
+    "u91-": [],
+    "u10+": [
+      {
+        "lectura": "larga22",
+        "estado": "consistente_origen",
+        "entrada": [
+          "u8",
+          "+"
+        ],
+        "segmento": [
+          "u10",
+          "+"
+        ],
+        "salida": [
+          "u12",
+          "+"
+        ],
+        "hebra_esperada": "-",
+        "ocurrencias_en_origen": 1
+      }
+    ],
+    "u21-": [],
+    "u4+": [],
+    "u25+": [
+      {
+        "lectura": "larga53",
+        "estado": "consistente_origen",
+        "entrada": [
+          "u26",
+          "+"
+        ],
+        "segmento": [
+          "u25",
+          "+"
+        ],
+        "salida": [
+          "u76",
+          "+"
+        ],
+        "hebra_esperada": "-",
+        "ocurrencias_en_origen": 1
+      }
+    ],
+    "u0+": [],
+    "u18-": [],
+    "u41+": [
+      {
+        "lectura": "larga26",
+        "estado": "consistente_origen",
+        "entrada": [
+          "u42",
+          "+"
+        ],
+        "segmento": [
+          "u41",
+          "+"
+        ],
+        "salida": [
+          "u38",
+          "+"
+        ],
+        "hebra_esperada": "-",
+        "ocurrencias_en_origen": 1
+      }
+    ],
+    "u21+": [],
+    "u36+": [
+      {
+        "lectura": "larga26",
+        "estado": "consistente_origen",
+        "entrada": [
+          "u38",
+          "+"
+        ],
+        "segmento": [
+          "u36",
+          "+"
+        ],
+        "salida": [
+          "u51",
+          "+"
+        ],
+        "hebra_esperada": "-",
+        "ocurrencias_en_origen": 1
+      }
+    ],
+    "u56-": [],
+    "u37-": [],
+    "u23+": [],
+    "u71+": [],
+    "u11+": [
+      {
+        "lectura": "larga26",
+        "estado": "consistente_origen",
+        "entrada": [
+          "u10",
+          "+"
+        ],
+        "segmento": [
+          "u11",
+          "+"
+        ],
+        "salida": [
+          "u13",
+          "+"
+        ],
+        "hebra_esperada": "-",
+        "ocurrencias_en_origen": 1
+      }
+    ],
+    "u6-": [],
+    "u84-": [
+      {
+        "lectura": "larga25",
+        "estado": "consistente_origen",
+        "entrada": [
+          "u77",
+          "+"
+        ],
+        "segmento": [
+          "u84",
+          "+"
+        ],
+        "salida": [
+          "u74",
+          "+"
+        ],
+        "hebra_esperada": "-",
+        "ocurrencias_en_origen": 1
+      }
+    ],
+    "u47+": [],
+    "u69-": [],
+    "u29-": [
+      {
+        "lectura": "larga79",
+        "estado": "consistente_origen",
+        "entrada": [
+          "u70",
+          "+"
+        ],
+        "segmento": [
+          "u29",
+          "+"
+        ],
+        "salida": [
+          "u19",
+          "+"
+        ],
+        "hebra_esperada": "-",
+        "ocurrencias_en_origen": 1
+      }
+    ],
+    "u42-": [],
+    "u30-": [],
+    "u48-": [],
+    "u6+": [],
+    "u14+": [],
+    "u84+": [
+      {
+        "lectura": "larga25",
+        "estado": "consistente_origen",
+        "entrada": [
+          "u77",
+          "+"
+        ],
+        "segmento": [
+          "u84",
+          "+"
+        ],
+        "salida": [
+          "u74",
+          "+"
+        ],
+        "hebra_esperada": "-",
+        "ocurrencias_en_origen": 1
+      }
+    ],
+    "u68-": [],
+    "u42+": [],
+    "u48+": [],
+    "u69+": [],
+    "u29+": [
+      {
+        "lectura": "larga79",
+        "estado": "consistente_origen",
+        "entrada": [
+          "u70",
+          "+"
+        ],
+        "segmento": [
+          "u29",
+          "+"
+        ],
+        "salida": [
+          "u19",
+          "+"
+        ],
+        "hebra_esperada": "-",
+        "ocurrencias_en_origen": 1
+      }
+    ],
+    "u55-": [],
+    "u1+": [],
+    "u57-": [
+      {
+        "lectura": "larga22",
+        "estado": "consistente_origen",
+        "entrada": [
+          "u12",
+          "+"
+        ],
+        "segmento": [
+          "u57",
+          "+"
+        ],
+        "salida": [
+          "u59",
+          "+"
+        ],
+        "hebra_esperada": "-",
+        "ocurrencias_en_origen": 1
+      }
+    ],
+    "u34+": []
+  },
+  "limites": "Puentes candidatos calculados desde coordenadas GAF aproximadas, no alineación base a base. Consistencia significa coincidencia exacta local en el intervalo y hebra simulados; no demuestra mapeo único ni resolución. Sin coincidencia es no evaluable. Una lectura puede contar varias veces por visitas repetidas o en varias zonas y orientaciones."
+}

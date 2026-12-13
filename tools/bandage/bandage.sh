@@ -6,7 +6,7 @@ bundle="$dir/Bandage_Ubuntu-x86-64_v0.9.0"
 binary="$bundle/usr/bin/bandage"
 
 if [[ ! -x "$binary" || ! -d "$bundle/usr/lib" ]]; then
-    printf 'Bandage no está instalado en %s. Consulta %s/README.md.\n' "$bundle" "$dir" >&2
+    printf 'Bandage no está instalado en %s. Consulta README.md en la raíz del proyecto.\n' "$bundle" >&2
     exit 1
 fi
 

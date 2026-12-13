@@ -9,6 +9,7 @@ from pathlib import Path
 
 from genrl.graph.alignment_parser import Alignment
 from genrl.graph.gfa_parser import load_gfa
+from genrl.graph.walk_validation import validate_walk
 from genrl.reference.long_bridge_audit import audit_bridges, load_long_truth, summarize_policy
 from genrl.reference.fasta import load_fasta
 
@@ -84,6 +85,20 @@ class LongBridgeAuditTest(unittest.TestCase):
                               {"q": (0, 11, "+")}, "ACGTACCCGGG", flank=2)
         self.assertEqual(zones["c+"][0]["estado"], "consistente_origen")
         self.assertEqual(zones["c-"][0]["estado"], "consistente_origen")
+
+    def test_walk_validation_rejects_missing_ambiguous_and_invalid_edges(self):
+        root = Path(self.tmp.name)
+        path = root / "invalid.gfa"
+        alignment = Alignment("q", 8, 0, 8, "+", (("a", "+"), ("b", "+")),
+                              8, 0, 8, 8, 8, 60)
+        for links in ("", "L\ta\t+\tb\t+\t0M\nL\ta\t+\tb\t+\t0M\n",
+                      "L\ta\t+\tb\t+\t5M\n", "L\ta\t+\tb\t+\t*\n"):
+            path.write_text("S\ta\tACGT\nS\tb\tTTTT\n" + links, encoding="ascii")
+            with self.subTest(links=links), self.assertRaises(ValueError):
+                validate_walk(load_gfa(path), alignment)
+        path.write_text("S\ta\tACGT\nS\tb\tTTTT\nL\ta\t+\tb\t+\t1M\n", encoding="ascii")
+        with self.assertRaisesRegex(ValueError, "Longitud GAF inconsistente"):
+            validate_walk(load_gfa(path), alignment)
 
     def test_truth_requires_complete_unique_ids(self):
         path = Path(self.tmp.name) / "truth.tsv"

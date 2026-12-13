@@ -1,0 +1,141 @@
+{
+  "objetivo": "priorizar menor producto de entradas y salidas",
+  "recompensa": "2 / (entradas * salidas)",
+  "escenario": "branch_ranking_ventanas_v1",
+  "timesteps_solicitados": 18432,
+  "timesteps_ejecutados": 18432,
+  "seed": 42,
+  "capacidad": 512,
+  "device": "cpu",
+  "duracion_segundos": 357.85,
+  "modelo": "modelo.zip",
+  "grafos": [
+    {
+      "ruta": "data/processed/preparacion-k-bajo-semilla-101/grafo_2500_k5.gfa",
+      "puntuables": 1024,
+      "sin_puntuacion": 0,
+      "ventanas_iniciadas": 2,
+      "candidatas_distintas_muestreadas": 769
+    },
+    {
+      "ruta": "data/processed/preparacion-k-bajo-semilla-101/grafo_2500_k9.gfa",
+      "puntuables": 82760,
+      "sin_puntuacion": 1187,
+      "ventanas_iniciadas": 3,
+      "candidatas_distintas_muestreadas": 1528
+    },
+    {
+      "ruta": "data/processed/preparacion-k-bajo-semilla-101/grafo_2500_k11.gfa",
+      "puntuables": 5096,
+      "sin_puntuacion": 840,
+      "ventanas_iniciadas": 2,
+      "candidatas_distintas_muestreadas": 976
+    },
+    {
+      "ruta": "data/processed/preparacion-k-bajo-semilla-202/grafo_2500_k5.gfa",
+      "puntuables": 1024,
+      "sin_puntuacion": 0,
+      "ventanas_iniciadas": 2,
+      "candidatas_distintas_muestreadas": 770
+    },
+    {
+      "ruta": "data/processed/preparacion-k-bajo-semilla-202/grafo_2500_k9.gfa",
+      "puntuables": 80912,
+      "sin_puntuacion": 1270,
+      "ventanas_iniciadas": 2,
+      "candidatas_distintas_muestreadas": 1019
+    },
+    {
+      "ruta": "data/processed/preparacion-k-bajo-semilla-202/grafo_2500_k11.gfa",
+      "puntuables": 5241,
+      "sin_puntuacion": 810,
+      "ventanas_iniciadas": 2,
+      "candidatas_distintas_muestreadas": 978
+    },
+    {
+      "ruta": "data/processed/preparacion-k-bajo-semilla-301/grafo_2500_k5.gfa",
+      "puntuables": 1024,
+      "sin_puntuacion": 0,
+      "ventanas_iniciadas": 2,
+      "candidatas_distintas_muestreadas": 775
+    },
+    {
+      "ruta": "data/processed/preparacion-k-bajo-semilla-301/grafo_2500_k9.gfa",
+      "puntuables": 81067,
+      "sin_puntuacion": 1209,
+      "ventanas_iniciadas": 2,
+      "candidatas_distintas_muestreadas": 1021
+    },
+    {
+      "ruta": "data/processed/preparacion-k-bajo-semilla-301/grafo_2500_k11.gfa",
+      "puntuables": 5496,
+      "sin_puntuacion": 761,
+      "ventanas_iniciadas": 2,
+      "candidatas_distintas_muestreadas": 969
+    },
+    {
+      "ruta": "data/processed/preparacion-k-bajo-semilla-302/grafo_2500_k5.gfa",
+      "puntuables": 1024,
+      "sin_puntuacion": 0,
+      "ventanas_iniciadas": 2,
+      "candidatas_distintas_muestreadas": 774
+    },
+    {
+      "ruta": "data/processed/preparacion-k-bajo-semilla-302/grafo_2500_k9.gfa",
+      "puntuables": 84131,
+      "sin_puntuacion": 1190,
+      "ventanas_iniciadas": 2,
+      "candidatas_distintas_muestreadas": 1020
+    },
+    {
+      "ruta": "data/processed/preparacion-k-bajo-semilla-302/grafo_2500_k11.gfa",
+      "puntuables": 5781,
+      "sin_puntuacion": 912,
+      "ventanas_iniciadas": 2,
+      "candidatas_distintas_muestreadas": 988
+    },
+    {
+      "ruta": "data/processed/preparacion-k-bajo-semilla-303/grafo_2500_k5.gfa",
+      "puntuables": 1024,
+      "sin_puntuacion": 0,
+      "ventanas_iniciadas": 2,
+      "candidatas_distintas_muestreadas": 780
+    },
+    {
+      "ruta": "data/processed/preparacion-k-bajo-semilla-303/grafo_2500_k9.gfa",
+      "puntuables": 82697,
+      "sin_puntuacion": 1224,
+      "ventanas_iniciadas": 2,
+      "candidatas_distintas_muestreadas": 1021
+    },
+    {
+      "ruta": "data/processed/preparacion-k-bajo-semilla-303/grafo_2500_k11.gfa",
+      "puntuables": 5723,
+      "sin_puntuacion": 863,
+      "ventanas_iniciadas": 2,
+      "candidatas_distintas_muestreadas": 979
+    },
+    {
+      "ruta": "data/processed/preparacion-k-bajo-semilla-304/grafo_2500_k5.gfa",
+      "puntuables": 1024,
+      "sin_puntuacion": 0,
+      "ventanas_iniciadas": 2,
+      "candidatas_distintas_muestreadas": 786
+    },
+    {
+      "ruta": "data/processed/preparacion-k-bajo-semilla-304/grafo_2500_k9.gfa",
+      "puntuables": 81313,
+      "sin_puntuacion": 1205,
+      "ventanas_iniciadas": 2,
+      "candidatas_distintas_muestreadas": 1020
+    },
+    {
+      "ruta": "data/processed/preparacion-k-bajo-semilla-304/grafo_2500_k11.gfa",
+      "puntuables": 5312,
+      "sin_puntuacion": 837,
+      "ventanas_iniciadas": 2,
+      "candidatas_distintas_muestreadas": 967
+    }
+  ],
+  "aviso": "Cada episodio ordena una muestra sin reemplazo; no se obtiene un ranking completo del grafo."
+}

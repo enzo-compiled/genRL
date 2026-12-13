@@ -1,0 +1,13 @@
+{
+  "grafo": "data/processed/verificacion-flujo-limpieza-01/grafo-711/grafo_4000.gfa",
+  "metodo_referencia": "NetworkX: grado saliente orientado con enlaces inversos",
+  "esperadas": 56,
+  "detectadas": 56,
+  "coincidentes": 56,
+  "faltantes": [],
+  "adicionales": [],
+  "registros_duplicados": 0,
+  "vecindades_discrepantes": [],
+  "precision_topologica": 1.0,
+  "exhaustividad_topologica": 1.0
+}

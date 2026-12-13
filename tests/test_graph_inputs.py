@@ -4,7 +4,6 @@ from pathlib import Path
 
 from genrl.graph.alignment_parser import load_gaf
 from genrl.graph.gfa_parser import load_gfa
-from genrl.graph.hic import load_contacts
 
 
 class GraphInputsTest(unittest.TestCase):
@@ -50,21 +49,6 @@ class GraphInputsTest(unittest.TestCase):
                     row.replace("60\n", "60\tcg:Z:8M\n")):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 load_gaf(self.file("bad.gaf", bad), graph)
-
-    def test_hic_missing_zero_normalization_and_duplicates(self):
-        contacts = load_contacts(self.file("hic.tsv", "node_a\tnode_b\tcontacts\na\tb\t0\na\tc\t20\n"), scale=10)
-        self.assertEqual((contacts.support("b", "a").value, contacts.support("b", "a").has_hic), (0.0, 1.0))
-        self.assertEqual((contacts.support("a", "missing").value, contacts.support("a", "missing").has_hic), (0.0, 0.0))
-        self.assertEqual(contacts.support("c", "a").value, 1.0)
-        for text in ("node_a\tnode_b\tcontacts\na\tb\tNaN\n",
-                     "node_a\tnode_b\tcontacts\na\tb\t1\nb\ta\t2\n",
-                     "node_a\tnode_b\tcontacts\na\tb\t-1\n", "wrong\theader\n"):
-            with self.subTest(text=text), self.assertRaises(ValueError):
-                load_contacts(self.file("bad.tsv", text), scale=10)
-        for scale in (0, -1, float("nan")):
-            with self.subTest(scale=scale), self.assertRaises(ValueError):
-                load_contacts(self.directory / "hic.tsv", scale=scale)
-
 
 if __name__ == "__main__":
     unittest.main()

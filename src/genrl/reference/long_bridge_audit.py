@@ -6,7 +6,7 @@ from collections import Counter
 from genrl.bruijn.alinear import construir_siguientes
 from genrl.bruijn.kmers import complemento_inverso
 from genrl.graph.branch_inventory import inventory_branches
-from genrl.graph.evidence_case import _validate_walk
+from genrl.graph.walk_validation import validate_walk
 from genrl.reference.fasta import load_fasta
 
 
@@ -59,7 +59,7 @@ def audit_bridges(graph, alignments, reads, truth, genome, flank=20):
         seen.add(alignment.query)
         if alignment.query_length != len(reads[alignment.query]):
             raise ValueError(f"Longitud de lectura incorrecta: {alignment.query}")
-        _validate_walk(graph, alignment)
+        validate_walk(graph, alignment)
         path = alignment.path
         seqs = [graph.segments[name].sequence if strand == "+" else
                 complemento_inverso(graph.segments[name].sequence) for name, strand in path]

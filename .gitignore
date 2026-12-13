@@ -15,8 +15,19 @@ dist/
 !/data/subgraphs/.gitkeep
 /checkpoints/*
 !/checkpoints/.gitkeep
+!/checkpoints/prioridad-topologica-01/
+/checkpoints/prioridad-topologica-01/*
+!/checkpoints/prioridad-topologica-01/modelo.zip
+!/checkpoints/prioridad-topologica-01/entrenamiento.json
+!/checkpoints/prioridad-ventanas-k5-9-11-2500-01/
+/checkpoints/prioridad-ventanas-k5-9-11-2500-01/*
+!/checkpoints/prioridad-ventanas-k5-9-11-2500-01/modelo.zip
+!/checkpoints/prioridad-ventanas-k5-9-11-2500-01/entrenamiento.json
 /outputs/*
 !/outputs/.gitkeep
+# Los modelos de la prueba rápida no son modelos preentrenados del proyecto.
+/data/processed/verificacion-flujo-limpieza-01/modelo-completo/modelo.zip
+/data/processed/verificacion-flujo-limpieza-01/modelo-ventanas/modelo.zip
 
 #Productos de compilacion nativa.
 /native/build/

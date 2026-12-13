@@ -9,7 +9,7 @@ from genrl.bruijn.gfa import escribir_gfa
 from genrl.bruijn.grafo import compactar_unitigs, construir_grafo, plegar_hebras
 from genrl.bruijn.kmers import complemento_inverso, contar_kmers
 from genrl.graph.alignment_parser import load_gaf
-from genrl.graph.evidence_case import _validate_walk
+from genrl.graph.walk_validation import validate_walk
 from genrl.graph.gfa_parser import load_gfa
 from genrl.prototypes.synthetic.realistic_reads import simular_largas
 
@@ -102,7 +102,7 @@ class AlinearTest(unittest.TestCase):
         leidos = load_gaf(ruta_gaf, self.grafo)
         self.assertEqual(len(leidos), len(alineamientos))
         for leido in leidos:
-            _validate_walk(self.grafo, leido)
+            validate_walk(self.grafo, leido)
 
 
 if __name__ == "__main__":

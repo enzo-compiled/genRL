@@ -1,0 +1,22 @@
+{
+  "objetivo": "priorizar menor producto de entradas y salidas",
+  "recompensa": "2 / (entradas * salidas)",
+  "escenario": "branch_ranking_ventanas_v1",
+  "timesteps_solicitados": 400,
+  "timesteps_ejecutados": 400,
+  "seed": 42,
+  "capacidad": 32,
+  "device": "cpu",
+  "duracion_segundos": 0.788,
+  "modelo": "modelo.zip",
+  "grafos": [
+    {
+      "ruta": "data/processed/verificacion-flujo-limpieza-01/grafo-711/grafo_4000.gfa",
+      "puntuables": 56,
+      "sin_puntuacion": 0,
+      "ventanas_iniciadas": 13,
+      "candidatas_distintas_muestreadas": 56
+    }
+  ],
+  "aviso": "Cada episodio ordena una muestra sin reemplazo; no se obtiene un ranking completo del grafo."
+}
